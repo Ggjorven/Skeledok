@@ -5,12 +5,12 @@ on:
     branches: [ "main", "dev", "feature/**", "fix/**" ]
     paths:
       - .github/workflows/javascript.yml
-      - client/src/**
-      - client/tests/**
-      - client/package.json
-      - client/package-lock.json
-      - client/vite.config.js
-      - client/.eslintrc.mjs
+      - backend/src/**
+      - backend/tests/**
+      - backend/package.json
+      - backend/package-lock.json
+      - backend/vite.config.js
+      - backend/.eslintrc.mjs
   pull_request:
     branches: [ "main", "dev" ]
 

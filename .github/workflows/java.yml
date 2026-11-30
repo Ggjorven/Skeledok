@@ -5,7 +5,7 @@ on:
     branches: [ "main", "dev", "feature/**", "fix/**" ]
     paths:
       - .github/workflows/java.yml
-      - server/**
+      - backend/**
   pull_request:
     branches: [ "main", "dev" ]
 

@@ -5,14 +5,14 @@ on:
     branches: [ "main", "dev", "feature/**", "fix/**" ]
     paths:
       - .github/workflows/html.yml
-      - client/index.html
-      - client/.htmlhintrc.json
+      - frontend/index.html
+      - frontend/.htmlhintrc.json
   pull_request:
     branches: [ "main", "dev" ]
     paths:
       - .github/workflows/html.yml
-      - client/index.html
-      - client/.htmlhintrc.json
+      - frontend/index.html
+      - frontend/.htmlhintrc.json
 
 jobs:
   lint-htmlhint:
