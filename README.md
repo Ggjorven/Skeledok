@@ -22,17 +22,16 @@
 > try the instructions below.
 
 Ensure you have the following installed on your system:
-- Java JDK: [Java JDK 21](./doc/Java-21-help.md)
-- Client tooling: [Node.js](./doc/Node-help.md)
 - Containerization tools: [Docker](./doc/Docker-help.md)
 - Repository cloned (`git clone https://github.com/Ggjorven/Skeledok.git`)
+
+For local development also install [Java JDK 21](./doc/Java-21-help.md) and [Node.js](./doc/Node-help.md).
 
 ### Building, Testing & Running
 
 The tool is split into the [frontend](./frontend/) and the [backend](./backend/). Build instructions can be found below:
-- Docker - [ALL-IN-ONE.md](./doc/docker/ALL-IN-ONE.md)
-- Local frontend - [FRONTEND.md](./doc/local/FRONTEND.md)
-- Local backend - [BACKEND.md](./doc/local/BACKEND.md)
+- Frontend - [Local](./doc/local/FRONTEND.md) | [Docker (recommended)](./doc/docker/FRONTEND.md)
+- Backend - [Local](./doc/local/BACKEND.md) | [Docker (recommended)](./doc/docker/BACKEND.md)
 
 Supported platforms are:
 - **Windows**
