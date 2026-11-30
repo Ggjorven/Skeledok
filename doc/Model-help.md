@@ -23,9 +23,9 @@ To download the model we'll start our ollama container and download a model thro
     docker exec -it skeledok-llm bash
     ```
 
-3. Now pull a model, we use `gemma4:e4b`:
+3. Now pull a model, we use `gemma4:e4b-it-q4_K_M`:
     ```sh
-    ollama pull gemma4:e4b
+    ollama pull gemma4:e4b-it-q4_K_M
     ```
 
 4. You can now check if the model is installed by running:
