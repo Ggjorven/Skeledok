@@ -25,13 +25,15 @@ function setup() {
         url: 'https://tile.openstreetmap.org/'
     });
 
-    viewer = new Cesium.Viewer("cesiumContainer", {
+    viewer = new Cesium.Viewer("cesium-container", {
         baseLayerPicker: false,
         imageryProvider: false,
         infoBox: false,
         selectionIndicator: false,
         shadows: true,
         shouldAnimate: true,
+        animation: false,
+        timeline: false
     });
 
     viewer.imageryLayers.removeAll();
@@ -372,4 +374,16 @@ function create3DObject(basePolygon, height) {
 
     //Deze extrudedHeight komt heel goed van pas
     basePolygon.polygon.extrudedHeight *= 1.5;
+}
+
+const chatWindow = document.getElementById("chat-window");
+const openChatBtn = document.getElementById("open-chat-btn")
+window.minimizeChat = function minimizeChat() {
+    chatWindow.style.display = "none";
+    openChatBtn.style.display = "block";
+}
+
+window.openChat = function openChat() {
+    chatWindow.style.display = "block"
+    openChatBtn.style.display = "none";
 }

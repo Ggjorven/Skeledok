@@ -23,13 +23,12 @@ services:
       - PGDATA=/data
     volumes:
       - ./../database:/data:z
+      - ./../tables.sql:/docker-entrypoint-initdb.d/tables.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
       retries: 12
-    # ports:
-    #   - "5432:5432"
     restart: unless-stopped
 
   skeledok-llm:
@@ -40,6 +39,4 @@ services:
       - OLLAMA_MAX_LOADED_MODELS=1
     volumes:
       - ./../models:/root/.ollama:z
-    # ports:
-    #   - "11434:11434"
     restart: unless-stopped
