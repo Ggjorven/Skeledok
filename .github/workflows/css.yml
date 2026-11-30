@@ -5,14 +5,14 @@ on:
     branches: [ "main", "dev", "feature/**", "fix/**" ]
     paths:
       - .github/workflows/css.yml
-      - client/styles/**
-      - client/.stylelintrc.json
+      - frontend/styles/**
+      - frontend/.stylelintrc.json
   pull_request:
     branches: [ "main", "dev" ]
     paths:
       - .github/workflows/css.yml
-      - client/styles/**
-      - client/.stylelintrc.json
+      - frontend/styles/**
+      - frontend/.stylelintrc.json
 
 jobs:
   lint-stylelint:
@@ -34,4 +34,4 @@ jobs:
 
       - name: Run Stylelint
         run: npx stylelint "styles/**.css" --config .stylelintrc.json
-        working-directory: client
+        working-directory: frontend

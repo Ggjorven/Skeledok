@@ -46,4 +46,10 @@ client/public/**
 **/.DS_Store
 
 # Docker data
-server/llm/models/
+client/node_modules_dev
+
+server/.container-cache
+
+server/models/
+server/database/
+server/database-dev/

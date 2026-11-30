@@ -1,0 +1,52 @@
+name: Docker
+
+on:
+  push:
+    branches: [ "main", "dev", "feature/**", "fix/**" ]
+    paths:
+      - .github/workflows/docker.yml
+      - compose*.yaml
+      - backend/**
+      - frontend/**
+  pull_request:
+    branches: [ "main", "dev" ]
+    paths:
+      - .github/workflows/docker.yml
+      - compose*.yaml
+      - backend/**
+      - frontend/**
+
+jobs:
+  lint-hadolint:
+    name: Lint (Hadolint)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Hadolint
+        run: |
+          docker run --rm -i hadolint/hadolint:v2.14.0 < backend/docker/Dockerfile
+          docker run --rm -i hadolint/hadolint:v2.14.0 < frontend/docker/Dockerfile
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Compose configuration
+        run: |
+          docker compose -f compose.yaml config --quiet
+          docker compose -f compose.dev.yaml config --quiet
+
+      - name: Build production
+        run: docker compose -f compose.yaml build
+
+      - name: Build dev
+        run: docker compose -f compose.dev.yaml build

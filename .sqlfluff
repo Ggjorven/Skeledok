@@ -1,0 +1,9 @@
+[sqlfluff]
+dialect = postgres
+max_line_length = 140
+
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = upper
+
+[sqlfluff:rules:references.keywords]
+ignore_words = depth

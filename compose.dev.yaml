@@ -1,0 +1,3 @@
+include:
+  - path: ./frontend/docker/compose.dev.yaml
+  - path: ./backend/docker/compose.dev.yaml

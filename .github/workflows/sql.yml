@@ -1,0 +1,59 @@
+name: SQL
+
+on:
+  push:
+    branches: [ "main", "dev", "feature/**", "fix/**" ]
+    paths:
+      - .github/workflows/sql.yml
+      - .sqlfluff
+      - backend/**/*.sql
+  pull_request:
+    branches: [ "main", "dev" ]
+    paths:
+      - .github/workflows/sql.yml
+      - .sqlfluff
+      - backend/**/*.sql
+
+jobs:
+  lint-sqlfluff:
+    name: Lint (SQLFluff)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SQLFluff
+        run: pip install sqlfluff==4.5.0
+
+      - name: Run SQLFluff
+        run: sqlfluff lint backend
+
+  test:
+    name: Test (PostgreSQL)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_USER: skeledok
+          POSTGRES_PASSWORD: skeledok
+          POSTGRES_DB: skeledok
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U skeledok -d skeledok"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Apply schema
+        run: psql -h localhost -U skeledok -d skeledok -v ON_ERROR_STOP=1 -f backend/tables.sql
+        env:
+          PGPASSWORD: skeledok

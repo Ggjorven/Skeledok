@@ -1,4 +1,4 @@
-# Build & Run instructions for Server
+# Build & Run instructions for Backend
 
 The server is a Spring Boot application coupled with a database and a local LLM.
 
@@ -11,47 +11,27 @@ The server is a Spring Boot application coupled with a database and a local LLM.
 
 2. Install An LLM Model using [these instructions](./Model-help.md).
 
-3. Navigate to the server directory:
+3. Navigate to the backend directory:
     ```sh
-    cd server
+    cd backend
     ```
 
 ### Database
 
 Before we can start our Spring Boot server we must ensure that the database is up and running.
 
-1. First navigate to the database directory.
+1. Start the container:
     ```sh
-    cd database
-    ```
-
-2. Start the container:
-    ```sh
-    docker compose up -d
-    ```
-
-3. Now navigate back to the server:
-    ```sh
-    cd ..
+    docker compose up -d skeledok-db
     ```
 
 ### LLM
 
 We also need to have our ollama server up and running before starting Spring Boot.
 
-1. First navigate to the llm directory:
+1. Start the container:
     ```sh
-    cd llm
-    ```
-
-2. Start the container:
-    ```sh
-    docker compose up -d
-    ```
-
-3. Navigate back to the server folder:
-    ```sh
-    cd server
+    docker compose up -d skeledok-llm
     ```
 
 ## Building
@@ -80,14 +60,14 @@ We also need to have our ollama server up and running before starting Spring Boo
 
 #### Windows
 
-1. While you are still in the server directory of the **Skeledok** run:
+1. While you are still in the backend directory of the **Skeledok** run:
     ```sh
     ./gradlew.bat build
     ```
 
 #### Linux & MacOS
 
-1. While you are still in the server directory of the **Skeledok** run:
+1. While you are still in the backend directory of the **Skeledok** run:
     ```sh
     ./gradlew build
     ```
@@ -108,14 +88,14 @@ We also need to have our ollama server up and running before starting Spring Boo
 
 #### Windows
 
-1. While you are still in the server directory of the **Skeledok** run:
+1. While you are still in the backend directory of the **Skeledok** run:
     ```sh
     ./gradlew.bat test
     ```
 
 #### Linux & MacOS
 
-1. While you are still in the server directory of the **Skeledok** run:
+1. While you are still in the backend directory of the **Skeledok** run:
     ```sh
     ./gradlew test
     ```
@@ -136,14 +116,14 @@ We also need to have our ollama server up and running before starting Spring Boo
 
 #### Windows
 
-1. While you are still in the server directory of the **Skeledok** run:
+1. While you are still in the backend directory of the **Skeledok** run:
     ```sh
     ./gradlew.bat run
     ```
 
 #### Linux & MacOS
 
-1. While you are still in the server directory of the **Skeledok** run:
+1. While you are still in the backend directory of the **Skeledok** run:
     ```sh
     ./gradlew run
     ```
