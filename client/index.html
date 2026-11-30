@@ -11,6 +11,41 @@
     </head>
 
     <body style="margin: 0px; padding: 0px;">
-        <div id="cesiumContainer" style="margin: 0px; padding: 0px;"></div>
+        <div id="cesium-container" style="margin: 0px; padding: 0px;">
+            <!-- Button to open the chat window -->
+            <button id="open-chat-btn" onclick="openChat()">Open Chat</button>
+
+            <!-- Chat Window -->
+            <div id="chat-window" style="display: none">
+                <div id="chat-header">
+                    <div id="col-title">
+                        <h2>Skeledok Chat Bot</h2>
+                    </div>
+                    <div id="col-buttons">
+                        <button id="minimize-btn" onclick="minimizeChat()">—</button>
+                    </div>
+                </div>
+                <div id="chat-messages">
+                    <!--Dummy Data -->
+                    <div id="dummy-message">
+                        <div id="user-section">John Doe</div>
+                        <div id="text-section">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
+                    </div>
+                    <div id="dummy-message2">
+                        <div id="user-section2">Jane Doe</div>
+                        <div id="text-section2">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
+                    </div>
+                </div>
+                <div id="chat-footer">
+                    <div id="chat-input-bar">
+                        <form name="chat-input" method="post" action="/">
+                            <label for="chat-input-textarea" hidden="hidden">Input</label>
+                            <input id="chat-input-textarea" type="text" placeholder="Stel uw vraag..">
+                            <button id="chat-submit" type="submit">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
     </body>
 </html>
