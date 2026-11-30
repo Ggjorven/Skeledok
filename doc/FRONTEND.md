@@ -1,6 +1,6 @@
-# Build & Run instructions for Client
+# Build & Run instructions for the Frontend
 
-The client is a Node.js/Vite application.
+The frontend is a Node.js/Vite application.
 
 ## Prerequisites
 
@@ -9,9 +9,9 @@ The client is a Node.js/Vite application.
 
 1. Open a terminal in the root of the cloned **Skeledok** directory.
 
-2. Navigate to the client directory:
+2. Navigate to the frontend directory:
     ```sh
-    cd client
+    cd frontend
     ```
 
 3. Install the node_modules:

@@ -9,16 +9,16 @@ Before this project can be run an LLM model must be downloaded. The repository d
 
 1. Open a terminal in the root of the cloned **Skeledok** directory.
 
-2. Navigate to the server directory:
+2. Navigate to the backend directory:
     ```sh
-    cd server
+    cd backend
     ```
 
 ## Downloading the model
 
 To download the model we'll start our ollama container and download a model through there.
 
-1. In the server folder start the container:
+1. In the backend folder start the container:
     ```sh
     docker compose up -d skeledok-llm
     ```

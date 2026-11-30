@@ -1,6 +1,6 @@
 # Skeledok
 
-**Skeledok** is a digital twin tool divided into a client and a server. This tool helps to serve gemeente Leeuwarden in their attempt to create a digital twin of "Spoordok".
+**Skeledok** is a digital twin tool divided into the frontend and the backend. This tool helps to serve gemeente Leeuwarden in their attempt to create a digital twin of "Spoordok".
 
 ## Preview
 
@@ -29,10 +29,10 @@ Ensure you have the following installed on your system:
 
 ### Building, Testing & Running
 
-The tool is split into a [client](./client/) and a [server](./server/). Build instructions can be found below:
+The tool is split into the [frontend](./frontend/) and the [backend](./backend/). Build instructions can be found below:
 - All-in-one - [ALL-IN-ONE.md](./doc/ALL-IN-ONE.md) // TODO: ...
-- Client - [CLIENT.md](./doc/CLIENT.md)
-- Server - [SERVER.md](./doc/SERVER.md)
+- Frontend - [FRONTEND.md](./doc/FRONTEND.md)
+- Backend - [BACKEND.md](./doc/BACKEND.md)
 
 Supported platforms are:
 - **Windows**
