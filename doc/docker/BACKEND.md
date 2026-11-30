@@ -9,7 +9,7 @@ The server is a Spring Boot application coupled with a database and a local LLM.
 
 1. Open a terminal in the root of the cloned **Skeledok** directory.
 
-2. Install an LLM model using [these instructions](./../Model-help.md). The development and production containers share the downloaded models.
+2. Install an LLM model using [these instructions](./../Model-help.md).
 
 ## Building
 

@@ -25,13 +25,11 @@ Ensure you have the following installed on your system:
 - Containerization tools: [Docker](./doc/Docker-help.md)
 - Repository cloned (`git clone https://github.com/Ggjorven/Skeledok.git`)
 
-For local development also install [Java JDK 21](./doc/Java-21-help.md) and [Node.js](./doc/Node-help.md).
-
 ### Building, Testing & Running
 
 The tool is split into the [frontend](./frontend/) and the [backend](./backend/). Build instructions can be found below:
-- Frontend - [Local](./doc/local/FRONTEND.md) | [Docker (recommended)](./doc/docker/FRONTEND.md)
-- Backend - [Local](./doc/local/BACKEND.md) | [Docker (recommended)](./doc/docker/BACKEND.md)
+- Frontend -  [**Docker (recommended)**](./doc/docker/FRONTEND.md) | [Local](./doc/local/FRONTEND.md)
+- Backend - [**Docker (recommended)**](./doc/docker/BACKEND.md) | [Local](./doc/local/BACKEND.md)
 
 Supported platforms are:
 - **Windows**

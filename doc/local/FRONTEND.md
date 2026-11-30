@@ -7,14 +7,16 @@ The frontend is a Node.js/Vite application.
 > [!IMPORTANT]
 > Make sure that you also installed all the prerequisites listed in the [main README](./../../README.md).
 
-1. Open a terminal in the root of the cloned **Skeledok** directory.
+1. Install Node.Js using [these instructions](./../Node-help.md).
 
-2. Navigate to the frontend directory:
+2. Open a terminal in the root of the cloned **Skeledok** directory.
+
+3. Navigate to the frontend directory:
     ```sh
     cd frontend
     ```
 
-3. Install the node_modules:
+4. Install the node_modules:
     ```sh
     npm install
     ```

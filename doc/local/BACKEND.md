@@ -7,18 +7,20 @@ The server is a Spring Boot application coupled with a database and a local LLM.
 > [!IMPORTANT]
 > Make sure that you also installed all the prerequisites listed in the [main README](./../../README.md).
 
-1. Open a terminal in the root of the cloned **Skeledok** directory.
+1. Install Java JDK 21 using [these instructions](./../Java-21-help.md)
 
-2. Install An LLM Model using [these instructions](./../Model-help.md).
+2. Open a terminal in the root of the cloned **Skeledok** directory.
 
-3. Navigate to the backend directory:
+3. Install an LLM model using [these instructions](./../Model-help.md).
+
+4. Navigate to the backend directory:
     ```sh
     cd backend
     ```
 
 ### Database
 
-Before we can start our Spring Boot server we must ensure that the database is up and running. Set the `SPRING_PROFILES_ACTIVE` environment variable to `dev` when running the backend locally.
+Before we can start our Spring Boot server we must ensure that the database is up and running.
 
 1. Start the container:
     ```sh
