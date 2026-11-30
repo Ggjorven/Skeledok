@@ -31,12 +31,14 @@ body {
       display: flex;
       align-items: center;
       width: 20rem;
+
       & > h2 {
         font-weight: bold;
         color: white;
         font-family: "Open Sans", Verdana, Geneva, sans-serif;
       }
     }
+
   & > #col-buttons {
     width: 5rem;
     display: flex;
@@ -120,9 +122,11 @@ body {
   display: flex;
   align-items: flex-end;
   flex-direction: column;
+
   & > #user-section2 {
   text-align: start;
   }
+
   & > #text-section2 {
     width: 40%;
     padding: 0.5rem;
