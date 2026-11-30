@@ -34,4 +34,4 @@ jobs:
 
       - name: Run HTMLHint
         run: npx htmlhint "**/*.html" --config .htmlhintrc.config
-        working-directory: client
+        working-directory: frontend

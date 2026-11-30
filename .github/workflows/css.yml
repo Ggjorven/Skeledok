@@ -34,4 +34,4 @@ jobs:
 
       - name: Run Stylelint
         run: npx stylelint "styles/**.css" --config .stylelintrc.json
-        working-directory: client
+        working-directory: frontend

@@ -54,13 +54,13 @@ jobs:
 
       - name: Install ESLint
         run: npm install --save-dev eslint @eslint/js globals @microsoft/eslint-formatter-sarif
-        working-directory: client
+        working-directory: frontend
 
       - name: Run ESLint
         id: lint-job
         run: npx eslint "src/**.js" --config .eslintrc.mjs --format @microsoft/eslint-formatter-sarif --output-file eslint-results.sarif
         continue-on-error: true
-        working-directory: client
+        working-directory: frontend
 
       - name: Upload results
         uses: github/codeql-action/upload-sarif@v4
@@ -90,11 +90,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: client
+        working-directory: frontend
 
       - name: Build client
         run: npm run build
-        working-directory: client
+        working-directory: frontend
 
   test:
     name: Test
@@ -114,8 +114,8 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
-        working-directory: client
+        working-directory: frontend
 
       - name: Run tests
         run: npm run test
-        working-directory: client
+        working-directory: frontend
