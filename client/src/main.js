@@ -25,7 +25,7 @@ function setup() {
         url: 'https://tile.openstreetmap.org/'
     });
 
-    viewer = new Cesium.Viewer("cesiumContainer", {
+    viewer = new Cesium.Viewer("cesium-container", {
         baseLayerPicker: false,
         imageryProvider: false,
         infoBox: false,
@@ -374,8 +374,8 @@ function create3DObject(basePolygon, height) {
     basePolygon.polygon.extrudedHeight *= 1.5;
 }
 
-const chatWindow = document.getElementById("chatWindow");
-const openChatBtn = document.getElementById("openChatBtn")
+const chatWindow = document.getElementById("chat-window");
+const openChatBtn = document.getElementById("open-chat-btn")
 window.minimizeChat = function minimizeChat() {
     chatWindow.style.display = "none";
     openChatBtn.style.display = "block";
