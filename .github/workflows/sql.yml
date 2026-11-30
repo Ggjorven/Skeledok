@@ -5,14 +5,31 @@ on:
     branches: [ "main", "dev", "feature/**", "fix/**" ]
     paths:
       - .github/workflows/sql.yml
+      - .sqlfluff
       - backend/**/*.sql
   pull_request:
     branches: [ "main", "dev" ]
     paths:
       - .github/workflows/sql.yml
+      - .sqlfluff
       - backend/**/*.sql
 
 jobs:
+  lint-sqlfluff:
+    name: Lint (SQLFluff)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SQLFluff
+        run: pip install sqlfluff==4.5.0
+
+      - name: Run SQLFluff
+        run: sqlfluff lint backend
+
   test:
     name: Test (PostgreSQL)
     runs-on: ubuntu-latest
