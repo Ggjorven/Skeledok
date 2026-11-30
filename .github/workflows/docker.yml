@@ -17,6 +17,20 @@ on:
       - frontend/**
 
 jobs:
+  lint-hadolint:
+    name: Lint (Hadolint)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Hadolint
+        run: |
+          docker run --rm -i hadolint/hadolint:v2.14.0 < backend/docker/Dockerfile
+          docker run --rm -i hadolint/hadolint:v2.14.0 < frontend/docker/Dockerfile
+
   build:
     name: Build
     runs-on: ubuntu-latest
