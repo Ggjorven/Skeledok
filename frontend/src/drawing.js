@@ -1,0 +1,117 @@
+import * as Cesium from "cesium";
+import "cesium/Build/Cesium/Widgets/widgets.css";
+
+let drawingMode = "polygon"; //Deze kun je aanpassen als je een GUI-element hiervoor maakt.
+
+export function drawShape(positionData, viewer) {
+    let shape;
+    if (drawingMode === "line") {
+        shape = viewer.entities.add({
+            polyline: {
+                positions: positionData,
+                clampToGround: true,
+                width: 3,
+            },
+        });
+    } else if (drawingMode === "polygon") {
+        shape = viewer.entities.add({
+            polygon: {
+                hierarchy: positionData,
+                material: new Cesium.ColorMaterialProperty(
+                    Cesium.Color.RED.withAlpha(0.7),
+                ),
+            },
+        });
+    }
+    return shape;
+}
+
+export function setupInputActions(viewer) {
+    viewer.cesiumWidget.screenSpaceEventHandler.removeInputAction(
+        Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK,
+    );
+
+    //Deze variabelen worden binnen deze functie gedeclareerd. Dit is vreemd, want je zou zeggen dat
+    //wanneer de functie voorbij is, de variabelen uit het geheugen worden verwijderd. Dit is in dit
+    //geval niet zo, omdat de variabelen worden gebruikt in de inline functies hieronder. Daardoor
+    //blijven ze bestaan. Op zich is dit handig, omdat de variabelen nu niet vanuit de globale
+    //scope bereikbaar zijn. Wel moet je letten op leesbaarheid. Soms is het handiger om de variabelen
+    //wel globaal te zetten.
+    let activeShapePoints = [];
+    let activeShape;
+    let floatingPoint;
+
+    const handler = new Cesium.ScreenSpaceEventHandler(viewer.canvas);
+
+    handler.setInputAction(function (event) {
+        // We use `viewer.scene.globe.pick here instead of `viewer.camera.pickEllipsoid` so that
+        // we get the correct point when mousing over terrain.
+        const ray = viewer.camera.getPickRay(event.position);
+        const earthPosition = viewer.scene.globe.pick(ray, viewer.scene);
+        // `earthPosition` will be undefined if our mouse is not over the globe.
+        if (Cesium.defined(earthPosition)) {
+            if (activeShapePoints.length === 0) {
+                floatingPoint = createPoint(earthPosition, viewer);
+                activeShapePoints.push(earthPosition);
+                const dynamicPositions = new Cesium.CallbackProperty(function () {
+                    if (drawingMode === "polygon") {
+                        return new Cesium.PolygonHierarchy(activeShapePoints);
+                    }
+                    return activeShapePoints;
+                }, false);
+                activeShape = drawShape(dynamicPositions, viewer);
+            }
+            activeShapePoints.push(earthPosition);
+            createPoint(earthPosition, viewer);
+        }
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+    // Set an action for when the left mouse button is clicked while holding the CTRL key
+    handler.setInputAction(function (event) {
+        var pickedObject = viewer.scene.pick(event.position); // For hover effect
+        if (Cesium.defined(pickedObject)) {
+            const entity = viewer.entities.getById(pickedObject.id.id);
+            // entity.polygon.material.color = Cesium.Color.YELLOW;
+            create3DObject(entity, 20);
+            console.log(entity);
+            // Optionally, highlight the polygon or show any other UI feedback
+        }
+    }, Cesium.ScreenSpaceEventType.LEFT_CLICK, Cesium.KeyboardEventModifier.CTRL);
+
+    handler.setInputAction(function (event) {
+        if (Cesium.defined(floatingPoint)) {
+            const ray = viewer.camera.getPickRay(event.endPosition);
+            const newPosition = viewer.scene.globe.pick(ray, viewer.scene);
+            if (Cesium.defined(newPosition)) {
+                floatingPoint.position.setValue(newPosition);
+                activeShapePoints.pop();
+                activeShapePoints.push(newPosition);
+            }
+        }
+    }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+
+    // Redraw the shape so it's not dynamic and remove the dynamic shape.
+    function terminateShape() {
+        activeShapePoints.pop();
+        drawShape(activeShapePoints, viewer);
+        viewer.entities.remove(floatingPoint);
+        viewer.entities.remove(activeShape);
+        floatingPoint = undefined;
+        activeShape = undefined;
+        activeShapePoints = [];
+    }
+    handler.setInputAction(function (_event) {
+        terminateShape();
+    }, Cesium.ScreenSpaceEventType.RIGHT_CLICK);
+}
+
+function createPoint(worldPosition, viewer) {
+    return viewer.entities.add({
+        position: worldPosition,
+        point: {
+            color: Cesium.Color.BLUE,
+            pixelSize: 5,
+            heightReference: Cesium.HeightReference.CLAMP_TO_GROUND,
+        },
+    });
+}
