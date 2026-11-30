@@ -2,16 +2,16 @@ name: SQL
 
 on:
   push:
-    branches: [ "main", "dev", "feature/**", "fix/**" ]
+    branches: [ "main", "dev", "feature/**", "fix/**", "chore/**", "documentation/**" ]
     paths:
       - .github/workflows/sql.yml
-      - .sqlfluff
+      - backend/.sqlfluff
       - backend/**/*.sql
   pull_request:
     branches: [ "main", "dev" ]
     paths:
       - .github/workflows/sql.yml
-      - .sqlfluff
+      - backend/.sqlfluff
       - backend/**/*.sql
 
 jobs:
@@ -28,7 +28,8 @@ jobs:
         run: pip install sqlfluff==4.5.0
 
       - name: Run SQLFluff
-        run: sqlfluff lint backend
+        run: sqlfluff lint .
+        working-directory: backend
 
   test:
     name: Test (PostgreSQL)

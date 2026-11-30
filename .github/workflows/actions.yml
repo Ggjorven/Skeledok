@@ -2,7 +2,7 @@ name: Actions
 
 on:
   push:
-    branches: [ "main", "dev", "feature/**", "fix/**" ]
+    branches: [ "main", "dev", "feature/**", "fix/**", "chore/**", "documentation/**" ]
     paths:
       - .github/workflows/**
   pull_request:
