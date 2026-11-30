@@ -1,4 +1,4 @@
-CREATE TYPE weg_type_enum AS ENUM ('hoofdweg', 'zijweg', 'fietspad', 'voetpad');
+CREATE TYPE WEG_TYPE_ENUM AS ENUM ('hoofdweg', 'zijweg', 'fietspad', 'voetpad');
 
 CREATE TABLE positie
 (
@@ -22,11 +22,11 @@ CREATE TABLE gebouw
     gebouw_naam VARCHAR(255) NOT NULL,
     positie_id INT NOT NULL,
     afmeting_id INT NOT NULL,
-    model_path VARCHAR(255) NUll,
+    model_path VARCHAR(255) NULL,
     texture_path VARCHAR(255) NULL,
     --Vertices
-    CONSTRAINT fk_gebouw_positie FOREIGN KEY (positie_id) REFERENCES positie(positie_id),
-    CONSTRAINT fk_gebouw_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting(afmeting_id)
+    CONSTRAINT fk_gebouw_positie FOREIGN KEY (positie_id) REFERENCES positie (positie_id),
+    CONSTRAINT fk_gebouw_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id)
 );
 CREATE INDEX idx_gebouw_naam ON gebouw (gebouw_naam);
 
@@ -37,10 +37,10 @@ CREATE TABLE weg
     positie_id INT NOT NULL,
     afmeting_id INT NOT NULL,
     texture_path VARCHAR(255) NULL,
-    weg_type weg_type_enum NOT NULL,
+    weg_type WEG_TYPE_ENUM NOT NULL,
 
-    CONSTRAINT fk_weg_positie  FOREIGN KEY (positie_id)  REFERENCES positie(positie_id),
-    CONSTRAINT fk_weg_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting(afmeting_id)
+    CONSTRAINT fk_weg_positie FOREIGN KEY (positie_id) REFERENCES positie (positie_id),
+    CONSTRAINT fk_weg_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id)
 );
 CREATE INDEX idx_weg_naam ON weg (weg_naam);
 
@@ -50,11 +50,11 @@ CREATE TABLE planten
     plant_naam VARCHAR(255) NOT NULL,
     positie_id INT NOT NULL,
     afmeting_id INT NOT NULL,
-    model_path VARCHAR(255) NOT NUll,
+    model_path VARCHAR(255) NOT NULL,
     texture_path VARCHAR(255) NULL,
 
-    CONSTRAINT fk_plant_positie  FOREIGN KEY (positie_id)  REFERENCES positie(positie_id),
-    CONSTRAINT fk_plant_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting(afmeting_id)
+    CONSTRAINT fk_plant_positie FOREIGN KEY (positie_id) REFERENCES positie (positie_id),
+    CONSTRAINT fk_plant_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id)
 );
 CREATE INDEX idx_plant_naam ON planten (plant_naam);
 
@@ -64,10 +64,10 @@ CREATE TABLE andere_modellen -- kan straatlampen zijn of meer net als straatbank
     model_naam VARCHAR(255) NOT NULL,
     positie_id INT NOT NULL,
     afmeting_id INT NOT NULL,
-    model_path VARCHAR(255) NUll,
+    model_path VARCHAR(255) NULL,
     texture_path VARCHAR(255) NULL,
 
-    CONSTRAINT fk_model_positie FOREIGN KEY (positie_id) REFERENCES positie(positie_id),
-    CONSTRAINT fk_model_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting(afmeting_id)
+    CONSTRAINT fk_model_positie FOREIGN KEY (positie_id) REFERENCES positie (positie_id),
+    CONSTRAINT fk_model_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id)
 );
 CREATE INDEX idx_model_naam ON andere_modellen (model_naam);
