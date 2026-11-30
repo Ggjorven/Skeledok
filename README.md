@@ -30,9 +30,9 @@ Ensure you have the following installed on your system:
 ### Building, Testing & Running
 
 The tool is split into the [frontend](./frontend/) and the [backend](./backend/). Build instructions can be found below:
-- All-in-one - [ALL-IN-ONE.md](./doc/ALL-IN-ONE.md) // TODO: ...
-- Frontend - [FRONTEND.md](./doc/FRONTEND.md)
-- Backend - [BACKEND.md](./doc/BACKEND.md)
+- Docker - [ALL-IN-ONE.md](./doc/docker/ALL-IN-ONE.md)
+- Local frontend - [FRONTEND.md](./doc/local/FRONTEND.md)
+- Local backend - [BACKEND.md](./doc/local/BACKEND.md)
 
 Supported platforms are:
 - **Windows**
