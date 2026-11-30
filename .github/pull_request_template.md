@@ -1,14 +1,15 @@
-# TITLE
+# YOUR TITLE HERE
 
 ## Checklist before merge
 
 **Developer's responsibilities**
 
 - [ ] Build succeeds
-  - [ ] Client (`npm run build`)
-  - [ ] Server (`gradlew build`)
+  - [ ] Frontend (`npm run build`)
+  - [ ] Backend SB (`gradlew build`)
 - [ ] All tests pass:
-  - [ ] Server (`gradlew test`)
+  - [ ] Frontend (`npm run test`)
+  - [ ] Backend SB (`gradlew test`)
 
 ## Changes
 
