@@ -22,7 +22,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install SQLFluff
         run: pip install sqlfluff==4.5.0
@@ -52,7 +52,7 @@ jobs:
           --health-retries 12
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Apply schema
         run: psql -h localhost -U skeledok -d skeledok -v ON_ERROR_STOP=1 -f backend/tables.sql
