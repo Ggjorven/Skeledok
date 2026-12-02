@@ -1,7 +1,7 @@
 import * as Cesium from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
 
-var _box = 1;
+let _box = 1;
 
 // x = verplaatsing in meters noord (+) / zuid (-)
 // y = verplaatsing in meters oost (+) / west (-)

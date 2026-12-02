@@ -68,7 +68,7 @@ export function setupInputActions(viewer) {
 
     // Set an action for when the left mouse button is clicked while holding the CTRL key
     handler.setInputAction(function (event) {
-        var pickedObject = viewer.scene.pick(event.position); // For hover effect
+        const pickedObject = viewer.scene.pick(event.position); // For hover effect
         if (Cesium.defined(pickedObject)) {
             const entity = viewer.entities.getById(pickedObject.id.id);
             // entity.polygon.material.color = Cesium.Color.YELLOW;

@@ -6,8 +6,8 @@ import * as Box from "./box"
 
 window.onload = setup;
 
-var _measure;
-var viewer;
+let _measure;
+let viewer;
 
 function setup() {
     const west = 5.798212900532118;
@@ -15,7 +15,7 @@ function setup() {
     const east = 5.798212900532118;
     const north = 53.19304584690279;
 
-    var rectangle = Cesium.Rectangle.fromDegrees(west, south, east, north);
+    const rectangle = Cesium.Rectangle.fromDegrees(west, south, east, north);
 
     Cesium.Camera.DEFAULT_VIEW_FACTOR = 0.0005;
     Cesium.Camera.DEFAULT_VIEW_RECTANGLE = rectangle;
@@ -44,8 +44,8 @@ function setup() {
     const _condo1 = Box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
     _measure = Box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
 
-    var carX = 230;
-    var carY = 78;
+    let carX = 230;
+    let carY = 78;
 
     const car = Box.createBox(carX, carY, 5, 2, 1.5, 0, Cesium.Color.BLUE, viewer);
 
@@ -90,10 +90,10 @@ function setup() {
     Drawing.setupInputActions(viewer);
 }
 
-var _polygon = 1;
+let _polygon = 1;
 
 function createPolygonFromXYs(xyArray, color) {
-    var degreeArray = [];
+    let degreeArray = [];
     xyArray.forEach(element => {
         const cords = Box.latlonFromXY(element[0], element[1]);
         degreeArray.push(cords.lat);
