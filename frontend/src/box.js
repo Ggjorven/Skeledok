@@ -10,7 +10,7 @@ var _box = 1;
 const top_right_lat = 5.77465380114684;
 const top_left_lon = 53.194528716741345;
 
-function latlonFromXY(xMeters, yMeters) {
+export function latlonFromXY(xMeters, yMeters) {
     // gemiddelde meters per graad latitude ~111320
     const metersPerDegLat = 111320.0;
 
@@ -34,7 +34,7 @@ function latlonFromXY(xMeters, yMeters) {
 //simpel via Blender. Zie de volgende tutorial: https://www.youtube.com/watch?v=mURA2g1rOSc
 export function createBox(x, y, width, depth, height, rotation, color, viewer) {
     const cords = latlonFromXY(x, y);
-    return createBoxLatLon(cords, width, depth, height, rotation, color);
+    return createBoxLatLon(cords, width, depth, height, rotation, color, viewer);
 }
 
 function createBoxLatLon(cords, width, depth, height, rotation, color, viewer) {

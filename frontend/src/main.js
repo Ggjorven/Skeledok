@@ -83,9 +83,9 @@ function setup() {
         },
     });
 
-    createModel("resources/models/Cesium_Man.glb", latlonFromXY(220, 70), 0);
+    createModel("resources/models/Cesium_Man.glb", Box.latlonFromXY(220, 70), 0);
 
-    createModel("resources/models/strange_building.glb", latlonFromXY(240, 70), 0);
+    createModel("resources/models/strange_building.glb", Box.latlonFromXY(240, 70), 0);
 
     Drawing.setupInputActions(viewer);
 }
@@ -95,7 +95,7 @@ var _polygon = 1;
 function createPolygonFromXYs(xyArray, color) {
     var degreeArray = [];
     xyArray.forEach(element => {
-        const cords = latlonFromXY(element[0], element[1]);
+        const cords = Box.latlonFromXY(element[0], element[1]);
         degreeArray.push(cords.lat);
         degreeArray.push(cords.lon);
     });
@@ -180,15 +180,6 @@ function handleMouseClick(event) {
     }
 }
 */
-
-function create3DObject(basePolygon, height) {
-    if (basePolygon.polygon.extrudedHeight == undefined) {
-        basePolygon.polygon.extrudedHeight = height;
-    }
-
-    //Deze extrudedHeight komt heel goed van pas
-    basePolygon.polygon.extrudedHeight *= 1.5;
-}
 
 const chatWindow = document.getElementById("chat-window");
 const openChatBtn = document.getElementById("open-chat-btn")

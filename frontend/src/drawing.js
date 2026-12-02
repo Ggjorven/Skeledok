@@ -115,3 +115,12 @@ function createPoint(worldPosition, viewer) {
         },
     });
 }
+
+function create3DObject(basePolygon, height) {
+    if (basePolygon.polygon.extrudedHeight === undefined) {
+        basePolygon.polygon.extrudedHeight = height;
+    }
+
+    //Deze extrudedHeight komt heel goed van pas
+    basePolygon.polygon.extrudedHeight *= 1.5;
+}
