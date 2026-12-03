@@ -8,8 +8,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
+import skeledok.core.Logger;
+
 // NOTE: This is a BEAN, it gets constructed by Spring Boot
-// TODO: I think?
+// When it is injected into the AIService class
 @Component
 public class OllamaAI implements AI {
 	///////////////////////////////////////////////////////////
@@ -36,6 +38,8 @@ public class OllamaAI implements AI {
 
 	@Override
 	public void init() {
+		Logger.info("Initializing ollama AI...");
+
 		try {
 			mClient.post().uri("/api/show").body(Map.of("model", mModel)).retrieve().toBodilessEntity();
 		} catch (RestClientException ex) {
