@@ -45,6 +45,9 @@ client/public/**
 # Mac OS
 **/.DS_Store
 
+# Architecture
+**/**.lock
+
 # Docker data
 client/node_modules_dev
 
