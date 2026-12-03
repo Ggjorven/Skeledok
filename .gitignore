@@ -49,10 +49,10 @@ client/public/**
 **/**.lock
 
 # Docker data
-client/node_modules_dev
+frontend/node_modules_dev
 
-server/.container-cache
+backend/.container-cache
 
-server/models/
-server/database/
-server/database-dev/
+backend/models/
+backend/database/
+backend/database-dev/
