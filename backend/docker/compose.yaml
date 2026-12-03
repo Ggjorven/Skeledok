@@ -5,6 +5,7 @@ services:
       dockerfile: ./docker/Dockerfile
     container_name: skeledok-rest-api
     environment:
+      - SKELEDOK_OLLAMA_URL=http://skeledok-llm:11434
       - SPRING_DATASOURCE_URL=jdbc:postgresql://skeledok-db:5432/skeledok-db
     ports:
       - "8080:8080"

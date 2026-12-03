@@ -16,6 +16,7 @@ services:
       - ../settings.gradle.kts:/app/settings.gradle.kts:z
       - ../application-dev.yml:/app/application-dev.yml:z
     environment:
+      - SKELEDOK_OLLAMA_URL=http://skeledok-llm-dev:11434
       - SPRING_PROFILES_ACTIVE=dev
       - SPRING_DATASOURCE_URL=jdbc:postgresql://skeledok-db-dev:5432/skeledok-db-dev
     ports:
