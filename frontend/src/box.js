@@ -32,30 +32,30 @@ export function latlonFromXY(xMeters, yMeters) {
 //dus op elk vlak herhaald zal worden. Dit ziet er niet super uit.
 //De oplossing is om een eigen model te maken met textures. Dit kan vrij
 //simpel via Blender. Zie de volgende tutorial: https://www.youtube.com/watch?v=mURA2g1rOSc
-export function createBox(x, y, width, depth, height, rotation, color, viewer) {
-    const cords = latlonFromXY(x, y);
-    return createBoxLatLon(cords, width, depth, height, rotation, color, viewer);
+export function createBox(x, y, width, depth, height, rotation, texture, viewer) {
+    const coords = latlonFromXY(x, y);
+    return createBoxLatLon(coords, width, depth, height, rotation, texture, viewer);
 }
 
-function createBoxLatLon(cords, width, depth, height, rotation, color, viewer) {
+function createBoxLatLon(coords, width, depth, height, rotation, texture, viewer) {
     return viewer.entities.add({
         name: "Box_" + _box++,
-        position: Cesium.Cartesian3.fromDegrees(cords.lat, cords.lon, height / 2.0),
+        position: Cesium.Cartesian3.fromDegrees(coords.lat, coords.lon, height / 2.0),
         box: {
             dimensions: new Cesium.Cartesian3(width, depth, height),
-            material: color
+            material: texture
         }
     });
 }
 
 /*
-export function createBoxXYZ(position, width, depth, height, rotation, color) {
+export function createBoxXYZ(position, width, depth, height, rotation, texture) {
     return viewer.entities.add({
         name: "Box_" + _box++,
         position: position,
         box: {
             dimensions: new Cesium.Cartesian3(width, depth, height),
-            material: color,
+            material: texture,
             heightReference: Cesium.HeightReference.CLAMP_TO_GROUND //IMPORTANT
         }
     });
@@ -63,6 +63,6 @@ export function createBoxXYZ(position, width, depth, height, rotation, color) {
 */
 
 export function moveEntity(entity, x, y) {
-    const cords = latlonFromXY(x, y);
-    entity.position = Cesium.Cartesian3.fromDegrees(cords.lat, cords.lon, entity.box.dimensions._value.z);
+    const coords = latlonFromXY(x, y);
+    entity.position = Cesium.Cartesian3.fromDegrees(coords.lat, coords.lon, entity.box.dimensions._value.z);
 }

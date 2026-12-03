@@ -95,9 +95,9 @@ let _polygon = 1;
 function createPolygonFromXYs(xyArray, color) {
     let degreeArray = [];
     xyArray.forEach(element => {
-        const cords = Box.latlonFromXY(element[0], element[1]);
-        degreeArray.push(cords.lat);
-        degreeArray.push(cords.lon);
+        const coords = Box.latlonFromXY(element[0], element[1]);
+        degreeArray.push(coords.lat);
+        degreeArray.push(coords.lon);
     });
 
     const _redPolygon = viewer.entities.add({
