@@ -28,8 +28,10 @@ public class AIService {
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
+	// NOTE: The qualifier makes it so the OllamaAI class gets injected
+	// NOTE 2: AITools are Components and all implementations get injected
 	public AIService(@Qualifier("ollamaAI") AI ai, List<AITool> tools) {
-		Logger.trace("Creating AIService.");
+		Logger.trace("Creating AIService using AI: {%s} with available tools: %s.", ai.toString(), tools.toString());
 
 		mAI = ai;
 		mTools = List.copyOf(tools);
@@ -64,6 +66,7 @@ public class AIService {
 					throw new IllegalStateException("AI returned no message content");
 				}
 
+				Logger.trace("Responding with: %s.", response.content());
 				return response.content();
 			}
 

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import skeledok.ai.AITool;
 
+// NOTE: This is a BEAN created by Spring Boot
 @Component
 public class CurrentTimeTool implements AITool {
 	///////////////////////////////////////////////////////////
