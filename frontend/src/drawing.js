@@ -93,6 +93,13 @@ export function setupInputActions(viewer) {
     // Redraw the shape so it's not dynamic and remove the dynamic shape.
     function terminateShape() {
         activeShapePoints.pop();
+        // loopt langs alle punten van het afgeronde vlak en rekent ze om van Cartesische coördinaten naar lengte- en breedtegraad (graden)
+        for (let i = 0; i < activeShapePoints.length; i++) {
+            const carto = Cesium.Cartographic.fromCartesian(activeShapePoints[i]);
+            const lon = Cesium.Math.toDegrees(carto.longitude);
+            const lat = Cesium.Math.toDegrees(carto.latitude);
+            console.log(i, lon, lat);
+        }
         drawShape(activeShapePoints, viewer);
         viewer.entities.remove(floatingPoint);
         viewer.entities.remove(activeShape);
