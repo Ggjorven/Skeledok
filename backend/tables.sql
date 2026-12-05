@@ -24,10 +24,22 @@ CREATE TABLE gebouw
     afmeting_id INT NOT NULL,
     model_path VARCHAR(255) NULL,
     texture_path VARCHAR(255) NULL,
-    --Vertices
     CONSTRAINT fk_gebouw_positie FOREIGN KEY (positie_id) REFERENCES positie (positie_id),
     CONSTRAINT fk_gebouw_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id)
 );
+
+CREATE TABLE vertex
+(
+    vertex_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    gebouw_id INT NOT NULL,
+    volgnr INT NOT NULL,
+    coords_lon DOUBLE PRECISION NOT NULL,
+    coords_lat DOUBLE PRECISION NOT NULL,
+
+    CONSTRAINT uq_vertex_volgnr UNIQUE (volgnr, gebouw_id),
+    CONSTRAINT fk_vertex_gebouw FOREIGN KEY (gebouw_id) REFERENCES gebouw (gebouw_id) ON DELETE CASCADE
+);
+
 CREATE INDEX idx_gebouw_naam ON gebouw (gebouw_naam);
 
 CREATE TABLE weg
