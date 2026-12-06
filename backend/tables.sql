@@ -1,4 +1,5 @@
 CREATE TYPE WEG_TYPE_ENUM AS ENUM ('hoofdweg', 'zijweg', 'fietspad', 'voetpad');
+CREATE TYPE PERSOON_TYPE_ENUM AS ENUM ('bewoner', 'medewerker');
 
 CREATE TABLE positie
 (
@@ -16,16 +17,38 @@ CREATE TABLE afmeting
     depth DECIMAL(10, 3) NOT NULL
 );
 
+CREATE TABLE bouwblok_type_m3 -- A-D
+(
+    bouwblok_type_m3_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    type_gebouw VARCHAR(255) NOT NULL UNIQUE,
+    kosten_prijs DECIMAL(10, 3) NOT NULL,
+    opbrengst DECIMAL NOT NULL,
+    aantal_personen DOUBLE PRECISION NOT NULL,
+    persoon_type PERSOON_TYPE_ENUM NOT NULL,
+    leefbaarheids_score INT NOT NULL CHECK (leefbaarheids_score BETWEEN 1 AND 10)
+);
+
 CREATE TABLE gebouw
 (
     gebouw_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     gebouw_naam VARCHAR(255) NOT NULL,
     positie_id INT NOT NULL,
     afmeting_id INT NOT NULL,
+    bouwblok_type_m3_id INT NOT NULL,
     model_path VARCHAR(255) NULL,
     texture_path VARCHAR(255) NULL,
     CONSTRAINT fk_gebouw_positie FOREIGN KEY (positie_id) REFERENCES positie (positie_id),
-    CONSTRAINT fk_gebouw_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id)
+    CONSTRAINT fk_gebouw_afmeting FOREIGN KEY (afmeting_id) REFERENCES afmeting (afmeting_id),
+    CONSTRAINT fk_gebouw_type FOREIGN KEY (bouwblok_type_m3_id) REFERENCES bouwblok_type_m3 (bouwblok_type_m3_id)
+);
+
+CREATE TABLE bouwblok_type_m2 -- E-H
+(
+    bouwblok_type_m2_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    type_invulling VARCHAR(255) NOT NULL UNIQUE,
+    kosten_prijs DECIMAL(10, 3) NOT NULL,
+    opbrengst DECIMAL NOT NULL,
+    leefbaarheids_score INT NOT NULL CHECK (leefbaarheids_score BETWEEN 1 AND 10)
 );
 
 CREATE TABLE vertex
