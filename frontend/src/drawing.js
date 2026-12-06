@@ -93,6 +93,7 @@ export function setupInputActions(viewer) {
     // Redraw the shape so it's not dynamic and remove the dynamic shape.
     function terminateShape() {
         if (activeShapePoints.length - 1 < 3) {
+            resetDrawing();
             return;
         }
         activeShapePoints.pop();
@@ -112,15 +113,19 @@ export function setupInputActions(viewer) {
             const shape = drawShape(activeShapePoints, viewer);
             shape.polygon.extrudedHeight = height;
         }
+        resetDrawing();
+    }
+    handler.setInputAction(function (_event) {
+        terminateShape();
+    }, Cesium.ScreenSpaceEventType.RIGHT_CLICK);
+
+    function resetDrawing(){
         viewer.entities.remove(floatingPoint);
         viewer.entities.remove(activeShape);
         floatingPoint = undefined;
         activeShape = undefined;
         activeShapePoints = [];
     }
-    handler.setInputAction(function (_event) {
-        terminateShape();
-    }, Cesium.ScreenSpaceEventType.RIGHT_CLICK);
 }
 
 function createPoint(worldPosition, viewer) {
