@@ -94,12 +94,14 @@ export function setupInputActions(viewer) {
     function terminateShape() {
         activeShapePoints.pop();
         // loopt langs alle punten van het afgeronde vlak en rekent ze om van Cartesische coördinaten naar lengte- en breedtegraad (graden)
+        const  buildingPoints = [];
         for (let i = 0; i < activeShapePoints.length; i++) {
             const carto = Cesium.Cartographic.fromCartesian(activeShapePoints[i]);
-            const lon = Cesium.Math.toDegrees(carto.longitude);
-            const lat = Cesium.Math.toDegrees(carto.latitude);
-            console.log(i, lon, lat);
+            const coords_lon = Cesium.Math.toDegrees(carto.longitude);
+            const coords_lat = Cesium.Math.toDegrees(carto.latitude);
+            buildingPoints.push({volgnr : i, coords_lon, coords_lat});
         }
+        console.log(buildingPoints);
         drawShape(activeShapePoints, viewer);
         viewer.entities.remove(floatingPoint);
         viewer.entities.remove(activeShape);
