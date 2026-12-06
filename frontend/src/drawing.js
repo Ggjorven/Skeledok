@@ -38,8 +38,10 @@ export function setupInputActions(viewer) {
     //scope bereikbaar zijn. Wel moet je letten op leesbaarheid. Soms is het handiger om de variabelen
     //wel globaal te zetten.
     let activeShapePoints = [];
+    let pointEntities = [];
     let activeShape;
     let floatingPoint;
+
 
     const handler = new Cesium.ScreenSpaceEventHandler(viewer.canvas);
 
@@ -61,8 +63,9 @@ export function setupInputActions(viewer) {
                 }, false);
                 activeShape = drawShape(dynamicPositions, viewer);
             }
+            const point = createPoint(earthPosition, viewer);
             activeShapePoints.push(earthPosition);
-            createPoint(earthPosition, viewer);
+            pointEntities.push(point);
         }
     }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
@@ -115,6 +118,7 @@ export function setupInputActions(viewer) {
         }
         resetDrawing();
     }
+
     handler.setInputAction(function (_event) {
         terminateShape();
     }, Cesium.ScreenSpaceEventType.RIGHT_CLICK);
@@ -125,6 +129,10 @@ export function setupInputActions(viewer) {
         floatingPoint = undefined;
         activeShape = undefined;
         activeShapePoints = [];
+        for (let i = 0; i < pointEntities.length; i++) {
+            viewer.entities.remove(pointEntities[i]);
+        }
+        pointEntities = [];
     }
 }
 
