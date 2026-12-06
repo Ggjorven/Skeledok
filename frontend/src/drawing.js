@@ -92,6 +92,9 @@ export function setupInputActions(viewer) {
 
     // Redraw the shape so it's not dynamic and remove the dynamic shape.
     function terminateShape() {
+        if (activeShapePoints.length - 1 < 3) {
+            return;
+        }
         activeShapePoints.pop();
         // loopt langs alle punten van het afgeronde vlak en rekent ze om van Cartesische coördinaten naar lengte- en breedtegraad (graden)
         const  buildingPoints = [];
@@ -105,8 +108,10 @@ export function setupInputActions(viewer) {
         let answerHeight = prompt("Vul de gewenste hoogte in meter in");
         const height = parseFloat(answerHeight);
         console.log(height);
-        const shape = drawShape(activeShapePoints, viewer);
-        shape.polygon.extrudedHeight = height;
+        if (answerHeight !== null) {
+            const shape = drawShape(activeShapePoints, viewer);
+            shape.polygon.extrudedHeight = height;
+        }
         viewer.entities.remove(floatingPoint);
         viewer.entities.remove(activeShape);
         floatingPoint = undefined;
