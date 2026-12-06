@@ -110,7 +110,12 @@ export function setupInputActions(viewer) {
         }
         console.log(buildingPoints);
         let answerHeight = prompt("Vul de gewenste hoogte in meter in");
-        const height = parseFloat(answerHeight);
+        let height = parseHeight(answerHeight);
+
+        while (answerHeight !== null  &&  (Number.isNaN(height) || height < 0)) {
+            answerHeight = prompt("Ongeldige invoer.\\nVul een getal van 0 of hoger in:");
+            height = parseHeight(answerHeight);
+        }
         console.log(height);
         if (answerHeight !== null) {
             const shape = drawShape(activeShapePoints, viewer);
@@ -133,6 +138,13 @@ export function setupInputActions(viewer) {
             viewer.entities.remove(pointEntities[i]);
         }
         pointEntities = [];
+    }
+
+    function parseHeight(text) {
+        if (text === null) {
+            return NaN;
+        } const fixed = text.replace(",", ".");
+        return parseFloat(fixed);
     }
 }
 
