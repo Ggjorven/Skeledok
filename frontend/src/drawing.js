@@ -102,7 +102,11 @@ export function setupInputActions(viewer) {
             buildingPoints.push({volgnr : i, coords_lon, coords_lat});
         }
         console.log(buildingPoints);
-        drawShape(activeShapePoints, viewer);
+        let answerHeight = prompt("Vul de gewenste hoogte in meter in");
+        const height = parseFloat(answerHeight);
+        console.log(height);
+        const shape = drawShape(activeShapePoints, viewer);
+        shape.polygon.extrudedHeight = height;
         viewer.entities.remove(floatingPoint);
         viewer.entities.remove(activeShape);
         floatingPoint = undefined;
