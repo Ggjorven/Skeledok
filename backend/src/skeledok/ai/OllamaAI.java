@@ -49,7 +49,7 @@ public class OllamaAI implements AI {
 	}
 
 	@Override
-	public String chat(List<ChatMessage> messages) {
+	public ChatMessage chat(List<ChatMessage> messages, List<AITool> tools) {
 		if (messages == null || messages.isEmpty()) {
 			throw new IllegalArgumentException("Conversation must contain at least one message");
 		}
@@ -60,15 +60,26 @@ public class OllamaAI implements AI {
 			body.put("messages", List.copyOf(messages));
 			body.put("stream", false);
 
+			if (!tools.isEmpty()) {
+				body.put("tools", tools.stream().map(tool -> Map.of(
+						"type", "function",
+						"function", Map.of(
+								"name", tool.name(),
+								"description", tool.description(),
+								"parameters", tool.parameters())))
+						.toList());
+			}
+
 			ChatResponse response = mClient.post().uri("/api/chat")
 					.body(body)
 					.retrieve().body(ChatResponse.class);
 
-			if (response == null || response.message() == null || response.message().content() == null) {
+			if (response == null || response.message() == null || (response.message().content() == null
+					&& (response.message().toolCalls() == null || response.message().toolCalls().isEmpty()))) {
 				throw new IllegalStateException("Ollama returned a response without message content");
 			}
 
-			return response.message().content(); // TODO: Maybe fix the return type
+			return response.message();
 		} catch (RestClientException ex) {
 			throw new IllegalStateException("Ollama chat request failed for model '" + mModel + "'", ex);
 		}
