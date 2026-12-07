@@ -5,5 +5,5 @@ import java.util.List;
 public interface AI {
 	void init();
 
-	String chat(List<ChatMessage> messages);
+	ChatMessage chat(List<ChatMessage> messages, List<AITool> tools);
 }
