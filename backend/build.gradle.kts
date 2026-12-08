@@ -39,6 +39,9 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-validation")
 	testImplementation("org.springframework.boot:spring-boot-starter-validation-test")
 
+    implementation("org.mapstruct:mapstruct:1.6.3")
+    annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
+
 	runtimeOnly("org.postgresql:postgresql")
 
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
