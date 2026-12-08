@@ -3,6 +3,7 @@ import "cesium/Build/Cesium/Widgets/widgets.css";
 
 import * as Drawing from "./drawing"
 import * as Box from "./box"
+import * as Dashboard from "./dashboard"
 
 window.onload = setup;
 

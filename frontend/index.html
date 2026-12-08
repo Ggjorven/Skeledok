@@ -14,6 +14,7 @@
         <div id="cesium-container" style="margin: 0px; padding: 0px;">
             <!-- Button to open the chat window -->
             <button id="open-chat-btn" onclick="openChat()">Open Chat</button>
+            <button id="dashboard-btn" onclick="openDash()"> Dashboard </button>
 
             <!-- Chat Window -->
             <div id="chat-window" style="display: none">
@@ -44,6 +45,77 @@
                             <button id="chat-submit" type="submit">Submit</button>
                         </form>
                     </div>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div id="dashboard" style="display: none">
+                <div id="dashboard-header">
+                    <div id="col-dashboard-title">
+                        <h2>Dashboard Digital Twin</h2>
+                    </div>
+                    <div id="col-dashboard-buttons">
+                        <button id="minimize-dashboard-btn" onclick="minimizeDash()">—</button>
+                    </div>
+                </div>
+
+                <div id="dashboard-Data">
+                    <!-- DOELEN -->
+                    <div class="dash-section">
+                        <h3 class="dash-section-title">Doelen</h3>
+                        <div class="goals-grid" id="goals-grid"></div>
+                    </div>
+
+                    <!-- BOUWBLOKKEN -->
+                    <div class="dash-section">
+                        <h3 class="dash-section-title">Bouwblokken (A–H)</h3>
+                        <div class="table-wrap">
+                            <table class="blocks-table">
+                                <thead>
+                                <tr>
+                                    <th>Blok</th>
+                                    <th>Aantal</th>
+                                    <th>Kosten</th>
+                                    <th>Opbrengst</th>
+                                    <th>Winst</th>
+                                    <th>Pers.</th>
+                                    <th>Punten</th>
+                                </tr>
+                                </thead>
+                                <tbody id="blocks-tbody"></tbody>
+                            </table>
+                        </div>
+                        <p class="hint">Opbrengst = kosten × (1 + opbrengst%). Winst = opbrengst − kosten.</p>
+                    </div>
+
+                    <!-- PARKEREN -->
+                    <div class="dash-section">
+                        <h3 class="dash-section-title">Parkeren</h3>
+                        <div class="parking-config">
+                            <div class="parking-row">
+                                <span>Onoverdekt (G):</span>
+                                <input type="number" id="m2-uncovered" value="25" min="1" step="1">
+                                <span>m² per plek</span>
+                            </div>
+                            <div class="parking-row">
+                                <span>Overdekt (H):</span>
+                                <input type="number" id="m2-covered" value="25" min="1" step="1">
+                                <span>m² per plek</span>
+                            </div>
+                            <div id="parking-summary" class="parking-summary"></div>
+                        </div>
+                    </div>
+
+                    <!-- TOTAALOVERZICHT -->
+                    <div class="dash-section">
+                        <h3 class="dash-section-title">Totaaloverzicht</h3>
+                        <div class="summary-grid" id="summary-grid"></div>
+                    </div>
+                </div>
+
+                <div id="dashboard-footer">
+                    <button class="dash-btn" onclick="resetDashboard()">Reset</button>
+                    <button class="dash-btn" onclick="loadExample()">Voorbeeld</button>
                 </div>
             </div>
         </div>

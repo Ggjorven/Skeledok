@@ -135,3 +135,326 @@ body {
     background: lightgrey;
   }
 }
+
+/* ---------- Dashboard ---------- */
+#dashboard {
+  position: absolute;
+  top: 4rem;
+  bottom: 1rem;
+  left: 25px;
+  right: 25px;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  max-width: 40rem;
+  max-height: 50rem;
+
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-family: "Open Sans", Verdana, Geneva, sans-serif;
+  overflow: hidden;
+}
+
+#dashboard-header {
+  display: flex;
+  justify-content: space-between;
+
+  height: 5rem;
+  padding: 0 1.5rem 0 2rem;
+  background: #661AEE;
+}
+
+#col-dashboard-title {
+  display: flex;
+  align-items: center;
+
+  & > h2 {
+    font-size: 1.3rem;
+    color: white;
+  }
+}
+
+#col-dashboard-buttons {
+  display: flex;
+  align-items: center;
+}
+
+#dashboard-btn {
+  position: absolute;
+  left: 100px;
+  top: 0;
+  z-index: 1;
+  border: none;
+  background: #661AEE;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 3rem;
+  margin: 1rem;
+}
+
+#minimize-dashboard-btn {
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+  background: none;
+  border: none;
+  border-radius: 0.5rem;
+}
+
+#minimize-dashboard-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#dashboard-Data {
+  flex: 1;
+  overflow-y: scroll;
+  padding: 0.75rem 1rem;
+
+  scrollbar-width: thin;
+  scrollbar-color: #661AEE #f3eefe;
+}
+
+#dashboard-Data::-webkit-scrollbar       { width: 10px; }
+#dashboard-Data::-webkit-scrollbar-track { background: #f3eefe; border-radius: 10px; }
+#dashboard-Data::-webkit-scrollbar-thumb { background: #661AEE; border-radius: 10px; }
+#dashboard-Data::-webkit-scrollbar-thumb:hover { background: #4e15b3; }
+
+#dashboard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+
+  height: 3.5rem;
+  padding: 0 1.5rem;
+  background: #f3eefe;
+}
+
+.dash-btn {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  color: white;
+  background: #661AEE;
+  border: none;
+  border-radius: 1.5rem;
+}
+
+.dash-btn:hover {
+  background: #4e15b3;
+}
+
+
+/* ---------- Secties ---------- */
+.dash-section {
+  margin-bottom: 2rem;
+}
+
+.dash-section-title {
+  margin: 0 0 0.5rem 0;
+  padding-bottom: 0.3rem;
+  font-size: 1rem;
+  color: #333;
+  border-bottom: 2px solid #eee;
+}
+
+
+/* ---------- Doelen ---------- */
+.goals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.goal-card {
+  position: relative;
+  padding: 0.7rem 0.7rem;
+  border-radius: 0.5rem;
+}
+
+.goal-card.met {
+  background: #eaf9ee;
+}
+.goal-card.not-met {
+  background: #fdeeee;
+}
+
+.goal-label {
+  font-size: 0.72rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.goal-values {
+  margin: 0.15rem 0 0.35rem 0;
+  font-size: 0.88rem;
+  font-weight: bold;
+}
+
+.goal-sep    { color: #aaa; font-weight: normal; }
+.goal-target { color: #777; font-weight: normal; }
+
+.goal-bar {
+  height: 0.4rem;
+  background: #e6e6e6;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.goal-fill {
+  height: 100%;
+  border-radius: 1rem;
+}
+.goal-fill.met     { background: #2ecc71; }
+.goal-fill.not-met { background: #e74c3c; }
+
+.goal-status {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.goal-status.met     { color: #2ecc71; }
+.goal-status.not-met { color: #e74c3c; }
+
+
+/* ---------- Bouwblokken-tabel ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.blocks-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+.blocks-table th {
+  padding: 0.4rem 0.4rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #4a2a8a;
+  background: #f3eefe;
+  white-space: nowrap;
+}
+.blocks-table td {
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+}
+
+.blocks-table tr:hover td { background: #fcfaff; }
+.blocks-table td:first-child {
+  color: #661AEE;
+  font-weight: bold;
+  padding-left: 1rem;
+}
+
+.block-input {
+  width: 5.5rem;
+  padding: 0.2rem 0.3rem;
+  text-align: right;
+  font-size: 0.8rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 0.35rem;
+}
+
+.block-input:focus {
+  outline: 2px solid #661AEE55;
+  border-color: #661AEE;
+}
+
+.hint {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.7rem;
+  color: #999;
+}
+
+
+/* ---------- Parkeren ---------- */
+.parking-config {
+  padding: 0.6rem 0.8rem;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 0.75rem;
+}
+
+.parking-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.80rem;
+}
+
+.parking-row input {
+  width: 4rem;
+  padding: 0.2rem 0.2rem;
+  text-align: right;
+  font-size: 0.80rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 0.35rem;
+}
+
+.parking-summary {
+  margin-top: 0.40rem;
+  font-size: 0.80rem;
+}
+
+.parking-total {
+  padding: 0.3rem 0.3rem;
+  font-weight: bold;
+  border-radius: 0.5rem;
+}
+
+.parking-total.goal-met     { background: #eaf9ee; color: #1e7d3a; }
+.parking-total.goal-not-met { background: #fdeeee; color: #b3261e; }
+
+.parking-breakdown {
+  margin-top: 0.25rem;
+  font-size: 0.7rem;
+  color: #777;
+}
+
+
+/* ---------- Totaaloverzicht ---------- */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.summary-card {
+  padding: 0.60rem 0.60rem;
+  background: #f8f6ff;
+  border-radius: 0.5rem;
+}
+
+.summary-card.positive {
+  background: #eaf9ee;
+}
+.summary-card.negative {
+  background: #fdeeee;
+}
+
+.summary-label {
+  font-size: 0.7rem;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.summary-value {
+  margin-top: 0.1rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #222;
+}
