@@ -139,15 +139,12 @@ body {
 /* ---------- Dashboard ---------- */
 #dashboard {
   position: absolute;
-  inset: 4rem 25px 1rem 25px;
+  inset: 4rem 25px 1rem;
   z-index: 1;
-
   display: flex;
   flex-direction: column;
-
   max-width: 40rem;
   max-height: 50rem;
-
   background: white;
   border-radius: 1rem;
   box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
@@ -158,7 +155,6 @@ body {
 #dashboard-header {
   display: flex;
   justify-content: space-between;
-
   height: 5rem;
   padding: 0 1.5rem 0 2rem;
   background: #661AEE;
@@ -168,6 +164,7 @@ body {
   display: flex;
   align-items: center;
 }
+
 #col-dashboard-title h2 {
   font-size: 1.3rem;
   color: white;
@@ -212,22 +209,20 @@ body {
   flex: 1;
   overflow-y: scroll;
   padding: 0.75rem 1rem;
-
   scrollbar-width: thin;
   scrollbar-color: #661AEE #f3eefe;
 }
 
-#dashboard-Data::-webkit-scrollbar       { width: 10px; }
-#dashboard-Data::-webkit-scrollbar-track { background: #f3eefe; border-radius: 10px; }
-#dashboard-Data::-webkit-scrollbar-thumb { background: #661AEE; border-radius: 10px; }
-#dashboard-Data::-webkit-scrollbar-thumb:hover { background: #4e15b3; }
+#dashboard-data::-webkit-scrollbar       { width: 10px; }
+#dashboard-data::-webkit-scrollbar-track { background: #f3eefe; border-radius: 10px; }
+#dashboard-data::-webkit-scrollbar-thumb { background: #661AEE; border-radius: 10px; }
+#dashboard-data::-webkit-scrollbar-thumb:hover { background: #4e15b3; }
 
 #dashboard-footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 0.5rem;
-
   height: 3.5rem;
   padding: 0 1.5rem;
   background: #f3eefe;
@@ -278,6 +273,7 @@ body {
 .goal-card.met {
   background: #eaf9ee;
 }
+
 .goal-card.not-met {
   background: #fdeeee;
 }
@@ -296,6 +292,7 @@ body {
 }
 
 .goal-sep    { color: #aaa; font-weight: normal; }
+
 .goal-target { color: #777; font-weight: normal; }
 
 .goal-bar {
@@ -310,6 +307,7 @@ body {
   border-radius: 1rem;
 }
 .goal-fill.met     { background: #2ecc71; }
+
 .goal-fill.not-met { background: #e74c3c; }
 
 .goal-status {
@@ -320,6 +318,7 @@ body {
   font-weight: bold;
 }
 .goal-status.met     { color: #2ecc71; }
+
 .goal-status.not-met { color: #e74c3c; }
 
 
@@ -333,6 +332,7 @@ body {
   border-collapse: collapse;
   font-size: 0.8rem;
 }
+
 .blocks-table th {
   padding: 0.4rem;
   text-align: left;
@@ -342,18 +342,20 @@ body {
   background: #f3eefe;
   white-space: nowrap;
 }
+
 .blocks-table td {
   padding: 0.3rem 0.4rem;
   border-bottom: 1px solid #eee;
   white-space: nowrap;
 }
 
-.blocks-table tr:hover td { background: #fcfaff; }
 .blocks-table td:first-child {
   color: #661AEE;
   font-weight: bold;
   padding-left: 1rem;
 }
+
+.blocks-table tr:hover td { background: #fcfaff; }
 
 .block-input {
   width: 5.5rem;
@@ -370,7 +372,7 @@ body {
 }
 
 .hint {
-  margin: 0.35rem 0 0 0;
+  margin: 0.35rem 0 0;
   font-size: 0.7rem;
   color: #999;
 }
@@ -413,6 +415,7 @@ body {
 }
 
 .parking-total.goal-met     { background: #eaf9ee; color: #1e7d3a; }
+
 .parking-total.goal-not-met { background: #fdeeee; color: #b3261e; }
 
 .parking-breakdown {
@@ -438,6 +441,7 @@ body {
 .summary-card.positive {
   background: #eaf9ee;
 }
+
 .summary-card.negative {
   background: #fdeeee;
 }
