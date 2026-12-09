@@ -2,9 +2,6 @@ package skeledok.entities;
 
 import jakarta.persistence.*;
 
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-
 @Entity
 @Table(name = "road")
 public class Road {
@@ -31,8 +28,7 @@ public class Road {
 	private String mTexturePath;
 
 	@Enumerated(EnumType.STRING)
-	@JdbcTypeCode(SqlTypes.NAMED_ENUM)
-	@Column(name = "road_type", nullable = false, columnDefinition = "ROAD_TYPE_ENUM")
+	@Column(name = "road_type", nullable = false)
 	private RoadType mRoadType;
 
 	///////////////////////////////////////////////////////////
