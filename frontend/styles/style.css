@@ -139,10 +139,7 @@ body {
 /* ---------- Dashboard ---------- */
 #dashboard {
   position: absolute;
-  top: 4rem;
-  bottom: 1rem;
-  left: 25px;
-  right: 25px;
+  inset: 4rem 25px 1rem 25px;
   z-index: 1;
 
   display: flex;
@@ -153,7 +150,7 @@ body {
 
   background: white;
   border-radius: 1rem;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
   font-family: "Open Sans", Verdana, Geneva, sans-serif;
   overflow: hidden;
 }
@@ -170,11 +167,10 @@ body {
 #col-dashboard-title {
   display: flex;
   align-items: center;
-
-  & > h2 {
-    font-size: 1.3rem;
-    color: white;
-  }
+}
+#col-dashboard-title h2 {
+  font-size: 1.3rem;
+  color: white;
 }
 
 #col-dashboard-buttons {
@@ -209,10 +205,10 @@ body {
 }
 
 #minimize-dashboard-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgb(255 255 255 / 15%)
 }
 
-#dashboard-Data {
+#dashboard-data {
   flex: 1;
   overflow-y: scroll;
   padding: 0.75rem 1rem;
@@ -258,7 +254,7 @@ body {
 }
 
 .dash-section-title {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.5rem;
   padding-bottom: 0.3rem;
   font-size: 1rem;
   color: #333;
@@ -275,7 +271,7 @@ body {
 
 .goal-card {
   position: relative;
-  padding: 0.7rem 0.7rem;
+  padding: 0.7rem;
   border-radius: 0.5rem;
 }
 
@@ -294,7 +290,7 @@ body {
 }
 
 .goal-values {
-  margin: 0.15rem 0 0.35rem 0;
+  margin: 0.15rem 0 0.35rem;
   font-size: 0.88rem;
   font-weight: bold;
 }
@@ -338,7 +334,7 @@ body {
   font-size: 0.8rem;
 }
 .blocks-table th {
-  padding: 0.4rem 0.4rem;
+  padding: 0.4rem;
   text-align: left;
   font-size: 0.8rem;
   font-weight: bold;
@@ -398,7 +394,7 @@ body {
 
 .parking-row input {
   width: 4rem;
-  padding: 0.2rem 0.2rem;
+  padding: 0.2rem;
   text-align: right;
   font-size: 0.80rem;
   border: 1px solid #d0d0d0;
@@ -411,7 +407,7 @@ body {
 }
 
 .parking-total {
-  padding: 0.3rem 0.3rem;
+  padding: 0.3rem;
   font-weight: bold;
   border-radius: 0.5rem;
 }
@@ -434,7 +430,7 @@ body {
 }
 
 .summary-card {
-  padding: 0.60rem 0.60rem;
+  padding: 0.60rem;
   background: #f8f6ff;
   border-radius: 0.5rem;
 }
