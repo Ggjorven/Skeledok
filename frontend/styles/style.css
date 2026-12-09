@@ -41,6 +41,12 @@ body {
   align-items: center;
 }
 
+/*Dashboard code*/
+#col-dashboard-title h2 {
+  font-size: 1.3rem;
+  color: white;
+}
+
 #chat-header #col-title h2 {
   font-weight: bold;
   color: white;
@@ -165,10 +171,10 @@ body {
   align-items: center;
 }
 
-#col-dashboard-title h2 {
-  font-size: 1.3rem;
-  color: white;
-}
+/*#col-dashboard-title h2 {*/
+/*  font-size: 1.3rem;*/
+/*  color: white;*/
+/*}*/
 
 #col-dashboard-buttons {
   display: flex;
