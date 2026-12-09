@@ -41,7 +41,7 @@ body {
   align-items: center;
 }
 
-/*Dashboard code*/
+/* Dashboard code */
 #col-dashboard-title h2 {
   font-size: 1.3rem;
   color: white;
@@ -170,11 +170,6 @@ body {
   display: flex;
   align-items: center;
 }
-
-/*#col-dashboard-title h2 {*/
-/*  font-size: 1.3rem;*/
-/*  color: white;*/
-/*}*/
 
 #col-dashboard-buttons {
   display: flex;
