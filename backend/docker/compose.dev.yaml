@@ -39,7 +39,6 @@ services:
       - PGDATA=/data
     volumes:
       - ./../database-dev:/data:z
-      - ./../tables.sql:/docker-entrypoint-initdb.d/tables.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
