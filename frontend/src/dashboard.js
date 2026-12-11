@@ -1,22 +1,22 @@
 /* ==================== DASHBOARD ==================== */
 
 const DASHBOARD_BLOCKS = {
-    A: { name: 'Vrijstaand huis',            unit: 'm³', cost: 500,  revPct: 0.12, persons: 0.005, personType: 'inwoner',   points: 4  },
-    B: { name: 'Rijtjeswoning',              unit: 'm³', cost: 400,  revPct: 0.08, persons: 0.01,  personType: 'inwoner',   points: 6  },
-    C: { name: 'Appartement',                unit: 'm³', cost: 300,  revPct: 0.12, persons: 0.006, personType: 'inwoner',   points: 5  },
-    D: { name: 'Bedrijfsgebouw',             unit: 'm³', cost: 200,  revPct: 0.15, persons: 0.018, personType: 'werknemer', points: 2  },
-    E: { name: 'Park/groen',                 unit: 'm²', cost: 150,  revPct: 0,    persons: 0,     personType: null,        points: 10 },
-    F: { name: 'Wegen',                      unit: 'm²', cost: 100,  revPct: 0.05, persons: 0,     personType: null,        points: 8  },
-    G: { name: 'Parkeerplaatsen',            unit: 'm²', cost: 100,  revPct: 0.1,  persons: 0,     personType: null,        points: 6  },
-    H: { name: 'Parkeerplaatsen overdekt',   unit: 'm²', cost: 1500, revPct: 0.15, persons: 0,     personType: null,        points: 10 }
+    A: { name: 'Vrijstaand huis',            unit: 'm³', cost: 500,  revenuePercentage: 0.12, persons: 0.005, personType: 'inwoner',   points: 4  },
+    B: { name: 'Rijtjeswoning',              unit: 'm³', cost: 400,  revenuePercentage: 0.08, persons: 0.01,  personType: 'inwoner',   points: 6  },
+    C: { name: 'Appartement',                unit: 'm³', cost: 300,  revenuePercentage: 0.12, persons: 0.006, personType: 'inwoner',   points: 5  },
+    D: { name: 'Bedrijfsgebouw',             unit: 'm³', cost: 200,  revenuePercentage: 0.15, persons: 0.018, personType: 'werknemer', points: 2  },
+    E: { name: 'Park/groen',                 unit: 'm²', cost: 150,  revenuePercentage: 0,    persons: 0,     personType: null,        points: 10 },
+    F: { name: 'Wegen',                      unit: 'm²', cost: 100,  revenuePercentage: 0.05, persons: 0,     personType: null,        points: 8  },
+    G: { name: 'Parkeerplaatsen',            unit: 'm²', cost: 100,  revenuePercentage: 0.1,  persons: 0,     personType: null,        points: 6  },
+    H: { name: 'Parkeerplaatsen overdekt',   unit: 'm²', cost: 1500, revenuePercentage: 0.15, persons: 0,     personType: null,        points: 10 }
 };
 
 const TOTAL_SPOORDOK_AREA = 275000;
 
 const dashboardState = {
-    quantities: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 },
-    m2PerUncoveredSpot: 25,
-    m2PerCoveredSpot: 25
+    amounts: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 },
+    m2PerUncoveredSpot: 25, // kan veranderen het is een beetje te groot 25m²
+    m2PerCoveredSpot: 25 // kan veranderen het is een beetje te groot 25m²
 };
 
 /* ---------- Initialisatie ---------- */
@@ -25,12 +25,15 @@ function initDashboard() {
     if (!tbody) return;
 
     tbody.innerHTML = '';
+
+    // Bouw de tabelrijen
     Object.keys(DASHBOARD_BLOCKS).forEach(key => {
-        const b = DASHBOARD_BLOCKS[key];
+        const block = DASHBOARD_BLOCKS[key];
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td title="${b.name} — per ${b.unit}">${key}</td>
-            <td><input type="number" class="block-input" data-block="${key}" value="0" min="0" step="1000"></td>
+            <td title="${block.name} — per ${block.unit}">${key}</td>
+            <td class="cell-description"     data-block="${key}">${block.name}</td>
+            <td><input type="number" class="block-input" data-block="${key}" value="0" min="0" step="100"></td>
             <td class="cell-cost"     data-block="${key}">€0</td>
             <td class="cell-revenue"  data-block="${key}">€0</td>
             <td class="cell-profit"   data-block="${key}">€0</td>
@@ -42,19 +45,20 @@ function initDashboard() {
 
     document.querySelectorAll('.block-input').forEach(input => {
         input.addEventListener('input', () => {
-            dashboardState.quantities[input.dataset.block] = parseFloat(input.value) || 0;
+            dashboardState.amounts[input.dataset.block] = parseFloat(input.value) || 0;
             updateDashboard();
         });
     });
 
-    const uncov = document.getElementById('m2-uncovered');
-    const cov   = document.getElementById('m2-covered');
-    if (uncov) uncov.addEventListener('input', () => {
-        dashboardState.m2PerUncoveredSpot = Math.max(1, parseFloat(uncov.value) || 25);
+    // De parkeer-instellingen
+    const uncoveredInput = document.getElementById('m2-uncovered');
+    const coveredInput   = document.getElementById('m2-covered');
+    if (uncoveredInput) uncoveredInput.addEventListener('input', () => {
+        dashboardState.m2PerUncoveredSpot = Math.max(1, parseFloat(uncoveredInput.value) || 25);
         updateDashboard();
     });
-    if (cov) cov.addEventListener('input', () => {
-        dashboardState.m2PerCoveredSpot = Math.max(1, parseFloat(cov.value) || 25);
+    if (coveredInput) coveredInput.addEventListener('input', () => {
+        dashboardState.m2PerCoveredSpot = Math.max(1, parseFloat(coveredInput.value) || 25);
         updateDashboard();
     });
 
@@ -64,54 +68,102 @@ function initDashboard() {
 
 /* ---------- Berekeningen ---------- */
 function calculateDashboard() {
-    const q = dashboardState.quantities;
+    const amounts = dashboardState.amounts;
     const results = {};
-    let totalCost = 0, totalRevenue = 0, totalProfit = 0;
-    let totalResidents = 0, totalWorkers = 0, totalPoints = 0;
-    let totalVolume = 0, totalArea = 0, businessVolume = 0;
-    let weightedPointsSum = 0, weightedPointsQty = 0;
+    let totalCost = 0;
+    let totalRevenue = 0;
+    let totalProfit = 0;
+    let totalResidents = 0;
+    let totalWorkers = 0;
+    let totalPoints = 0;
+    let totalVolume = 0; // m³ (bebouwing)
+    let totalArea = 0;   // m² (grond)
+    let businessVolume = 0; // Alleen de m³ van blok D
+    let totalWeightedPoints = 0;
+    let totalWeightAmount = 0;
 
     Object.keys(DASHBOARD_BLOCKS).forEach(key => {
-        const b = DASHBOARD_BLOCKS[key];
-        const qty = q[key] || 0;
-        const cost = qty * b.cost;
-        const revenue = cost * (1 + b.revPct);
+        const block = DASHBOARD_BLOCKS[key];
+        const amount = amounts[key] || 0;
+        const cost = amount * block.cost;
+        const revenue = cost * (1 + block.revenuePercentage);
         const profit = revenue - cost;
-        const persons = qty * b.persons;
-        const points = qty * b.points;
+        const persons = amount * block.persons;
+        const points = amount * block.points;
 
-        results[key] = { qty, cost, revenue, profit, persons, points };
+        results[key] = { amount, cost, revenue, profit, persons, points };
 
         totalCost    += cost;
         totalRevenue += revenue;
         totalProfit  += profit;
         totalPoints  += points;
 
-        if (b.personType === 'inwoner')   totalResidents += persons;
-        if (b.personType === 'werknemer') totalWorkers   += persons;
+        if (block.personType === 'inwoner'){
+            totalResidents += persons;
+        }
+        if (block.personType === 'werknemer'){
+            totalWorkers   += persons;
+        }
 
-        if (b.unit === 'm³') totalVolume += qty;
-        else                 totalArea   += qty;
+        if (block.unit === 'm³'){
+            totalVolume += amount;
+        } else{
+            totalArea   += amount;
+        }
 
-        if (key === 'D') businessVolume = qty;
+        // Bewaar specifiek het volume van bedrijfsgebouwen voor de 20% check
+        if (key === 'D') {
+            businessVolume = amount;
+        }
 
-        if (qty > 0) {
-            weightedPointsSum += qty * b.points;
-            weightedPointsQty += qty;
+        if (amount > 0) {
+            totalWeightedPoints += amount * block.points;
+            totalWeightAmount += amount;
         }
     });
 
-    const naturePct   = TOTAL_SPOORDOK_AREA > 0 ? (q.E / TOTAL_SPOORDOK_AREA) * 100 : 0;
-    const businessPct = totalVolume > 0 ? (businessVolume / totalVolume) * 100 : 0;
-    const parkingSpots = (q.G / dashboardState.m2PerUncoveredSpot) + (q.H / dashboardState.m2PerCoveredSpot);
-    const avgNatureScore = weightedPointsQty > 0 ? weightedPointsSum / weightedPointsQty : 0;
+    // Doel 3: "minstens 20% van de oppervlakte". Alleen groen (E) telt.
+    let naturePercentage = 0;
+    if (TOTAL_SPOORDOK_AREA > 0) {
+        naturePercentage = (amounts.E / TOTAL_SPOORDOK_AREA) * 100;
+    }
+
+    // Doel 4: "max 20% van gehele bebouwing". Alleen volume (A+B+C+D).
+    let businessPercentage = 0;
+    if (totalVolume > 0) {
+        businessPercentage = (businessVolume / totalVolume) * 100;
+    }
+
+    // Doel 5: 4.500 plekken. De gebruiker vult m² in; wij rekenen om naar plekken.
+    const groundParkingSpots = amounts.G / dashboardState.m2PerUncoveredSpot;
+    const coveredParkingSpots = amounts.H / dashboardState.m2PerCoveredSpot;
+    const parkingSpots = groundParkingSpots + coveredParkingSpots;
+
+    let avgNatureScore = 0;
+    if (totalWeightAmount > 0) {
+        avgNatureScore = totalWeightedPoints / totalWeightAmount;
+    }
+
+    // Gebruikte oppervlakte (E + F + G + H)
+    const usedArea = amounts.E + amounts.F + amounts.G + amounts.H;
 
     return {
-        results, totalCost, totalRevenue, totalProfit,
-        totalResidents, totalWorkers, totalPoints,
-        totalVolume, totalArea, naturePct, businessPct,
-        parkingSpots, avgNatureScore,
-        usedArea: q.E + q.F + q.G + q.H
+        results,
+        totalCost,
+        totalRevenue,
+        totalProfit,
+        totalResidents,
+        totalWorkers,
+        totalPoints,
+        totalVolume,
+        totalArea,
+        naturePercentage,
+        businessPercentage,
+        groundParkingSpots,
+        coveredParkingSpots,
+        parkingSpots,
+        avgNatureScore,
+        usedArea
     };
 }
 
@@ -119,26 +171,37 @@ function calculateDashboard() {
 function updateDashboard() {
     const data = calculateDashboard();
 
+    // Update de tabel
     Object.keys(DASHBOARD_BLOCKS).forEach(key => {
-        const r = data.results[key];
-        document.querySelector(`.cell-cost[data-block="${key}"]`).textContent    = formatEuro(r.cost);
-        document.querySelector(`.cell-revenue[data-block="${key}"]`).textContent = formatEuro(r.revenue);
-        document.querySelector(`.cell-profit[data-block="${key}"]`).textContent  = formatEuro(r.profit);
-        document.querySelector(`.cell-persons[data-block="${key}"]`).textContent = formatNumber(Math.round(r.persons));
-        document.querySelector(`.cell-points[data-block="${key}"]`).textContent  = formatNumber(Math.round(r.points));
+        const result = data.results[key];
+        document.querySelector(`.cell-cost[data-block="${key}"]`).textContent    = formatEuro(result.cost);
+        document.querySelector(`.cell-revenue[data-block="${key}"]`).textContent = formatEuro(result.revenue);
+        document.querySelector(`.cell-profit[data-block="${key}"]`).textContent  = formatEuro(result.profit);
+        document.querySelector(`.cell-persons[data-block="${key}"]`).textContent = formatNumber(Math.round(result.persons));
+        document.querySelector(`.cell-points[data-block="${key}"]`).textContent  = formatNumber(Math.round(result.points));
     });
 
-    const parkSummary = document.getElementById('parking-summary');
-    if (parkSummary) {
-        const gSpots = dashboardState.quantities.G / dashboardState.m2PerUncoveredSpot;
-        const hSpots = dashboardState.quantities.H / dashboardState.m2PerCoveredSpot;
-        const met = data.parkingSpots >= 4500;
-        parkSummary.innerHTML = `
-            <div class="parking-total ${met ? 'goal-met' : 'goal-not-met'}">
-                Totaal: ${formatNumber(Math.round(data.parkingSpots))} / 4.500 plekken ${met ? '✓' : '✗'}
+    // Update de parkeer-samenvatting
+    const parkingSummary = document.getElementById('parking-summary');
+    if (parkingSummary) {
+        let isParkingGoalAchieved = false;
+        if (data.parkingSpots >= 4500) {
+            isParkingGoalAchieved = true;
+        }
+
+        let statusClass = 'goal-not-met';
+        let statusSymbol = '✗';
+        if (isParkingGoalAchieved) {
+            statusClass = 'goal-met';
+            statusSymbol = '✓';
+        }
+
+        parkingSummary.innerHTML = `
+            <div class="parking-total ${statusClass}">
+                Totaal: ${formatNumber(Math.round(data.parkingSpots))} / 4.500 plekken ${statusSymbol}
             </div>
             <div class="parking-breakdown">
-                Onoverdekt: ${formatNumber(Math.round(gSpots))} · Overdekt: ${formatNumber(Math.round(hSpots))}
+                Onoverdekt: ${formatNumber(Math.round(data.groundParkingSpots))} · Overdekt: ${formatNumber(Math.round(data.coveredParkingSpots))}
             </div>`;
     }
 
@@ -147,31 +210,50 @@ function updateDashboard() {
 }
 
 function updateGoals(data) {
-    const defs = [
-        { id: 'residents', current: data.totalResidents, target: 3000, check: v => v >= 3000, fmt: v => formatNumber(Math.round(v)) },
-        { id: 'workers',   current: data.totalWorkers,   target: 500,  check: v => v >= 500,  fmt: v => formatNumber(Math.round(v)) },
-        { id: 'nature',    current: data.naturePct,      target: 20,   check: v => v >= 20,   fmt: v => v.toFixed(1) + '%' },
-        { id: 'business',  current: data.businessPct,    target: 20,   check: v => v <= 20,   fmt: v => v.toFixed(1) + '%' },
-        { id: 'parking',   current: data.parkingSpots,   target: 4500, check: v => v >= 4500, fmt: v => formatNumber(Math.round(v)) }
+    // const goalDefinitions = [
+    //     // id correspondeert met data-goal="..." in de HTML
+    //     { id: 'residents', current: data.totalResidents, target: 3000, check: v => v >= 3000, formatAs: v => formatNumber(Math.round(v)) },
+    //     { id: 'workers',   current: data.totalWorkers,   target: 500,  check: v => v >= 500,  formatAs: v => formatNumber(Math.round(v)) },
+    //     { id: 'nature',    current: data.naturePercentage,      target: 20,   check: v => v >= 20,   formatAs: v => v.toFixed(1) + '%' },
+    //     { id: 'business',  current: data.businessPercentage,    target: 20,   check: v => v <= 20,   formatAs: v => v.toFixed(1) + '%' },
+    //     { id: 'parking',   current: data.parkingSpots,   target: 4500, check: v => v >= 4500, formatAs: v => formatNumber(Math.round(v)) }
+    // ];
+
+    // id correspondeert met data-goal="..." in de HTML
+    const goalDefinitions = [
+        { id: 'residents', current: data.totalResidents, target: 3000, check: function(value) { return value >= 3000; }, formatAs: function(value) { return formatNumber(Math.round(value)); } },
+        { id: 'workers',   current: data.totalWorkers,   target: 500,  check: function(value) { return value >= 500; },  formatAs: function(value) { return formatNumber(Math.round(value)); } },
+        { id: 'nature',    current: data.naturePercentage,      target: 20,   check: function(value) { return value >= 20; },   formatAs: function(value) { return value.toFixed(1) + '%'; } },
+        { id: 'business',  current: data.businessPercentage,    target: 20,   check: function(value) { return value <= 20; },   formatAs: function(value) { return value.toFixed(1) + '%'; } },
+        { id: 'parking',   current: data.parkingSpots,   target: 4500, check: function(value) { return value >= 4500; }, formatAs: function(value) { return formatNumber(Math.round(value)); } }
     ];
 
-    defs.forEach(g => {
-        const card = document.querySelector(`.goal-card[data-goal="${g.id}"]`);
+    goalDefinitions.forEach(goal => {
+        const card = document.querySelector(`.goal-card[data-goal="${goal.id}"]`);
         if (!card) return;
-        const met = g.check(g.current);
-        const pct = Math.min(100, (g.current / g.target) * 100);
 
-        card.querySelector('.goal-current').textContent = g.fmt(g.current);
-        card.querySelector('.goal-target').textContent  = g.fmt(g.target);
+        const isAchieved = goal.check(goal.current);
+        let barWidth = Math.min(100, (goal.current / goal.target) * 100);
+
+        card.querySelector('.goal-current').textContent = goal.formatAs(goal.current);
+        card.querySelector('.goal-target').textContent  = goal.formatAs(goal.target);
+
         const fill = card.querySelector('.goal-fill');
-        fill.style.width = pct + '%';
-        fill.className = 'goal-fill ' + (met ? 'met' : 'not-met');
+        fill.style.width = barWidth + '%';
 
         const status = card.querySelector('.goal-status');
-        status.textContent = met ? '✓' : '✗';
-        status.className = 'goal-status ' + (met ? 'met' : 'not-met');
 
-        card.className = 'goal-card ' + (met ? 'met' : 'not-met');
+        if (isAchieved) {
+            fill.className = 'goal-fill met';
+            status.textContent = '✓';
+            status.className = 'goal-status met';
+            card.className = 'goal-card met';
+        } else {
+            fill.className = 'goal-fill not-met';
+            status.textContent = '✗';
+            status.className = 'goal-status not-met';
+            card.className = 'goal-card not-met';
+        }
     });
 }
 
@@ -179,7 +261,7 @@ function updateSummary(data) {
     const grid = document.getElementById('summary-grid');
     if (!grid) return;
 
-    const items = [
+    const summaryItems = [
         { label: 'Volume bebouwing',    value: formatNumber(Math.round(data.totalVolume)) + ' m³' },
         { label: 'Oppervlakte voorz.',  value: formatNumber(Math.round(data.totalArea))   + ' m²' },
         { label: 'Gebruikte ruimte',    value: formatNumber(Math.round(data.usedArea))    + ' m²' },
@@ -192,11 +274,28 @@ function updateSummary(data) {
         { label: 'Gem. natuurscores',   value: data.avgNatureScore.toFixed(1) + ' / 10' }
     ];
 
-    grid.innerHTML = items.map(i => `
-        <div class="summary-card ${i.highlight !== undefined ? (i.highlight ? 'positive' : 'negative') : ''}">
-            <div class="summary-label">${i.label}</div>
-            <div class="summary-value">${i.value}</div>
-        </div>`).join('');
+    let htmlString = '';
+
+    summaryItems.forEach(item => {
+        let summaryCard = 'summary-card';
+
+        // Als er een highlight property bestaat in het item:
+        if (item.highlight !== undefined) {
+            if (item.highlight) {
+                summaryCard += ' positive'; // Groen
+            } else {
+                summaryCard += ' negative'; // Rood
+            }
+        }
+
+        htmlString += `
+            <div class="${summaryCard}">
+                <div class="summary-label">${item.label}</div>
+                <div class="summary-value">${item.value}</div>
+            </div>`;
+    });
+
+    grid.innerHTML = htmlString;
 }
 
 function renderGoals() {
@@ -216,54 +315,60 @@ function renderGoals() {
     ];
 
     grid.innerHTML =
-        dynamic.map(g => `
-            <div class="goal-card" data-goal="${g.id}">
-                <div class="goal-label">${g.label}</div>
+        dynamic.map(goal => `
+            <div class="goal-card" data-goal="${goal.id}">
+                <div class="goal-label">${goal.label}</div>
                 <div class="goal-values">
                     <span class="goal-current">0</span>
                     <span class="goal-sep">/</span>
-                    <span class="goal-target">${g.target}</span>
+                    <span class="goal-target">${goal.target}</span>
                 </div>
                 <div class="goal-bar"><div class="goal-fill" style="width:0%"></div></div>
                 <div class="goal-status">✗</div>
-            </div>`).join('') +
-        fixed.map(g => `
-            <div class="goal-card met fixed" data-goal="${g.id}">
-                <div class="goal-label">${g.label}</div>
-                <div class="goal-values">${g.value}</div>
+            </div>`
+        ).join('') +
+        fixed.map(goal => `
+            <div class="goal-card met fixed" data-goal="${goal.id}">
+                <div class="goal-label">${goal.label}</div>
+                <div class="goal-values">${goal.value}</div>
                 <div class="goal-status met">✓</div>
-            </div>`).join('');
+            </div>`
+        ).join('');
 }
 
 /* ---------- Formatters ---------- */
-function formatEuro(v) {
+function formatEuro(value) {
     return new Intl.NumberFormat('nl-NL', {
         style: 'currency', currency: 'EUR',
         notation: 'compact', maximumFractionDigits: 1
-    }).format(v);
+    }).format(value);
 }
 
-function formatNumber(v, decimals = 0) {
+function formatNumber(value, decimals = 0) {
     return new Intl.NumberFormat('nl-NL', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
-    }).format(v);
+    }).format(value);
 }
 
 /* ---------- Acties ---------- */
+// zet de state op allemaal 0, zet alle invoervelden op "0", en herberekent. Alles springt terug naar rood.
 window.resetDashboard = function resetDashboard() {
-    dashboardState.quantities = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 };
+    dashboardState.amounts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 };
     document.querySelectorAll('.block-input').forEach(i => i.value = 0);
     updateDashboard();
 }
 
+// vult de state met een realistische configuratie (ca. 3.100 inwoners, 540 werknemers, 60.000 m² groen, 4.500 parkeerplekken),
+// synchroniseert de invoervelden met de state, en herberekent.
+// Alles springt naar groen.
 window.loadExample = function loadExample() {
-    dashboardState.quantities = {
+    dashboardState.amounts = {
         A: 20000, B: 100000, C: 320000, D: 30000,
         E: 60000, F: 20000,  G: 40000,  H: 72500
     };
     document.querySelectorAll('.block-input').forEach(i => {
-        i.value = dashboardState.quantities[i.dataset.block] || 0;
+        i.value = dashboardState.amounts[i.dataset.block] || 0;
     });
     updateDashboard();
 }
