@@ -3,6 +3,11 @@ package skeledok.database;
 import org.springframework.stereotype.Component;
 import org.springframework.boot.CommandLineRunner;
 
+import java.math.BigDecimal;
+
+import skeledok.entities.BlockTypeM3;
+import skeledok.entities.PersonType;
+
 import skeledok.core.Logger;
 
 @Component
@@ -26,5 +31,17 @@ public class BlockTypeSeeder implements CommandLineRunner {
             return;
         }
         Logger.info("Table is empty.");
+
+        BlockTypeM3 blockTypeM3 = new BlockTypeM3();
+
+        blockTypeM3.setName("Vrijstaand huis");
+        blockTypeM3.setCostPrice(new BigDecimal("500"));
+        blockTypeM3.setRevenue(new BigDecimal("0.12"));
+        blockTypeM3.setPersonsPerUnit(0.005);
+        blockTypeM3.setPersonType(PersonType.RESIDENT);
+        blockTypeM3.setLivabilityScore(4);
+
+        mBlockTypeM3Repository.save(blockTypeM3);
+
     }
 }
