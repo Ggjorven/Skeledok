@@ -1,11 +1,11 @@
 package skeledok.entities;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
 
+// NOTE: x = longitude, y = latitude (both in degrees), z = height in meters.
 @Entity
 @Table(name = "position")
 public class Position {
@@ -17,14 +17,14 @@ public class Position {
 	@Column(name = "position_id")
 	private Integer mId;
 
-	@Column(name = "x", nullable = false, precision = 10, scale = 3)
-	private BigDecimal mX;
+	@Column(name = "x", nullable = false)
+	private Double mX;
 
-	@Column(name = "y", nullable = false, precision = 10, scale = 3)
-	private BigDecimal mY;
+	@Column(name = "y", nullable = false)
+	private Double mY;
 
-	@Column(name = "z", nullable = false, precision = 10, scale = 3)
-	private BigDecimal mZ;
+	@Column(name = "z", nullable = false)
+	private Double mZ;
 
 	@OneToMany(mappedBy = "mPosition")
 	private List<Building> mBuildings = new ArrayList<>();
@@ -45,27 +45,27 @@ public class Position {
 		return mId;
 	}
 
-	public BigDecimal getX() {
+	public Double getX() {
 		return mX;
 	}
 
-	public void setX(BigDecimal x) {
+	public void setX(Double x) {
 		mX = x;
 	}
 
-	public BigDecimal getY() {
+	public Double getY() {
 		return mY;
 	}
 
-	public void setY(BigDecimal y) {
+	public void setY(Double y) {
 		mY = y;
 	}
 
-	public BigDecimal getZ() {
+	public Double getZ() {
 		return mZ;
 	}
 
-	public void setZ(BigDecimal z) {
+	public void setZ(Double z) {
 		mZ = z;
 	}
 
