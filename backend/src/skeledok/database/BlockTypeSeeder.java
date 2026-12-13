@@ -3,6 +3,8 @@ package skeledok.database;
 import org.springframework.stereotype.Component;
 import org.springframework.boot.CommandLineRunner;
 
+import skeledok.core.Logger;
+
 @Component
 public class BlockTypeSeeder implements CommandLineRunner {
     ///////////////////////////////////////////////////////////
@@ -19,6 +21,10 @@ public class BlockTypeSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        System.out.println("Seeder draait!");
+        if (mBlockTypeM3Repository.count() > 0) {
+            Logger.info("Table is not empty!");
+            return;
+        }
+        Logger.info("Table is empty.");
     }
 }
