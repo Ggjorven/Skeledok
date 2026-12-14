@@ -15,8 +15,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/message")
 public class MessageController {
+    ///////////////////////////////////////////////////////////
+    // Variables
+    ///////////////////////////////////////////////////////////
     public MessageController(){
     }
-    // Variables
 
+    @GetMapping("/get/{id}")
+    public MessageRequest getMessage(@PathVariable Long id) {
+        MessageRequest
+        return
+    }
 }

@@ -1,8 +1,8 @@
-public record BuildingRequest(Long building-id,
-                              String building-name,
-                              Long position-id,
-                              Long dimension-id,
-                              String model-path,
-                              String texture-path) {
+public record BuildingRequest(Long building_id,
+                              String building_name,
+                              Long position_id,
+                              Long dimension_id,
+                              String model_path,
+                              String texture_path) {
 }
 
