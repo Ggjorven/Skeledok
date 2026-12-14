@@ -1,13 +1,16 @@
 import * as Cesium from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
 
-import * as Drawing from "./drawing"
-import * as Box from "./box"
+import Drawing from "./drawing"
+import Box from "./box"
 
 window.onload = setup;
 
 let _measure;
 let viewer;
+
+const box = new Box()
+const drawing = new Drawing()
 
 function setup() {
     const west = 5.798212900532118;
@@ -41,18 +44,18 @@ function setup() {
     //Improves tile quality
     viewer.scene.globe.maximumScreenSpaceError = 1;
 
-    const _condo1 = Box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
-    _measure = Box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
+    const _condo1 = box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
+    _measure = box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
 
     let carX = 230;
     let carY = 78;
 
-    const car = Box.createBox(carX, carY, 5, 2, 1.5, 0, Cesium.Color.BLUE, viewer);
+    const car = box.createBox(carX, carY, 5, 2, 1.5, 0, Cesium.Color.BLUE, viewer);
 
     function moveCar() {
         carX++;
         carY += 0.35;
-        Box.moveEntity(car, carX, carY);
+        box.moveEntity(car, carX, carY);
         setTimeout(() => {
             moveCar();
         }, 150);
@@ -83,11 +86,11 @@ function setup() {
         },
     });
 
-    createModel("resources/models/Cesium_Man.glb", Box.latlonFromXY(220, 70), 0);
+    createModel("resources/models/Cesium_Man.glb", box.latlonFromXY(220, 70), 0);
 
-    createModel("resources/models/strange_building.glb", Box.latlonFromXY(240, 70), 0);
+    createModel("resources/models/strange_building.glb", box.latlonFromXY(240, 70), 0);
 
-    Drawing.setupInputActions(viewer);
+    drawing.setupInputActions(viewer);
 }
 
 let _polygon = 1;
@@ -95,7 +98,7 @@ let _polygon = 1;
 function createPolygonFromXYs(xyArray, color) {
     let degreeArray = [];
     xyArray.forEach(element => {
-        const coords = Box.latlonFromXY(element[0], element[1]);
+        const coords = box.latlonFromXY(element[0], element[1]);
         degreeArray.push(coords.lat);
         degreeArray.push(coords.lon);
     });
