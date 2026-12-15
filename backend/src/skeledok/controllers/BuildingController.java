@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 import skeledok.dtos.CreateBuildingRequest;
@@ -21,9 +20,6 @@ import skeledok.dtos.BuildingResponse;
 import skeledok.dtos.UpdateBuildingRequest;
 import skeledok.services.BuildingService;
 
-// NOTE: The frontend runs on a separate port during development.
-// TODO: Make the allowed origin configurable for deployment.
-@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/api/entity/building")
 public class BuildingController {
