@@ -3,6 +3,8 @@ package skeledok.services;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+import java.util.Optional;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,11 +53,13 @@ public class BuildingService {
             throw new IllegalArgumentException("A building needs at least 3 vertices.");
         }
 
-        // 1. Block type
-        BlockTypeM3 blockType = mBlockTypeM3Repository.findByName(request.blockTypeName())
-                .orElseThrow(() -> new IllegalArgumentException("Unknown block type: " + request.blockTypeName()));
+        Optional<BlockTypeM3> result = mBlockTypeM3Repository.findByName(request.blockTypeName());
+        if (result.isEmpty()) {
+            throw new IllegalArgumentException("Unknown block type: " + request.blockTypeName());
+        }
+        BlockTypeM3 blockType = result.get();
 
-        // 2. Center and bounding box of all vertices
+        // Center and bounding box of all vertices
         double minLon = Double.MAX_VALUE;
         double maxLon = -Double.MAX_VALUE;
         double minLat = Double.MAX_VALUE;
@@ -82,7 +86,7 @@ public class BuildingService {
         position.setZ(0.0);
         mPositionRepository.save(position);
 
-        // 3. Dimension in meters
+        // Dimension in meters
         double width = (maxLon - minLon) * METERS_PER_DEGREE * Math.cos(Math.toRadians(centerLat));
         double depth = (maxLat - minLat) * METERS_PER_DEGREE;
 
@@ -92,7 +96,7 @@ public class BuildingService {
         dimension.setHeight(toMeters(request.height()));
         mDimensionRepository.save(dimension);
 
-        // 4. Building with its vertices
+        // Building with its vertices
         Building building = new Building();
         building.setName(request.name());
         building.setBlockType(blockType);
