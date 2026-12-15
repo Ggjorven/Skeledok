@@ -10,7 +10,7 @@ import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
-import skeledok.Config;
+import skeledok.config.Config;
 import skeledok.ai.AI;
 import skeledok.ai.AITool;
 import skeledok.ai.ChatMessage;

@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 import java.util.Optional;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
@@ -12,7 +14,7 @@ import skeledok.mappers.EntityMapper;
 import skeledok.dtos.BuildingResponse;
 import org.springframework.transaction.annotation.Transactional;
 
-import skeledok.Config;
+import skeledok.config.Config;
 import skeledok.core.Logger;
 import skeledok.repositories.BlockTypeM3Repository;
 import skeledok.repositories.BuildingRepository;
@@ -42,7 +44,8 @@ public class BuildingService {
 	// Methods
 	///////////////////////////////////////////////////////////
 	public BuildingService(BuildingRepository buildingRepository, PositionRepository positionRepository,
-			DimensionRepository dimensionRepository, BlockTypeM3Repository blockTypeM3Repository, EntityMapper entityMapper) {
+			DimensionRepository dimensionRepository, BlockTypeM3Repository blockTypeM3Repository,
+			EntityMapper entityMapper) {
 		mBuildingRepository = buildingRepository;
 		mEntityMapper = entityMapper;
 		mPositionRepository = positionRepository;
@@ -89,6 +92,19 @@ public class BuildingService {
 		}
 		if (request.height() == null || request.height() < 0) {
 			throw new IllegalArgumentException("A building needs a height of 0 or more.");
+		}
+		Set<Integer> sequences = new HashSet<>();
+		for (VertexRequest vertex : request.vertices()) {
+			if (vertex == null || vertex.sequenceNumber() == null || vertex.sequenceNumber() < 0
+					|| !sequences.add(vertex.sequenceNumber())) {
+				throw new IllegalArgumentException("Each vertex needs a unique non-negative sequence number.");
+			}
+			if (vertex.longitude() == null || !Double.isFinite(vertex.longitude())
+					|| vertex.longitude() < -180 || vertex.longitude() > 180
+					|| vertex.latitude() == null || !Double.isFinite(vertex.latitude())
+					|| vertex.latitude() < -90 || vertex.latitude() > 90) {
+				throw new IllegalArgumentException("Each vertex needs a valid longitude and latitude.");
+			}
 		}
 
 		Optional<BlockTypeM3> result = mBlockTypeM3Repository.findByCode(request.blockTypeCode());
