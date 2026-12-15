@@ -31,6 +31,28 @@ public class PlantController {
 		mPlantService = service;
 	}
 
+	@GetMapping("/read-plants")
+	public List<PlantResponse> findAll() {
+		return mPlantService.findAll();
+	}
+
+	@GetMapping("/{id}")
+	public PlantResponse findById(@PathVariable Integer id) {
+		return mPlantService.findById(id);
+	}
+
+	@PutMapping("/{id}")
+	public PlantResponse update(@PathVariable Integer id, @Valid @RequestBody UpdatePlantRequest request) {
+		return mPlantService.updateName(id, request.name());
+	}
+
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable Integer id) {
+		mPlantService.delete(id);
+	}
+
+	// TODO: Add the ability to create a plant
 	// @PostMapping
 	// public Integer createPlant(@RequestBody CreatePlantRequest request) {
 	// try {
@@ -40,25 +62,4 @@ public class PlantController {
 	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
 	// }
 	// }
-
-	@GetMapping("/read-plants")
-	public List<PlantResponse> findAll() {
-		return mPlantService.findAll();
-	}
-
-	@GetMapping("/read/{id}")
-	public PlantResponse findById(@PathVariable Integer id) {
-		return mPlantService.findById(id);
-	}
-
-	@PutMapping("/update/{id}")
-	public PlantResponse update(@PathVariable Integer id, @Valid @RequestBody UpdatePlantRequest request) {
-		return mPlantService.updateName(id, request.name());
-	}
-
-	@DeleteMapping("/plants/{id}")
-	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void delete(@PathVariable Integer id) {
-		mPlantService.delete(id);
-	}
 }

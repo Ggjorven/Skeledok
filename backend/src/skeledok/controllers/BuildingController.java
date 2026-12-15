@@ -40,17 +40,17 @@ public class BuildingController {
 		return mBuildingService.findAll();
 	}
 
-	@GetMapping("/read/{id}")
+	@GetMapping("/{id}")
 	public BuildingResponse findById(@PathVariable Integer id) {
 		return mBuildingService.findById(id);
 	}
 
-	@PutMapping("/update/{id}")
+	@PutMapping("/{id}")
 	public BuildingResponse update(@PathVariable Integer id, @Valid @RequestBody UpdateBuildingRequest request) {
 		return mBuildingService.updateName(id, request.name());
 	}
 
-	@DeleteMapping("/delete/{id}")
+	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable Integer id) {
 		mBuildingService.delete(id);

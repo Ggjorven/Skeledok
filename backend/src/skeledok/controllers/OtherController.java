@@ -31,34 +31,36 @@ public class OtherController {
 		mOtherModelService = service;
 	}
 
-	// @PostMapping
-	//    public Integer createOtherModel(@RequestBody CreateOtherModelRequest request) {
-	//        try {
-	//            OtherModel other_model = mOtherModelService.createOtherModel(request);
-	//            return other_model.getId();
-	//        } catch (IllegalArgumentException e) {
-	//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-	//        }
-	//    }
-
 	@GetMapping("/read-other-models")
 	public List<OtherModelResponse> findAll() {
 		return mOtherModelService.findAll();
 	}
 
-	@GetMapping("/read/{id}")
+	@GetMapping("/{id}")
 	public OtherModelResponse findById(@PathVariable Integer id) {
 		return mOtherModelService.findById(id);
 	}
 
-	@PutMapping("/update/{id}")
+	@PutMapping("/{id}")
 	public OtherModelResponse update(@PathVariable Integer id, @Valid @RequestBody UpdateOtherModelRequest request) {
 		return mOtherModelService.updateName(id, request.name());
 	}
 
-	@DeleteMapping("/others/{id}")
+	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable Integer id) {
 		mOtherModelService.delete(id);
 	}
+
+	// TODO: Add ability to create "other" models
+	// @PostMapping
+	// public Integer createOtherModel(@RequestBody CreateOtherModelRequest request)
+	// {
+	// try {
+	// OtherModel other_model = mOtherModelService.createOtherModel(request);
+	// return other_model.getId();
+	// } catch (IllegalArgumentException e) {
+	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+	// }
+	// }
 }

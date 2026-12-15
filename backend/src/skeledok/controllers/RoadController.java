@@ -31,6 +31,28 @@ public class RoadController {
 		mRoadService = service;
 	}
 
+	@GetMapping("/read-roads")
+	public List<RoadResponse> findAll() {
+		return mRoadService.findAll();
+	}
+
+	@GetMapping("/{id}")
+	public RoadResponse findById(@PathVariable Integer id) {
+		return mRoadService.findById(id);
+	}
+
+	@PutMapping("/{id}")
+	public RoadResponse update(@PathVariable Integer id, @Valid @RequestBody UpdateRoadRequest request) {
+		return mRoadService.updateName(id, request.name());
+	}
+
+	@DeleteMapping("/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable Integer id) {
+		mRoadService.delete(id);
+	}
+
+	// TODO: Add ability to create a road
 	// @PostMapping
 	// public Integer createRoad(@RequestBody CreateRoadRequest request) {
 	// try {
@@ -40,25 +62,4 @@ public class RoadController {
 	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
 	// }
 	// }
-
-	@GetMapping("/read-roads")
-	public List<RoadResponse> findAll() {
-		return mRoadService.findAll();
-	}
-
-	@GetMapping("/read/{id}")
-	public RoadResponse findById(@PathVariable Integer id) {
-		return mRoadService.findById(id);
-	}
-
-	@PutMapping("/update/{id}")
-	public RoadResponse update(@PathVariable Integer id, @Valid @RequestBody UpdateRoadRequest request) {
-		return mRoadService.updateName(id, request.name());
-	}
-
-	@DeleteMapping("/roads/{id}")
-	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void delete(@PathVariable Integer id) {
-		mRoadService.delete(id);
-	}
 }
