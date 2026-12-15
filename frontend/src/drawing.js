@@ -104,22 +104,30 @@ export function setupInputActions(viewer) {
         const  buildingPoints = [];
         for (let i = 0; i < activeShapePoints.length; i++) {
             const carto = Cesium.Cartographic.fromCartesian(activeShapePoints[i]);
-            const coords_lon = Cesium.Math.toDegrees(carto.longitude);
-            const coords_lat = Cesium.Math.toDegrees(carto.latitude);
-            buildingPoints.push({volgnr : i, coords_lon, coords_lat});
+            const longitude = Cesium.Math.toDegrees(carto.longitude);
+            const latitude = Cesium.Math.toDegrees(carto.latitude);
+            buildingPoints.push({ sequenceNumber: i, longitude, latitude });
         }
-        console.log(buildingPoints);
         let answerHeight = prompt("Vul de gewenste hoogte in meter in");
         let height = parseHeight(answerHeight);
 
         while (answerHeight !== null  &&  (Number.isNaN(height) || height < 0)) {
-            answerHeight = prompt("Ongeldige invoer.\\nVul een getal van 0 of hoger in:");
+            answerHeight = prompt("Ongeldige invoer.\nVul een getal van 0 of hoger in:");
             height = parseHeight(answerHeight);
         }
-        console.log(height);
+
         if (answerHeight !== null) {
             const shape = drawShape(activeShapePoints, viewer);
             shape.polygon.extrudedHeight = height;
+            // TODO: let the user choose a name
+            // TODO: let the user choose the block type
+            const building = {
+                name: "Gebouw 1",
+                blockTypeName: "Vrijstaand huis",
+                height: height,
+                vertices: buildingPoints
+            };
+            saveBuilding(building);
         }
         resetDrawing();
     }
@@ -166,4 +174,25 @@ function create3DObject(basePolygon, height) {
 
     //Deze extrudedHeight komt heel goed van pas
     basePolygon.polygon.extrudedHeight *= 1.5;
+
+}
+// NOTE: Sends a drawn building to the backend, which saves it in the database
+async function saveBuilding(building) {
+    try {
+        const response = await fetch("http://localhost:8080/api/entity/building", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(building),
+        });
+
+        if (!response.ok) {
+            console.error("Saving building failed with status", response.status);
+            return;
+        }
+
+        const id = await response.json();
+        console.log("Building saved with id", id);
+    } catch (error) {
+        console.error("Backend not reachable:", error);
+    }
 }
