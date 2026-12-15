@@ -1,17 +1,19 @@
 package skeledok.controllers;
 
 import java.util.List;
-
-import org.springframework.ui.Model;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import skeledok.entities.Plant;
+import skeledok.dtos.PlantResponse;
+import skeledok.dtos.UpdatePlantRequest;
 import skeledok.services.PlantService;
 
 @RestController
@@ -26,36 +28,7 @@ public class PlantController {
 	// Methods
 	///////////////////////////////////////////////////////////
 	public PlantController(PlantService service) {
-		this.mPlantService = service;
-	}
-
-	// Read
-	@GetMapping("/read-plants")
-	public String getPlant(Model model) {
-		List<Plant> plants = mPlantService.findAll();
-		model.addAttribute("plants", plants);
-
-		return "plants-list";
-	}
-
-	@GetMapping("/read/{id}")
-	public String getPlant(@PathVariable Integer id, Model model) {
-		List<Plant> plants = mPlantService.findById(id);
-		model.addAttribute("plants", plants);
-
-		return "plant-detail";
-	}
-
-	@DeleteMapping("/plants/{id}")
-	public String deletePlant(@PathVariable Integer id) {
-		// Notification could be added here.
-		return "Successfully deleted plant with ID" + id + ".";
-	}
-
-	@PutMapping("update/{id}")
-	public String updatePlant(@PathVariable Integer id, @RequestBody String name) {
-		// Notification could be added here.
-		return "Successfully updated other entity with ID" + id + ".";
+		mPlantService = service;
 	}
 
 	// @PostMapping
@@ -67,4 +40,25 @@ public class PlantController {
 	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
 	// }
 	// }
+
+	@GetMapping("/read-plants")
+	public List<PlantResponse> findAll() {
+		return mPlantService.findAll();
+	}
+
+	@GetMapping("/read/{id}")
+	public PlantResponse findById(@PathVariable Integer id) {
+		return mPlantService.findById(id);
+	}
+
+	@PutMapping("/update/{id}")
+	public PlantResponse update(@PathVariable Integer id, @Valid @RequestBody UpdatePlantRequest request) {
+		return mPlantService.updateName(id, request.name());
+	}
+
+	@DeleteMapping("/plants/{id}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable Integer id) {
+		mPlantService.delete(id);
+	}
 }

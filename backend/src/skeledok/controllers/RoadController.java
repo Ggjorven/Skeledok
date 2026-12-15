@@ -1,17 +1,19 @@
 package skeledok.controllers;
 
 import java.util.List;
-
-import org.springframework.ui.Model;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import skeledok.entities.Road;
+import skeledok.dtos.RoadResponse;
+import skeledok.dtos.UpdateRoadRequest;
 import skeledok.services.RoadService;
 
 @RestController
@@ -26,10 +28,9 @@ public class RoadController {
 	// Methods
 	///////////////////////////////////////////////////////////
 	public RoadController(RoadService service) {
-		this.mRoadService = service;
+		mRoadService = service;
 	}
 
-	// Create
 	// @PostMapping
 	// public Integer createRoad(@RequestBody CreateRoadRequest request) {
 	// try {
@@ -40,34 +41,24 @@ public class RoadController {
 	// }
 	// }
 
-	// Read
 	@GetMapping("/read-roads")
-	public String getRoad(Model model) {
-		List<Road> roads = mRoadService.findAll();
-		model.addAttribute("roads", roads);
-
-		return "roads-list";
+	public List<RoadResponse> findAll() {
+		return mRoadService.findAll();
 	}
 
 	@GetMapping("/read/{id}")
-	public String getRoad(@PathVariable Integer id, Model model) {
-		List<Road> roads = mRoadService.findById(id);
-		model.addAttribute("roads", roads);
-
-		return "road-detail";
+	public RoadResponse findById(@PathVariable Integer id) {
+		return mRoadService.findById(id);
 	}
 
-	// Update
-	@PutMapping("update/{id}")
-	public String updateRoad(@PathVariable Integer id, @RequestBody String name) {
-		// Notification could be added here.
-		return "Successfully updated road with ID" + id + ".";
+	@PutMapping("/update/{id}")
+	public RoadResponse update(@PathVariable Integer id, @Valid @RequestBody UpdateRoadRequest request) {
+		return mRoadService.updateName(id, request.name());
 	}
 
-	// Delete
 	@DeleteMapping("/roads/{id}")
-	public String deleteRoad(@PathVariable Integer id) {
-		// Notification could be added here.
-		return "Successfully deleted road with ID" + id + ".";
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void delete(@PathVariable Integer id) {
+		mRoadService.delete(id);
 	}
 }

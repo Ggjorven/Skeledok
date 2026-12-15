@@ -6,6 +6,10 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import skeledok.mappers.EntityMapper;
+import skeledok.dtos.BuildingResponse;
 import org.springframework.transaction.annotation.Transactional;
 
 import skeledok.Config;
@@ -29,6 +33,7 @@ public class BuildingService {
 	// Variables
 	///////////////////////////////////////////////////////////
 	private final BuildingRepository mBuildingRepository;
+	private final EntityMapper mEntityMapper;
 	private final PositionRepository mPositionRepository;
 	private final DimensionRepository mDimensionRepository;
 	private final BlockTypeM3Repository mBlockTypeM3Repository;
@@ -37,19 +42,39 @@ public class BuildingService {
 	// Methods
 	///////////////////////////////////////////////////////////
 	public BuildingService(BuildingRepository buildingRepository, PositionRepository positionRepository,
-			DimensionRepository dimensionRepository, BlockTypeM3Repository blockTypeM3Repository) {
+			DimensionRepository dimensionRepository, BlockTypeM3Repository blockTypeM3Repository, EntityMapper entityMapper) {
 		mBuildingRepository = buildingRepository;
+		mEntityMapper = entityMapper;
 		mPositionRepository = positionRepository;
 		mDimensionRepository = dimensionRepository;
 		mBlockTypeM3Repository = blockTypeM3Repository;
 	}
 
-	public List<Building> findAll() {
-		return mBuildingRepository.findAll();
+	@Transactional(readOnly = true)
+	public List<BuildingResponse> findAll() {
+		return mBuildingRepository.findAll().stream().map(mEntityMapper::toResponse).toList();
 	}
 
-	public List<Building> findById(Integer id) {
-		return mBuildingRepository.findById(id).stream().toList();
+	@Transactional(readOnly = true)
+	public BuildingResponse findById(Integer id) {
+		return mEntityMapper.toResponse(getBuilding(id));
+	}
+
+	@Transactional
+	public BuildingResponse updateName(Integer id, String name) {
+		Building building = getBuilding(id);
+		building.setName(name);
+		return mEntityMapper.toResponse(building);
+	}
+
+	@Transactional
+	public void delete(Integer id) {
+		mBuildingRepository.delete(getBuilding(id));
+	}
+
+	private Building getBuilding(Integer id) {
+		return mBuildingRepository.findById(id)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Building not found"));
 	}
 
 	// NOTE: Transactional means everything is saved, or nothing is (no half
@@ -127,10 +152,7 @@ public class BuildingService {
 		building.setDimension(dimension);
 
 		for (VertexRequest vertexRequest : request.vertices()) {
-			Vertex vertex = new Vertex();
-			vertex.setSequenceNumber(vertexRequest.sequenceNumber());
-			vertex.setLongitude(vertexRequest.longitude());
-			vertex.setLatitude(vertexRequest.latitude());
+			Vertex vertex = mEntityMapper.toEntity(vertexRequest);
 			building.addVertex(vertex);
 		}
 
