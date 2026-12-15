@@ -80,7 +80,7 @@ export default class Drawing {
             if (Cesium.defined(pickedObject)) {
                 const entity = viewer.entities.getById(pickedObject.id.id);
                 // entity.polygon.material.color = Cesium.Color.YELLOW;
-                self.create3DObject(entity, 20);
+                this.create3DObject(entity, 20);
                 console.log(entity);
                 // Optionally, highlight the polygon or show any other UI feedback
             }
@@ -122,7 +122,7 @@ export default class Drawing {
             }
 
             if (answerHeight !== null) {
-                const shape = self.drawShape(activeShapePoints, viewer);
+                const shape = this.drawShape(activeShapePoints, viewer);
                 shape.polygon.extrudedHeight = height;
                 // TODO: let the user choose a name
                 // TODO: let the user choose the block type
