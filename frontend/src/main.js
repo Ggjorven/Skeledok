@@ -188,11 +188,11 @@ const chatToggle = document.getElementById("open-chat-btn");
 function setChatOpen(open) {
     if (open) {
         chatWindow.style.display = "flex";
-        chatToggle.classList.add("chat-toggle--open");
+        chatToggle.classList.add("chat-toggle-open");
         chatToggle.setAttribute("aria-label", "Chat sluiten");
     } else {
         chatWindow.style.display = "none";
-        chatToggle.classList.remove("chat-toggle--open");
+        chatToggle.classList.remove("chat-toggle-open");
         chatToggle.setAttribute("aria-label", "Chat openen");
     }
 }

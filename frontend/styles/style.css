@@ -120,10 +120,10 @@ body {
   cursor: pointer;
 }
 
-.chat-toggle__icon { width: 26px; height: 26px; }
-.chat-toggle__icon--close { display: none; }
-.chat-toggle--open .chat-toggle__icon--open { display: none; }
-.chat-toggle--open .chat-toggle__icon--close { display: block; }
+.chat-toggle-icon { width: 26px; height: 26px; }
+.chat-toggle-icon-close { display: none; }
+.chat-toggle-open .chat-toggle-icon-open { display: none; }
+.chat-toggle-open .chat-toggle-icon-close { display: block; }
 
 #dummy-message {
   & > #text-section {
