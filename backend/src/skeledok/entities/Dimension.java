@@ -26,8 +26,8 @@ public class Dimension {
 	@Column(name = "depth", nullable = false, precision = 10, scale = 3)
 	private BigDecimal mDepth;
 
-	@OneToMany(mappedBy = "mDimension")
-	private List<Building> mBuildings = new ArrayList<>();
+	@OneToOne(mappedBy = "mDimension")
+	private Building mBuilding;
 
 	@OneToMany(mappedBy = "mDimension")
 	private List<Road> mRoads = new ArrayList<>();
@@ -69,8 +69,8 @@ public class Dimension {
 		mDepth = depth;
 	}
 
-	public List<Building> getBuildings() {
-		return mBuildings;
+	public Building getBuilding() {
+		return mBuilding;
 	}
 
 	public List<Road> getRoads() {

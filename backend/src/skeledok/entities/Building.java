@@ -18,11 +18,11 @@ public class Building {
 	@Column(name = "building_name", nullable = false)
 	private String mName;
 
-	@ManyToOne(optional = false)
+	@OneToOne(optional = false, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "position_id", nullable = false, foreignKey = @ForeignKey(name = "fk_building_position"))
 	private Position mPosition;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@OneToOne(fetch = FetchType.LAZY, optional = false, cascade = CascadeType.ALL, orphanRemoval = true)
 	@JoinColumn(name = "dimension_id", nullable = false, foreignKey = @ForeignKey(name = "fk_building_dimension"))
 	private Dimension mDimension;
 

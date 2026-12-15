@@ -1,4 +1,4 @@
-package skeledok.dto;
+package skeledok.dtos;
 
 public record VertexRequest(Integer sequenceNumber, Double longitude, Double latitude) {
 }
