@@ -6,7 +6,7 @@ These are the instructions to follow while deploying the backend with docker.
 
 1. Pull all the images:
     ```sh
-    docker compose pull skeledok-rest-api skeledok-db skeledok-llm
+    docker compose pull skeledok-db skeledok-llm
     ```
 
 2. Start the database and llm containers:
@@ -18,7 +18,7 @@ These are the instructions to follow while deploying the backend with docker.
 
 1. First build the backend image:
     ```sh
-    docker compose  build skeledok-rest-api
+    docker compose build skeledok-rest-api
     ```
 
 2. Start the backend:
