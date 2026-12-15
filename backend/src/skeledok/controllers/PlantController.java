@@ -17,7 +17,6 @@ import skeledok.services.PlantService;
 @RestController
 @RequestMapping("/api/entity/plant")
 public class PlantController {
-
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
@@ -59,13 +58,13 @@ public class PlantController {
 		return "Successfully updated other entity with ID" + id + ".";
 	}
 
-	//    @PostMapping
-	//    public Integer createPlant(@RequestBody CreatePlantRequest request) {
-	//        try {
-	//            Plant plant = mPlantServiceRef.createPlant(request);
-	//            return plant.getId();
-	//        } catch (IllegalArgumentException e) {
-	//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-	//        }
-	//    }
+	// @PostMapping
+	// public Integer createPlant(@RequestBody CreatePlantRequest request) {
+	// try {
+	// Plant plant = mPlantServiceRef.createPlant(request);
+	// return plant.getId();
+	// } catch (IllegalArgumentException e) {
+	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+	// }
+	// }
 }

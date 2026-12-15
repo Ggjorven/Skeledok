@@ -35,7 +35,6 @@ public class BuildingController {
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
-
 	public BuildingController(BuildingService buildingServiceRef) {
 		mBuildingServiceRef = buildingServiceRef;
 	}

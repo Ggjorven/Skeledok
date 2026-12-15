@@ -17,7 +17,6 @@ import skeledok.services.RoadService;
 @RestController
 @RequestMapping("/api/entity/road")
 public class RoadController {
-
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
@@ -31,15 +30,15 @@ public class RoadController {
 	}
 
 	// Create
-	//    @PostMapping
-	//    public Integer createRoad(@RequestBody CreateRoadRequest request) {
-	//        try {
-	//            Road road = mRoadServiceRef.createRoad(request);
-	//            return road.getId();
-	//        } catch (IllegalArgumentException e) {
-	//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
-	//        }
-	//    }
+	// @PostMapping
+	// public Integer createRoad(@RequestBody CreateRoadRequest request) {
+	// try {
+	// Road road = mRoadServiceRef.createRoad(request);
+	// return road.getId();
+	// } catch (IllegalArgumentException e) {
+	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
+	// }
+	// }
 
 	// Read
 	@GetMapping("/read-roads")
