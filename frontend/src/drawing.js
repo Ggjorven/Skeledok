@@ -47,10 +47,9 @@ export default class Drawing {
         let activeShape;
         let floatingPoint;
 
-
         const handler = new Cesium.ScreenSpaceEventHandler(viewer.canvas);
 
-        handler.setInputAction(function (event) {
+        handler.setInputAction((event) => {
             // We use `viewer.scene.globe.pick here instead of `viewer.camera.pickEllipsoid` so that
             // we get the correct point when mousing over terrain.
             const ray = viewer.camera.getPickRay(event.position);
@@ -60,7 +59,7 @@ export default class Drawing {
                 if (activeShapePoints.length === 0) {
                     floatingPoint = this.createPoint(earthPosition, viewer);
                     activeShapePoints.push(earthPosition);
-                    const dynamicPositions = new Cesium.CallbackProperty(function () {
+                    const dynamicPositions = new Cesium.CallbackProperty(() => {
                         if (this.drawingMode === "polygon") {
                             return new Cesium.PolygonHierarchy(activeShapePoints);
                         }
@@ -75,7 +74,7 @@ export default class Drawing {
         }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
         // Set an action for when the left mouse button is clicked while holding the CTRL key
-        handler.setInputAction(function (event) {
+        handler.setInputAction((event) => {
             const pickedObject = viewer.scene.pick(event.position); // For hover effect
             if (Cesium.defined(pickedObject)) {
                 const entity = viewer.entities.getById(pickedObject.id.id);
@@ -99,7 +98,7 @@ export default class Drawing {
         }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
 
         // Redraw the shape so it's not dynamic and remove the dynamic shape.
-        function terminateShape() {
+        const terminateShape = () => {
             if (activeShapePoints.length - 1 < 3) {
                 resetDrawing();
                 return;
@@ -133,10 +132,10 @@ export default class Drawing {
                     vertices: buildingPoints
                 };
                 // TODO: The shape is shown even if saving fails. Remove it or show a message on failure.
-                self.saveBuilding(building);
+                this.saveBuilding(building);
             }
             resetDrawing();
-        }
+        };
 
         handler.setInputAction(function (_event) {
             terminateShape();
