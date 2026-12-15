@@ -1,6 +1,12 @@
-# Deploying the backend container
+# Deploying the frontend container
 
 These are the instructions to follow while deploying the frontend with docker.
+
+> [!IMPORTANT]
+> Stop the development container before starting the production container. Both use port `5173`:
+> ```sh
+> docker compose -f compose.dev.yaml stop skeledok-web-server-dev
+> ```
 
 ## Deploying
 
