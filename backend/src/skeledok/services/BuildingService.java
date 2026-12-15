@@ -18,8 +18,6 @@ import skeledok.config.Config;
 import skeledok.core.Logger;
 import skeledok.repositories.BlockTypeM3Repository;
 import skeledok.repositories.BuildingRepository;
-import skeledok.repositories.DimensionRepository;
-import skeledok.repositories.PositionRepository;
 import skeledok.dtos.CreateBuildingRequest;
 import skeledok.dtos.VertexRequest;
 import skeledok.entities.BlockTypeM3;
@@ -36,20 +34,15 @@ public class BuildingService {
 	///////////////////////////////////////////////////////////
 	private final BuildingRepository mBuildingRepository;
 	private final EntityMapper mEntityMapper;
-	private final PositionRepository mPositionRepository;
-	private final DimensionRepository mDimensionRepository;
 	private final BlockTypeM3Repository mBlockTypeM3Repository;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
-	public BuildingService(BuildingRepository buildingRepository, PositionRepository positionRepository,
-			DimensionRepository dimensionRepository, BlockTypeM3Repository blockTypeM3Repository,
+	public BuildingService(BuildingRepository buildingRepository, BlockTypeM3Repository blockTypeM3Repository,
 			EntityMapper entityMapper) {
 		mBuildingRepository = buildingRepository;
 		mEntityMapper = entityMapper;
-		mPositionRepository = positionRepository;
-		mDimensionRepository = dimensionRepository;
 		mBlockTypeM3Repository = blockTypeM3Repository;
 	}
 
@@ -148,7 +141,6 @@ public class BuildingService {
 		position.setY(centerLat);
 		// NOTE: z = 0 means the building stands on ground level.
 		position.setZ(0.0);
-		mPositionRepository.save(position);
 
 		// Dimension in meters
 		double width = (maxLon - minLon) * Config.METERS_PER_DEGREE * Math.cos(Math.toRadians(centerLat));
@@ -158,7 +150,6 @@ public class BuildingService {
 		dimension.setWidth(toMeters(width));
 		dimension.setDepth(toMeters(depth));
 		dimension.setHeight(toMeters(request.height()));
-		mDimensionRepository.save(dimension);
 
 		// Building with its vertices
 		Building building = new Building();

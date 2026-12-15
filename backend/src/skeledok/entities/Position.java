@@ -26,8 +26,8 @@ public class Position {
 	@Column(name = "z", nullable = false)
 	private Double mZ;
 
-	@OneToMany(mappedBy = "mPosition")
-	private List<Building> mBuildings = new ArrayList<>();
+	@OneToOne(mappedBy = "mPosition")
+	private Building mBuilding;
 
 	@OneToMany(mappedBy = "mPosition")
 	private List<Road> mRoads = new ArrayList<>();
@@ -69,8 +69,8 @@ public class Position {
 		mZ = z;
 	}
 
-	public List<Building> getBuildings() {
-		return mBuildings;
+	public Building getBuilding() {
+		return mBuilding;
 	}
 
 	public List<Road> getRoads() {
