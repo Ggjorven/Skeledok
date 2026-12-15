@@ -18,12 +18,25 @@ public class MessageController {
     ///////////////////////////////////////////////////////////
     // Variables
     ///////////////////////////////////////////////////////////
-    public MessageController(){
-    }
 
     @GetMapping("/get/{id}")
     public MessageRequest getMessage(@PathVariable Long id) {
-        MessageRequest
-        return
+      //Code here
     }
+
+    @DeleteMapping("/delete/{id}")
+    public String deleteMessage(@PathVariable Long id) {
+        // Temporarily. Notification should be added here.
+        return "Successfully deleted message with ID" + id + ".";
+    }
+
+    public record MessageRequest(Long message_id,
+                                 String other_name,
+                                 Long position_id,
+                                 Long dimension_id,
+                                 String model_path,
+                                 String texture_path) {
+    }
+
+
 }
