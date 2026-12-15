@@ -38,4 +38,13 @@ To install **Java 21** with a way to easily switch back and forth between differ
 
 To install **Java 21** on **MacOS** follow these instructions:
 
-1. // TODO: ...
+1. Go to the [Eclipse Temurin downloads page](https://adoptium.net/temurin/releases/?version=21).
+
+2. Select **macOS**, your processor architecture (**x64** for Intel or **aarch64** for Apple Silicon), and **JDK 21**. Download the installer.
+
+3. Open the downloaded installer and follow its instructions.
+
+4. Open a terminal and check the installation:
+    ```sh
+    java -version
+    ```

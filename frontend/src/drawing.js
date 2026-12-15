@@ -43,8 +43,10 @@ export default class Drawing {
         //scope bereikbaar zijn. Wel moet je letten op leesbaarheid. Soms is het handiger om de variabelen
         //wel globaal te zetten.
         let activeShapePoints = [];
+        let pointEntities = [];
         let activeShape;
         let floatingPoint;
+
 
         const handler = new Cesium.ScreenSpaceEventHandler(viewer.canvas);
 
@@ -67,7 +69,8 @@ export default class Drawing {
                     activeShape = this.drawShape(dynamicPositions, viewer);
                 }
                 activeShapePoints.push(earthPosition);
-                this.createPoint(earthPosition, viewer);
+                const point = this.createPoint(earthPosition, viewer);
+                pointEntities.push(point);
             }
         }, Cesium.ScreenSpaceEventType.LEFT_CLICK);
 
@@ -77,7 +80,7 @@ export default class Drawing {
             if (Cesium.defined(pickedObject)) {
                 const entity = viewer.entities.getById(pickedObject.id.id);
                 // entity.polygon.material.color = Cesium.Color.YELLOW;
-                this.create3DObject(entity, 20);
+                self.create3DObject(entity, 20);
                 console.log(entity);
                 // Optionally, highlight the polygon or show any other UI feedback
             }
@@ -97,17 +100,67 @@ export default class Drawing {
 
         // Redraw the shape so it's not dynamic and remove the dynamic shape.
         function terminateShape() {
+            if (activeShapePoints.length - 1 < 3) {
+                resetDrawing();
+                return;
+            }
             activeShapePoints.pop();
-            this.drawShape(activeShapePoints, viewer);
+            // Converts every point of the finished shape from Cartesian coordinates to longitude/latitude (degrees)
+            const buildingPoints = [];
+            for (let i = 0; i < activeShapePoints.length; i++) {
+                const carto = Cesium.Cartographic.fromCartesian(activeShapePoints[i]);
+                const longitude = Cesium.Math.toDegrees(carto.longitude);
+                const latitude = Cesium.Math.toDegrees(carto.latitude);
+                buildingPoints.push({ sequenceNumber: i, longitude, latitude });
+            }
+            let answerHeight = prompt("Vul de gewenste hoogte in meter in");
+            let height = parseHeight(answerHeight);
+
+            while (answerHeight !== null  &&  (Number.isNaN(height) || height < 0)) {
+                answerHeight = prompt("Ongeldige invoer.\nVul een getal van 0 of hoger in:");
+                height = parseHeight(answerHeight);
+            }
+
+            if (answerHeight !== null) {
+                const shape = self.drawShape(activeShapePoints, viewer);
+                shape.polygon.extrudedHeight = height;
+                // TODO: let the user choose a name
+                // TODO: let the user choose the block type
+                const building = {
+                    name: "Gebouw 1",
+                    blockTypeName: "A",
+                    height: height,
+                    vertices: buildingPoints
+                };
+                // TODO: The shape is shown even if saving fails. Remove it or show a message on failure.
+                self.saveBuilding(building);
+            }
+            resetDrawing();
+        }
+
+        handler.setInputAction(function (_event) {
+            terminateShape();
+        }, Cesium.ScreenSpaceEventType.RIGHT_CLICK);
+
+        function resetDrawing(){
             viewer.entities.remove(floatingPoint);
             viewer.entities.remove(activeShape);
             floatingPoint = undefined;
             activeShape = undefined;
             activeShapePoints = [];
+            for (let i = 0; i < pointEntities.length; i++) {
+                viewer.entities.remove(pointEntities[i]);
+            }
+            pointEntities = [];
         }
-        handler.setInputAction(function (_event) {
-            terminateShape();
-        }, Cesium.ScreenSpaceEventType.RIGHT_CLICK);
+
+        function parseHeight(text) {
+            if (text === null) {
+                return NaN;
+            }
+            const fixed = text.replace(",", ".");
+            return parseFloat(fixed);
+        }
     }
 
     createPoint(worldPosition, viewer) {
@@ -128,5 +181,26 @@ export default class Drawing {
 
         //Deze extrudedHeight komt heel goed van pas
         basePolygon.polygon.extrudedHeight *= 1.5;
+    }
+
+    async saveBuilding(building) {
+        try {
+            // TODO: Backend address is hardcoded, move to a config/env variable for deployment.
+            const response = await fetch("http://localhost:8080/api/entity/building", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(building),
+            });
+
+            if (!response.ok) {
+                console.error("Saving building failed with status", response.status);
+                return;
+            }
+
+            const id = await response.json();
+            console.log("Building saved with id", id);
+        } catch (error) {
+            console.error("Backend not reachable:", error);
+        }
     }
 }

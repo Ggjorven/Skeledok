@@ -28,6 +28,7 @@ Ensure you have the following installed on your system:
 ### Building, Testing & Running
 
 The tool is split into the [frontend](./frontend/) and the [backend](./backend/). Build instructions can be found below:
+- All-in-one - [**Docker**](./doc/docker/ALL-IN-ONE.md)
 - Frontend -  [**Docker (recommended)**](./doc/docker/FRONTEND.md) | [Local](./doc/local/FRONTEND.md)
 - Backend - [**Docker (recommended)**](./doc/docker/BACKEND.md) | [Local](./doc/local/BACKEND.md)
 

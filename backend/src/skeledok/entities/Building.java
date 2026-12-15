@@ -1,5 +1,7 @@
 package skeledok.entities;
 
+import java.util.ArrayList;
+import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
@@ -24,11 +26,20 @@ public class Building {
 	@JoinColumn(name = "dimension_id", nullable = false, foreignKey = @ForeignKey(name = "fk_building_dimension"))
 	private Dimension mDimension;
 
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@JoinColumn(name = "block_type_m3_id", nullable = false, foreignKey = @ForeignKey(name = "fk_building_block_type"))
+	private BlockTypeM3 mBlockType;
+
 	@Column(name = "model_path")
 	private String mModelPath;
 
 	@Column(name = "texture_path")
 	private String mTexturePath;
+
+	// NOTE: The corner points of a drawn building, always in the order they were clicked.
+	@OneToMany(mappedBy = "mBuilding", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OrderBy("mSequenceNumber ASC")
+	private List<Vertex> mVertices = new ArrayList<>();
 
 	///////////////////////////////////////////////////////////
 	// Methods
@@ -59,6 +70,24 @@ public class Building {
 
 	public void setDimension(Dimension dimension) {
 		mDimension = dimension;
+	}
+
+	public BlockTypeM3 getBlockType() {
+		return mBlockType;
+	}
+
+	public void setBlockType(BlockTypeM3 blockType) {
+		mBlockType = blockType;
+	}
+
+	public List<Vertex> getVertices() {
+		return mVertices;
+	}
+
+	// NOTE: Use this instead of getVertices().add(...) so both sides of the relation stay in sync.
+	public void addVertex(Vertex vertex) {
+		vertex.setBuilding(this);
+		mVertices.add(vertex);
 	}
 
 	public String getModelPath() {
