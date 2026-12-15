@@ -121,8 +121,6 @@ function calculateDashboard() {
     let totalVolume = 0; // m³ (bebouwing)
     let totalArea = 0;   // m² (grond)
     let businessVolume = 0; // Alleen de m³ van blok D
-    let totalWeightedPoints = 0;
-    let totalWeightAmount = 0;
 
     Object.keys(DASHBOARD_BLOCKS).forEach(key => {
         const block = DASHBOARD_BLOCKS[key];
@@ -158,14 +156,10 @@ function calculateDashboard() {
             businessVolume = amount;
         }
 
-        if (amount > 0) {
-            totalWeightedPoints += amount * block.points;
-            totalWeightAmount += amount;
-        }
     });
 
     // Doel 3: "natuur/groen is minstens 20% van de oppervlakte".
-    let naturePercentage = 0;
+    let naturePercentage;
     if (dashboardState.greenRoofOnCoveredParking) {
         //Groen kan bovenop overdekte parkeerplek
         naturePercentage = ((amounts.E + amounts.H) / TOTAL_SPOORDOK_AREA) * 100;
@@ -185,11 +179,6 @@ function calculateDashboard() {
     const coveredParkingSpots = amounts.H / dashboardState.m2PerCoveredParkingSpot;
     const parkingSpots = groundParkingSpots + coveredParkingSpots;
 
-    let avgNatureScore = 0;
-    if (totalWeightAmount > 0) { //totalWeightAmount kan 0 zijn als alles leeg is
-        avgNatureScore = totalWeightedPoints / totalWeightAmount;
-    }
-
     // Gebruikte oppervlakte (E + F + G + H)
     const usedArea = amounts.E + amounts.F + amounts.G + amounts.H;
 
@@ -208,7 +197,6 @@ function calculateDashboard() {
         groundParkingSpots,
         coveredParkingSpots,
         parkingSpots,
-        avgNatureScore,
         usedArea
     };
 }
@@ -308,8 +296,7 @@ function updateSummary(data) {
         { label: 'Totale winst',        value: formatEuro(data.totalProfit), highlight: data.totalProfit >= 0 },
         { label: 'Inwoners',            value: formatNumber(Math.round(data.totalResidents)) },
         { label: 'Werknemers',          value: formatNumber(Math.round(data.totalWorkers)) },
-        { label: 'Natuurpunten',        value: formatNumber(Math.round(data.totalPoints)) },
-        { label: 'Gem. natuurscores',   value: data.avgNatureScore.toFixed(1) + ' / 10' }
+        { label: 'Natuurpunten',        value: formatNumber(Math.round(data.totalPoints)) }
     ];
 
     let htmlString = '';
