@@ -2,6 +2,12 @@
 
 These are the instructions to follow while deploying the backend with docker.
 
+> [!IMPORTANT]
+> Stop the development backend and LLM containers before starting the production containers. The backends both use port `8080`, and the LLM containers share the model directory:
+> ```sh
+> docker compose -f compose.dev.yaml stop skeledok-rest-api-dev skeledok-llm-dev
+> ```
+
 ## Prerequisites
 
 1. Pull all the images:
@@ -26,6 +32,6 @@ These are the instructions to follow while deploying the backend with docker.
     docker compose up -d skeledok-rest-api
     ```
 
-2. The backend is available at `http://localhost:8080`.
+3. The backend is available at `http://localhost:8080`.
 
-3. After changing the backend code, run the same commands again to rebuild the image and recreate the container.
+4. After changing the backend code, run the same commands again to rebuild the image and recreate the container.
