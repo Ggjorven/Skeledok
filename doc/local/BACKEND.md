@@ -18,6 +18,13 @@ The server is a Spring Boot application coupled with a database and a local LLM.
     cd backend
     ```
 
+5. Activate the `dev` Spring profile so the backend connects to the development database:
+
+    - On Windows (PowerShell): `$env:SPRING_PROFILES_ACTIVE = "dev"`
+    - On Linux or MacOS: `export SPRING_PROFILES_ACTIVE=dev`
+
+    If using IntelliJ, also set `SPRING_PROFILES_ACTIVE=dev` in the environment variables for the Gradle run configuration.
+
 ### Database
 
 Before we can start our Spring Boot server we must ensure that the database is up and running.
@@ -54,10 +61,6 @@ We also need to have our ollama server up and running before starting Spring Boo
 
 7. Now while still in the **Gradle** menu navigate to **Skeledok** -> **Tasks** -> **build** -> **build** and double click.
 
-### Eclipse
-
-1. // TODO: ...
-
 ### Gradle
 
 #### Windows
@@ -82,10 +85,6 @@ We also need to have our ollama server up and running before starting Spring Boo
 
 2. Now navigate to **Skeledok** -> **Tasks** -> **verification** -> **test** and double click.
 
-### Eclipse
-
-1. // TODO: ...
-
 ### Gradle
 
 #### Windows
@@ -109,10 +108,6 @@ We also need to have our ollama server up and running before starting Spring Boo
 1. While still having the project open go to the **Gradle** menu.
 
 2. Now navigate to **Skeledok** -> **Tasks** -> **application** -> **run** and double click.
-
-### Eclipse
-
-1. // TODO: ...
 
 ### Gradle
 
