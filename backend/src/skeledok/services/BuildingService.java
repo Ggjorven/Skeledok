@@ -1,11 +1,8 @@
 package skeledok.services;
 
-import java.util.List;
-
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -47,13 +44,13 @@ public class BuildingService {
 		mBlockTypeM3Repository = blockTypeM3Repository;
 	}
 
-    public List<Building> findAll() {
-        return mBuildingRepository.findAll();
-    }
+	public List<Building> findAll() {
+		return mBuildingRepository.findAll();
+	}
 
-    public List<Building> findById(Long id) {
-        return mBuildingRepository.findById(Math.toIntExact(id)).stream().toList();
-    }
+	public List<Building> findById(Long id) {
+		return mBuildingRepository.findById(Math.toIntExact(id)).stream().toList();
+	}
 
 	// NOTE: Transactional means everything is saved, or nothing is (no half
 	// buildings on an error)
