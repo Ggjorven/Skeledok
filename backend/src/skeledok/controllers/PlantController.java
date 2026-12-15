@@ -20,19 +20,19 @@ public class PlantController {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final PlantService mPlantServiceRef;
+	private final PlantService mPlantService;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
 	public PlantController(PlantService service) {
-		this.mPlantServiceRef = service;
+		this.mPlantService = service;
 	}
 
 	// Read
 	@GetMapping("/read-plants")
 	public String getPlant(Model model) {
-		List<Plant> plants = mPlantServiceRef.findAll();
+		List<Plant> plants = mPlantService.findAll();
 		model.addAttribute("plants", plants);
 
 		return "plants-list";
@@ -40,7 +40,7 @@ public class PlantController {
 
 	@GetMapping("/read/{id}")
 	public String getPlant(@PathVariable Integer id, Model model) {
-		List<Plant> plants = mPlantServiceRef.findById(id);
+		List<Plant> plants = mPlantService.findById(id);
 		model.addAttribute("plants", plants);
 
 		return "plant-detail";
@@ -61,7 +61,7 @@ public class PlantController {
 	// @PostMapping
 	// public Integer createPlant(@RequestBody CreatePlantRequest request) {
 	// try {
-	// Plant plant = mPlantServiceRef.createPlant(request);
+	// Plant plant = mPlantService.createPlant(request);
 	// return plant.getId();
 	// } catch (IllegalArgumentException e) {
 	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());

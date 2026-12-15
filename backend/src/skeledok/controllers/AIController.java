@@ -17,18 +17,18 @@ public class AIController {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final AIService mAIServiceRef;
+	private final AIService mAIService;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
-	public AIController(AIService aiServiceRef) {
-		mAIServiceRef = aiServiceRef;
+	public AIController(AIService aiService) {
+		mAIService = aiService;
 	}
 
 	@PostMapping("/chat")
 	public ChatResponse chat(@RequestBody ChatRequest request) {
-		return new ChatResponse(mAIServiceRef.chat(request.messages()));
+		return new ChatResponse(mAIService.chat(request.messages()));
 	}
 
 	///////////////////////////////////////////////////////////

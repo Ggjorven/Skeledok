@@ -20,20 +20,20 @@ public class OtherController {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final OtherModelService mOtherModelServiceRef;
+	private final OtherModelService mOtherModelService;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
 	public OtherController(OtherModelService service) {
-		this.mOtherModelServiceRef = service;
+		this.mOtherModelService = service;
 	}
 
 	// Create
 	// @PostMapping
 	//    public Integer createOtherModel(@RequestBody CreateOtherModelRequest request) {
 	//        try {
-	//            OtherModel other_model = mOtherModelServiceRef.createOtherModel(request);
+	//            OtherModel other_model = mOtherModelService.createOtherModel(request);
 	//            return other_model.getId();
 	//        } catch (IllegalArgumentException e) {
 	//            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
@@ -45,7 +45,7 @@ public class OtherController {
 	// Read
 	@GetMapping("/read-other-models")
 	public String getOtherModel(Model model) {
-		List<OtherModel> other_models = mOtherModelServiceRef.findAll();
+		List<OtherModel> other_models = mOtherModelService.findAll();
 		model.addAttribute("other_models", other_models);
 
 		return "other-models-list";
@@ -53,7 +53,7 @@ public class OtherController {
 
 	@GetMapping("/read/{id}")
 	public String getOtherModel(@PathVariable Integer id, Model model) {
-		List<OtherModel> other_models = mOtherModelServiceRef.findById(id);
+		List<OtherModel> other_models = mOtherModelService.findById(id);
 		model.addAttribute("other_models", other_models);
 
 		return "other-models-detail";

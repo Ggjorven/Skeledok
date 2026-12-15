@@ -30,19 +30,19 @@ public class BuildingController {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final BuildingService mBuildingServiceRef;
+	private final BuildingService mBuildingService;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
-	public BuildingController(BuildingService buildingServiceRef) {
-		mBuildingServiceRef = buildingServiceRef;
+	public BuildingController(BuildingService buildingService) {
+		mBuildingService = buildingService;
 	}
 
 	// Read
 	@GetMapping("/read-buildings")
 	public String getBuilding(Model model) {
-		List<Building> products = mBuildingServiceRef.findAll();
+		List<Building> products = mBuildingService.findAll();
 		model.addAttribute("buildings", products);
 
 		return "buildings-list";
@@ -50,7 +50,7 @@ public class BuildingController {
 
 	@GetMapping("/read/{id}")
 	public String getBuilding(@PathVariable Integer id, Model model) {
-		List<Building> products = mBuildingServiceRef.findById(id);
+		List<Building> products = mBuildingService.findById(id);
 		model.addAttribute("buildings", products);
 
 		return "building-detail";
@@ -72,7 +72,7 @@ public class BuildingController {
 	@PostMapping
 	public Integer createBuilding(@RequestBody CreateBuildingRequest request) {
 		try {
-			Building building = mBuildingServiceRef.createBuilding(request);
+			Building building = mBuildingService.createBuilding(request);
 			return building.getId();
 		} catch (IllegalArgumentException e) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());

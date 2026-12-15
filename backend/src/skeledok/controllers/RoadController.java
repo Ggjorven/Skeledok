@@ -20,20 +20,20 @@ public class RoadController {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final RoadService mRoadServiceRef;
+	private final RoadService mRoadService;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
 	public RoadController(RoadService service) {
-		this.mRoadServiceRef = service;
+		this.mRoadService = service;
 	}
 
 	// Create
 	// @PostMapping
 	// public Integer createRoad(@RequestBody CreateRoadRequest request) {
 	// try {
-	// Road road = mRoadServiceRef.createRoad(request);
+	// Road road = mRoadService.createRoad(request);
 	// return road.getId();
 	// } catch (IllegalArgumentException e) {
 	// throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage());
@@ -43,7 +43,7 @@ public class RoadController {
 	// Read
 	@GetMapping("/read-roads")
 	public String getRoad(Model model) {
-		List<Road> roads = mRoadServiceRef.findAll();
+		List<Road> roads = mRoadService.findAll();
 		model.addAttribute("roads", roads);
 
 		return "roads-list";
@@ -51,7 +51,7 @@ public class RoadController {
 
 	@GetMapping("/read/{id}")
 	public String getRoad(@PathVariable Integer id, Model model) {
-		List<Road> roads = mRoadServiceRef.findById(id);
+		List<Road> roads = mRoadService.findById(id);
 		model.addAttribute("roads", roads);
 
 		return "road-detail";
