@@ -16,9 +16,9 @@ These are the instructions to follow while developing the backend with docker.
 
 ## Table of contents
 
-- [Running](#Running) - aaa
-- [Testing](#Testing) - aaa
-- [(Only) building](#Building) - aaa
+- [Running](#Running) - Building and immediately running the application.
+- [Testing](#Testing) - Run all the tests.
+- [(Only) building](#Building) - Just build the application.
 
 ## Running
 
