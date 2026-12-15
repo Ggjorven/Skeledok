@@ -75,7 +75,7 @@
                                 <tr>
                                     <th>Blok</th>
                                     <th>Omschrijving</th>
-                                    <th>Aantal</th>
+                                    <th>Aantal (m³ / m²)</th>
                                     <th>Kosten</th>
                                     <th>Opbrengst</th>
                                     <th>Winst</th>
@@ -86,7 +86,8 @@
                                 <tbody id="blocks-tbody"></tbody>
                             </table>
                         </div>
-                        <p class="hint">Opbrengst = kosten × (1 + opbrengst%). Winst = opbrengst − kosten.</p>
+                        <p class="hint">Vul voor A–D het volume in m³ in en voor E–H de oppervlakte in m².
+                            Opbrengst = kosten × (1 + opbrengst%). Winst = opbrengst − kosten.</p>
                     </div>
 
                     <!-- PARKEREN -->
@@ -95,13 +96,19 @@
                         <div class="parking-config">
                             <div class="parking-row">
                                 <span>Onoverdekt (G):</span>
-                                <input type="number" id="m2-uncovered" value="25" min="1" step="1">
-                                <span>m² per plek</span>
+                                <input type="number" id="m2-uncovered" min="1" step="1">
+                                <span>m² per plek.</span>
                             </div>
                             <div class="parking-row">
                                 <span>Overdekt (H):</span>
-                                <input type="number" id="m2-covered" value="25" min="1" step="1">
-                                <span>m² per plek</span>
+                                <input type="number" id="m2-covered" min="1" step="1">
+                                <span>m² per plek.</span>
+                            </div>
+                            <div class="parking-row">
+                                <label>
+                                    <input type="checkbox" id="green-roof" checked>
+                                    Groen op overdekt parkeren.
+                                </label>
                             </div>
                             <div id="parking-summary" class="parking-summary"></div>
                         </div>

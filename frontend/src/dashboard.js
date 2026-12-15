@@ -1,5 +1,15 @@
 /* ==================== DASHBOARD ==================== */
 
+// Bouwblok 	Omschrijving 	   			        Kostprijs per eenheid in € 	    Financiëleopbrengst pereenheid 		Aantalbewoners/medewerkers per eenheid 		Punten voor natuur/leefbaarheid per eenheid op schaal 1-10
+//    A 	 	Vrijstaand huis - per m3 			        500 				                12% 					                0,005 								    4
+//    B 	 	Rijtjeswoning - per m3 				        400 				                8% 					                    0,01 								    6
+//    C 	 	Appartement - per m3 				        300 				                12% 					                0,006 								    5
+//    D 	 	Bedrijfsgebouw - per m3 			        200 				                15% 					                0,018 								    2
+//    E 	 	Park/groen - per m2 				        150 				                0% 					                    n.v.t. 								    10
+//    F 	 	Wegen - per m2 					            100 				                5% 					                    n.v.t. 								    8
+//    G 	 	parkeerplaatsen - per m2 			        100 				                10% 					                n.v.t. 								    6
+//    H 	 	parkeerplaatsen overdekt - per m2 		    1500 				                15% 					                n.v.t. 								    10
+// ABC... zijn bouwblokken deze informatie komt vanuit de blackboard
 const DASHBOARD_BLOCKS = {
     A: { name: 'Vrijstaand huis',            unit: 'm³', cost: 500,  revenuePercentage: 0.12, persons: 0.005, personType: 'inwoner',   points: 4  },
     B: { name: 'Rijtjeswoning',              unit: 'm³', cost: 400,  revenuePercentage: 0.08, persons: 0.01,  personType: 'inwoner',   points: 6  },
@@ -13,11 +23,30 @@ const DASHBOARD_BLOCKS = {
 
 const TOTAL_SPOORDOK_AREA = 275000;
 
-const dashboardState = {
-    amounts: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 },
-    m2PerUncoveredSpot: 25, // kan veranderen het is een beetje te groot 25m²
-    m2PerCoveredSpot: 25 // kan veranderen het is een beetje te groot 25m²
+// Er zijn parkeerplaatsen(m2PerUncoveredParkingSpot) en parkeerplaatsen overdekt(m2PerCoveredParkingSpot) deze informatie komt ook uit Blackboard.
+// Parkplaatsen zijn 5*5(width x height) dat is dus = 25m²
+// DEFAULT_PARKING_SPOT_VALUES zijn nu de default waarden
+const DEFAULT_PARKING_SPOT_VALUES = {uncovered: 25, covered: 25};
+
+// De parkeer-instellingen
+const uncoveredParkingSpotInput = document.getElementById('m2-uncovered');
+const coveredParkingSpotInput   = document.getElementById('m2-covered');
+const greenRoofCheckbox = document.getElementById('green-roof');
+
+// ABCD.... zijn bouwblokken, bij bouwblok ABCD is elke bouwblok 1m³. Bij EFGH is dat bij elke bouwblok 1m².
+// Dus als jij 100 invult bij Vrijstaand huis, zegt de code niet "100 huizen", maar "100 m³ aan vrijstaande huizen"
+// Ze zijn nu 0 want je heb nog niks ingevuld.
+// Er zijn parkeerplaatsen(m2PerUncoveredParkingSpot) en parkeerplaatsen overdekt(m2PerCoveredParkingSpot) deze informatie komt ook uit Blackboard.
+// Parkplaatsen zijn 5*5(width x height) dat is dus = 25m²
+const dashboardState = { amounts: createEmptyAmounts(),
+    m2PerUncoveredParkingSpot: DEFAULT_PARKING_SPOT_VALUES.uncovered,
+    m2PerCoveredParkingSpot: DEFAULT_PARKING_SPOT_VALUES.covered,
+    greenRoofOnCoveredParking: true
 };
+
+function createEmptyAmounts() {
+    return { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 };
+}
 
 /* ---------- Initialisatie ---------- */
 function initDashboard() {
@@ -33,7 +62,7 @@ function initDashboard() {
         tr.innerHTML = `
             <td title="${block.name} — per ${block.unit}">${key}</td>
             <td class="cell-description"     data-block="${key}">${block.name}</td>
-            <td><input type="number" class="block-input" data-block="${key}" value="0" min="0" step="100"></td>
+            <td><input type="number" class="block-input" data-block="${key}" value="0" min="0" step="100"  title="Vul ${block.unit} in voor ${block.name}"></td>
             <td class="cell-cost"     data-block="${key}">€0</td>
             <td class="cell-revenue"  data-block="${key}">€0</td>
             <td class="cell-profit"   data-block="${key}">€0</td>
@@ -50,17 +79,30 @@ function initDashboard() {
         });
     });
 
-    // De parkeer-instellingen
-    const uncoveredInput = document.getElementById('m2-uncovered');
-    const coveredInput   = document.getElementById('m2-covered');
-    if (uncoveredInput) uncoveredInput.addEventListener('input', () => {
-        dashboardState.m2PerUncoveredSpot = Math.max(1, parseFloat(uncoveredInput.value) || 25);
+    // zorgt dat de velden de defaultwaarden tonen
+    if (uncoveredParkingSpotInput) {
+        uncoveredParkingSpotInput.value = dashboardState.m2PerUncoveredParkingSpot;
+    }
+    if (coveredParkingSpotInput) {
+        coveredParkingSpotInput.value = dashboardState.m2PerCoveredParkingSpot;
+    }
+
+    if (uncoveredParkingSpotInput) uncoveredParkingSpotInput.addEventListener('input', () => {
+        dashboardState.m2PerUncoveredParkingSpot = Math.max(1, parseFloat(uncoveredParkingSpotInput.value) || DEFAULT_PARKING_SPOT_VALUES.uncovered);
         updateDashboard();
     });
-    if (coveredInput) coveredInput.addEventListener('input', () => {
-        dashboardState.m2PerCoveredSpot = Math.max(1, parseFloat(coveredInput.value) || 25);
+    if (coveredParkingSpotInput) coveredParkingSpotInput.addEventListener('input', () => {
+        dashboardState.m2PerCoveredParkingSpot = Math.max(1, parseFloat(coveredParkingSpotInput.value) || DEFAULT_PARKING_SPOT_VALUES.covered);
         updateDashboard();
     });
+
+    if (greenRoofCheckbox) {
+        greenRoofCheckbox.checked = dashboardState.greenRoofOnCoveredParking;
+        greenRoofCheckbox.addEventListener('change', () => {
+            dashboardState.greenRoofOnCoveredParking = greenRoofCheckbox.checked;
+            updateDashboard();
+        });
+    }
 
     renderGoals();
     updateDashboard();
@@ -122,25 +164,29 @@ function calculateDashboard() {
         }
     });
 
-    // Doel 3: "minstens 20% van de oppervlakte". Alleen groen (E) telt.
+    // Doel 3: "natuur/groen is minstens 20% van de oppervlakte".
     let naturePercentage = 0;
-    if (TOTAL_SPOORDOK_AREA > 0) {
+    if (dashboardState.greenRoofOnCoveredParking) {
+        //Groen kan bovenop overdekte parkeerplek
+        naturePercentage = ((amounts.E + amounts.H) / TOTAL_SPOORDOK_AREA) * 100;
+    }else{
+        //Alleen groen (E) telt.
         naturePercentage = (amounts.E / TOTAL_SPOORDOK_AREA) * 100;
     }
 
     // Doel 4: "max 20% van gehele bebouwing". Alleen volume (A+B+C+D).
     let businessPercentage = 0;
-    if (totalVolume > 0) {
+    if (totalVolume > 0) {//totalVolume komt uit gebruikersinvoer
         businessPercentage = (businessVolume / totalVolume) * 100;
     }
 
     // Doel 5: 4.500 plekken. De gebruiker vult m² in; wij rekenen om naar plekken.
-    const groundParkingSpots = amounts.G / dashboardState.m2PerUncoveredSpot;
-    const coveredParkingSpots = amounts.H / dashboardState.m2PerCoveredSpot;
+    const groundParkingSpots = amounts.G / dashboardState.m2PerUncoveredParkingSpot;
+    const coveredParkingSpots = amounts.H / dashboardState.m2PerCoveredParkingSpot;
     const parkingSpots = groundParkingSpots + coveredParkingSpots;
 
     let avgNatureScore = 0;
-    if (totalWeightAmount > 0) {
+    if (totalWeightAmount > 0) { //totalWeightAmount kan 0 zijn als alles leeg is
         avgNatureScore = totalWeightedPoints / totalWeightAmount;
     }
 
@@ -210,14 +256,6 @@ function updateDashboard() {
 }
 
 function updateGoals(data) {
-    // const goalDefinitions = [
-    //     // id correspondeert met data-goal="..." in de HTML
-    //     { id: 'residents', current: data.totalResidents, target: 3000, check: v => v >= 3000, formatAs: v => formatNumber(Math.round(v)) },
-    //     { id: 'workers',   current: data.totalWorkers,   target: 500,  check: v => v >= 500,  formatAs: v => formatNumber(Math.round(v)) },
-    //     { id: 'nature',    current: data.naturePercentage,      target: 20,   check: v => v >= 20,   formatAs: v => v.toFixed(1) + '%' },
-    //     { id: 'business',  current: data.businessPercentage,    target: 20,   check: v => v <= 20,   formatAs: v => v.toFixed(1) + '%' },
-    //     { id: 'parking',   current: data.parkingSpots,   target: 4500, check: v => v >= 4500, formatAs: v => formatNumber(Math.round(v)) }
-    // ];
 
     // id correspondeert met data-goal="..." in de HTML
     const goalDefinitions = [
@@ -350,12 +388,29 @@ function formatNumber(value, decimals = 0) {
         maximumFractionDigits: decimals
     }).format(value);
 }
+function resetParking() {
+    dashboardState.m2PerUncoveredParkingSpot = DEFAULT_PARKING_SPOT_VALUES.uncovered;
+    dashboardState.m2PerCoveredParkingSpot   = DEFAULT_PARKING_SPOT_VALUES.covered;
+
+    if (uncoveredParkingSpotInput) {
+        uncoveredParkingSpotInput.value = DEFAULT_PARKING_SPOT_VALUES.uncovered;
+    }
+    if (coveredParkingSpotInput)   {
+        coveredParkingSpotInput.value   = DEFAULT_PARKING_SPOT_VALUES.covered;
+    }
+
+    dashboardState.greenRoofOnCoveredParking = true;
+    if (greenRoofCheckbox) {
+        greenRoofCheckbox.checked = true;
+    }
+}
 
 /* ---------- Acties ---------- */
-// zet de state op allemaal 0, zet alle invoervelden op "0", en herberekent. Alles springt terug naar rood.
+// Zet bouwblokken op 0 en parkeerinstellingen terug naar de defaults, en herberekent.
 window.resetDashboard = function resetDashboard() {
-    dashboardState.amounts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0, H: 0 };
+    dashboardState.amounts = createEmptyAmounts();
     document.querySelectorAll('.block-input').forEach(i => i.value = 0);
+    resetParking();
     updateDashboard();
 }
 
@@ -370,6 +425,7 @@ window.loadExample = function loadExample() {
     document.querySelectorAll('.block-input').forEach(i => {
         i.value = dashboardState.amounts[i.dataset.block] || 0;
     });
+    resetParking(); // parkeerinstellingen gaat naar default
     updateDashboard();
 }
 
@@ -383,7 +439,7 @@ window.minimizeDash = function minimizeDash() {
 };
 
 window.openDash = function openDash() {
-    dashboard.style.display = "flex";   // ← was "block"
+    dashboard.style.display = "flex";
     dashboardBtn.style.display = "none";
     if (!dashboard.dataset.initialized) {
         dashboard.dataset.initialized = "true";
