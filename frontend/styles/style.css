@@ -90,7 +90,11 @@ body {
   border: none;
 }
 
-#chat-submit {
+#chat-input-bar{
+  flex: 1;
+}
+
+#chat-send {
   flex-shrink: 0;
   width: 5rem;
   height: 2.5rem;

@@ -205,3 +205,11 @@ window.toggleChat = function toggleChat() {
 window.minimizeChat = function minimizeChat() {
     setChatOpen(false);
 }
+
+// NOTE: Stops the form from reloading the page. Sending to the AI comes later.
+function handleChatSubmit(event) {
+    event.preventDefault();
+}
+
+const chatForm = document.querySelector("#chat-footer form");
+chatForm.addEventListener("submit", handleChatSubmit);
