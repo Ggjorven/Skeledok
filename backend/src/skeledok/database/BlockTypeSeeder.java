@@ -10,6 +10,11 @@ import skeledok.entities.BlockTypeM2;
 import skeledok.entities.BlockTypeM3;
 import skeledok.entities.PersonType;
 
+// NOTE: Source of these values is the key figures Excel of the assignment (types A-H).
+// NOTE: The seeder only runs on an EMPTY table. Changed a value below? Then empty the table
+//       (DELETE FROM block_type_m3 / block_type_m2) and restart, otherwise nothing changes.
+// TODO: Check the units with the Excel and write them here (cost price per m3/m2 in euro?
+//       revenue per year as fraction of the cost price? persons per m3?).
 @Component
 public class BlockTypeSeeder implements CommandLineRunner {
     ///////////////////////////////////////////////////////////
@@ -41,6 +46,9 @@ public class BlockTypeSeeder implements CommandLineRunner {
             return;
         }
         Logger.info("Seeding block_type_m3.");
+        // name, cost price, revenue, persons per unit, person type, livability score (1-10)
+        // TODO: The names are also used as lookup key from the frontend ("Vrijstaand huis" in drawing.js).
+        //       A stable code column (A-H) would be safer than a Dutch display name.
 
         saveBlockTypeM3("Vrijstaand huis", "500", "0.12", 0.005, PersonType.RESIDENT, 4);
         saveBlockTypeM3("Rijtjeswoning", "400", "0.08", 0.01, PersonType.RESIDENT, 6);
@@ -54,6 +62,9 @@ public class BlockTypeSeeder implements CommandLineRunner {
             return;
         }
         Logger.info("Seeding block_type_m2.");
+        // name, cost price, revenue, persons per unit, person type, livability score (1-10)
+        // TODO: The names are also used as lookup key from the frontend ("Vrijstaand huis" in drawing.js).
+        //       A stable code column (A-H) would be safer than a Dutch display name.
 
         saveBlockTypeM2("Park/groen", "150", "0", 10);
         saveBlockTypeM2("Wegen", "100", "0.05", 8);

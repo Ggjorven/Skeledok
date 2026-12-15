@@ -22,6 +22,7 @@ public class BlockTypeM2 {
     private String mName;
 
     @Column(name = "cost_price", nullable = false, precision = 10, scale = 3)
+    // TODO: Unit not confirmed yet, probably euro per m3 (m2 for BlockTypeM2). See the Excel.
     private BigDecimal mCostPrice;
 
     // NOTE: Revenue as a fraction of the costs, 0.12 = 12%.

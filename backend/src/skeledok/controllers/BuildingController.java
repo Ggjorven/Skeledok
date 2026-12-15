@@ -8,8 +8,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
-
-import skeledok.core.Logger;
 import skeledok.dto.CreateBuildingRequest;
 import skeledok.entities.Building;
 import skeledok.services.BuildingService;
@@ -17,6 +15,7 @@ import skeledok.services.BuildingService;
 // NOTE: The frontend (Vite) runs on another port, so the browser needs CORS permission
 @RestController
 @RequestMapping("/api/entity/building")
+// TODO: localhost:5173 only works in development. Make this configurable for the deployed version.
 @CrossOrigin(origins = "http://localhost:5173")
 public class BuildingController {
     ///////////////////////////////////////////////////////////

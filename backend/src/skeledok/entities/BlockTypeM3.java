@@ -24,6 +24,7 @@ public class BlockTypeM3 {
     private String mName;
 
     @Column(name = "cost_price", nullable = false, precision = 10, scale = 3)
+    // TODO: Unit not confirmed yet, probably euro per m3 (m2 for BlockTypeM2). See the Excel.
     private BigDecimal mCostPrice;
 
     // NOTE: Revenue as a fraction of the costs, 0.12 = 12%.
@@ -31,6 +32,7 @@ public class BlockTypeM3 {
     private BigDecimal mRevenue;
 
     @Column(name = "persons_per_unit", nullable = false)
+    // NOTE: Persons per m3, so total persons = volume of the building * personsPerUnit.
     private Double mPersonsPerUnit;
 
     @Enumerated(EnumType.STRING)

@@ -52,6 +52,12 @@ public class BuildingService {
         if (request.vertices() == null || request.vertices().size() < 3) {
             throw new IllegalArgumentException("A building needs at least 3 vertices.");
         }
+        if (request.name() == null || request.name().isBlank()) {
+            throw new IllegalArgumentException("A building needs a name.");
+        }
+        if (request.height() == null || request.height() < 0) {
+            throw new IllegalArgumentException("A building needs a height of 0 or more.");
+        }
 
         Optional<BlockTypeM3> result = mBlockTypeM3Repository.findByName(request.blockTypeName());
         if (result.isEmpty()) {
@@ -59,6 +65,11 @@ public class BuildingService {
         }
         BlockTypeM3 blockType = result.get();
 
+        // NOTE: The center is the average of the vertices, not the exact center of the area.
+        // NOTE: The bounding box follows north/south and east/west, so a rotated building
+        //       gets a bigger width/depth than it really has.
+        // TODO: Calculate the real floor area (shoelace formula) and store it. Costs and persons
+        //       in the Excel are per m3, so we need area * height for the totals (and the VIEW later).
         // Center and bounding box of all vertices
         double minLon = Double.MAX_VALUE;
         double maxLon = -Double.MAX_VALUE;
@@ -83,6 +94,7 @@ public class BuildingService {
         Position position = new Position();
         position.setX(centerLon);
         position.setY(centerLat);
+        // NOTE: z = 0 means the building stands on ground level.
         position.setZ(0.0);
         mPositionRepository.save(position);
 

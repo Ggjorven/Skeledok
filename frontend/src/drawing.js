@@ -100,7 +100,7 @@ export function setupInputActions(viewer) {
             return;
         }
         activeShapePoints.pop();
-        // loopt langs alle punten van het afgeronde vlak en rekent ze om van Cartesische coördinaten naar lengte- en breedtegraad (graden)
+        // Converts every point of the finished shape from Cartesian coordinates to longitude/latitude (degrees)
         const  buildingPoints = [];
         for (let i = 0; i < activeShapePoints.length; i++) {
             const carto = Cesium.Cartographic.fromCartesian(activeShapePoints[i]);
@@ -127,6 +127,7 @@ export function setupInputActions(viewer) {
                 height: height,
                 vertices: buildingPoints
             };
+            // TODO: The shape is shown even if saving fails. Remove it or show a message on failure.
             saveBuilding(building);
         }
         resetDrawing();
@@ -151,7 +152,8 @@ export function setupInputActions(viewer) {
     function parseHeight(text) {
         if (text === null) {
             return NaN;
-        } const fixed = text.replace(",", ".");
+        }
+        const fixed = text.replace(",", ".");
         return parseFloat(fixed);
     }
 }
@@ -179,6 +181,7 @@ function create3DObject(basePolygon, height) {
 // NOTE: Sends a drawn building to the backend, which saves it in the database
 async function saveBuilding(building) {
     try {
+        // TODO: Backend address is hardcoded, move to a config/env variable for deployment.
         const response = await fetch("http://localhost:8080/api/entity/building", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
