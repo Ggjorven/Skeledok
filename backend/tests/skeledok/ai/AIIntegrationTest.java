@@ -23,6 +23,6 @@ class AIIntegrationTest {
 
 		assertThrows(IllegalStateException.class, () -> service.chat(List.of(new ChatMessage("user", "Hello"))));
 
-		verify(ai, times(skeledok.Config.MAX_TOOL_CALL_ROUNDTRIPS + 1)).chat(anyList(), anyList());
+		verify(ai, times(skeledok.config.Config.MAX_TOOL_CALL_ROUNDTRIPS + 1)).chat(anyList(), anyList());
 	}
 }
