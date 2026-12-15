@@ -12,21 +12,21 @@ public class RoadService {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final RoadRepository repository;
+	private final RoadRepository mRoadRepository;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
 	public RoadService(RoadRepository repository) {
-		this.repository = repository;
+		mRoadRepository = repository;
 	}
 
 	public List<Road> findAll() {
-		return repository.findAll();
+		return mRoadRepository.findAll();
 	}
 
 	public List<Road> findById(Long id) {
-		return repository.findById(Math.toIntExact(id)).stream().toList();
+		return mRoadRepository.findById(Math.toIntExact(id)).stream().toList();
 	}
 
 	// TODO: Add remaining service operations.

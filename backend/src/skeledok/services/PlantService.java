@@ -12,21 +12,21 @@ public class PlantService {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	private final PlantRepository repository;
+	private final PlantRepository mPlantRepository;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
 	public PlantService(PlantRepository repository) {
-		this.repository = repository;
+		mPlantRepository = repository;
 	}
 
 	public List<Plant> findAll() {
-		return repository.findAll();
+		return mPlantRepository.findAll();
 	}
 
 	public List<Plant> findById(Long id) {
-		return repository.findById(Math.toIntExact(id)).stream().toList();
+		return mPlantRepository.findById(Math.toIntExact(id)).stream().toList();
 	}
 
 	// TODO: Add remaining service operations.
