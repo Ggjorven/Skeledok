@@ -18,11 +18,15 @@ public class BlockTypeM2 {
     @Column(name = "block_type_m2_id")
     private Integer mId;
 
+    // NOTE: Letter from the key figures Excel (A-H). Stable key, unlike the display name.
+    @Column(name = "code", nullable = false, unique = true, length = 1)
+    private String mCode;
+
     @Column(name = "name", nullable = false, unique = true)
     private String mName;
 
+    // TODO: Unit not confirmed yet, probably euro per m2. See the Excel.
     @Column(name = "cost_price", nullable = false, precision = 10, scale = 3)
-    // TODO: Unit not confirmed yet, probably euro per m3 (m2 for BlockTypeM2). See the Excel.
     private BigDecimal mCostPrice;
 
     // NOTE: Revenue as a fraction of the costs, 0.12 = 12%.
@@ -39,6 +43,14 @@ public class BlockTypeM2 {
     ///////////////////////////////////////////////////////////
     public Integer getId() {
         return mId;
+    }
+
+    public String getCode() {
+        return mCode;
+    }
+
+    public void setCode(String code) {
+        mCode = code;
     }
 
     public String getName() {

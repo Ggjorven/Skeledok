@@ -8,6 +8,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import skeledok.Config;
 import skeledok.core.Logger;
 import skeledok.database.BlockTypeM3Repository;
 import skeledok.database.BuildingRepository;
@@ -27,9 +28,6 @@ public class BuildingService {
     ///////////////////////////////////////////////////////////
     // Variables
     ///////////////////////////////////////////////////////////
-    // NOTE: Approximate length of one degree latitude in meters
-    private static final double METERS_PER_DEGREE = 111_320.0;
-
     private final BuildingRepository mBuildingRepository;
     private final PositionRepository mPositionRepository;
     private final DimensionRepository mDimensionRepository;
@@ -59,9 +57,9 @@ public class BuildingService {
             throw new IllegalArgumentException("A building needs a height of 0 or more.");
         }
 
-        Optional<BlockTypeM3> result = mBlockTypeM3Repository.findByName(request.blockTypeName());
+        Optional<BlockTypeM3> result = mBlockTypeM3Repository.findByCode(request.blockTypeCode());
         if (result.isEmpty()) {
-            throw new IllegalArgumentException("Unknown block type: " + request.blockTypeName());
+            throw new IllegalArgumentException("Unknown block type code: " + request.blockTypeCode());
         }
         BlockTypeM3 blockType = result.get();
 
@@ -99,8 +97,8 @@ public class BuildingService {
         mPositionRepository.save(position);
 
         // Dimension in meters
-        double width = (maxLon - minLon) * METERS_PER_DEGREE * Math.cos(Math.toRadians(centerLat));
-        double depth = (maxLat - minLat) * METERS_PER_DEGREE;
+        double width = (maxLon - minLon) * Config.METERS_PER_DEGREE * Math.cos(Math.toRadians(centerLat));
+        double depth = (maxLat - minLat) * Config.METERS_PER_DEGREE;
 
         Dimension dimension = new Dimension();
         dimension.setWidth(toMeters(width));

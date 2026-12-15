@@ -101,7 +101,7 @@ export function setupInputActions(viewer) {
         }
         activeShapePoints.pop();
         // Converts every point of the finished shape from Cartesian coordinates to longitude/latitude (degrees)
-        const  buildingPoints = [];
+        const buildingPoints = [];
         for (let i = 0; i < activeShapePoints.length; i++) {
             const carto = Cesium.Cartographic.fromCartesian(activeShapePoints[i]);
             const longitude = Cesium.Math.toDegrees(carto.longitude);
@@ -123,7 +123,7 @@ export function setupInputActions(viewer) {
             // TODO: let the user choose the block type
             const building = {
                 name: "Gebouw 1",
-                blockTypeName: "Vrijstaand huis",
+                blockTypeName: "A",
                 height: height,
                 vertices: buildingPoints
             };

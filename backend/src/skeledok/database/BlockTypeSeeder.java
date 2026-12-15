@@ -46,14 +46,12 @@ public class BlockTypeSeeder implements CommandLineRunner {
             return;
         }
         Logger.info("Seeding block_type_m3.");
-        // name, cost price, revenue, persons per unit, person type, livability score (1-10)
-        // TODO: The names are also used as lookup key from the frontend ("Vrijstaand huis" in drawing.js).
-        //       A stable code column (A-H) would be safer than a Dutch display name.
 
-        saveBlockTypeM3("Vrijstaand huis", "500", "0.12", 0.005, PersonType.RESIDENT, 4);
-        saveBlockTypeM3("Rijtjeswoning", "400", "0.08", 0.01, PersonType.RESIDENT, 6);
-        saveBlockTypeM3("Appartement", "300", "0.12", 0.006, PersonType.RESIDENT, 5);
-        saveBlockTypeM3("Bedrijfsgebouw", "200", "0.15", 0.018, PersonType.EMPLOYEE, 2);
+        // code, name, cost price, revenue, persons per unit, person type, livability score (1-10)
+        saveBlockTypeM3("A", "Vrijstaand huis", "500", "0.12", 0.005, PersonType.RESIDENT, 4);
+        saveBlockTypeM3("B", "Rijtjeswoning", "400", "0.08", 0.01, PersonType.RESIDENT, 6);
+        saveBlockTypeM3("C", "Appartement", "300", "0.12", 0.006, PersonType.RESIDENT, 5);
+        saveBlockTypeM3("D", "Bedrijfsgebouw", "200", "0.15", 0.018, PersonType.EMPLOYEE, 2);
     }
 
     private void seedBlockTypesM2() {
@@ -62,19 +60,19 @@ public class BlockTypeSeeder implements CommandLineRunner {
             return;
         }
         Logger.info("Seeding block_type_m2.");
-        // name, cost price, revenue, persons per unit, person type, livability score (1-10)
-        // TODO: The names are also used as lookup key from the frontend ("Vrijstaand huis" in drawing.js).
-        //       A stable code column (A-H) would be safer than a Dutch display name.
 
-        saveBlockTypeM2("Park/groen", "150", "0", 10);
-        saveBlockTypeM2("Wegen", "100", "0.05", 8);
-        saveBlockTypeM2("Parkeerplaatsen", "100", "0.1", 6);
-        saveBlockTypeM2("Parkeerplaatsen overdekt", "1500", "0.15", 10);
+        // code, name, cost price, revenue, livability score (1-10)
+        // TODO: Roads and plants do not use these m2 types yet, only buildings are linked (to m3).
+        saveBlockTypeM2("E", "Park/groen", "150", "0", 10);
+        saveBlockTypeM2("F", "Wegen", "100", "0.05", 8);
+        saveBlockTypeM2("G", "Parkeerplaatsen", "100", "0.1", 6);
+        saveBlockTypeM2("H", "Parkeerplaatsen overdekt", "1500", "0.15", 10);
     }
 
-    private void saveBlockTypeM3(String name, String costPrice, String revenue, Double personsPerUnit, PersonType personType, Integer livabilityScore) {
+    private void saveBlockTypeM3(String code, String name, String costPrice, String revenue, Double personsPerUnit, PersonType personType, Integer livabilityScore) {
         BlockTypeM3 blockType = new BlockTypeM3();
 
+        blockType.setCode(code);
         blockType.setName(name);
         blockType.setCostPrice(new BigDecimal(costPrice));
         blockType.setRevenue(new BigDecimal(revenue));
@@ -85,9 +83,10 @@ public class BlockTypeSeeder implements CommandLineRunner {
         mBlockTypeM3Repository.save(blockType);
     }
 
-    private void saveBlockTypeM2(String name, String costPrice, String revenue, Integer livabilityScore) {
+    private void saveBlockTypeM2(String code, String name, String costPrice, String revenue, Integer livabilityScore) {
         BlockTypeM2 blockType = new BlockTypeM2();
 
+        blockType.setCode(code);
         blockType.setName(name);
         blockType.setCostPrice(new BigDecimal(costPrice));
         blockType.setRevenue(new BigDecimal(revenue));
