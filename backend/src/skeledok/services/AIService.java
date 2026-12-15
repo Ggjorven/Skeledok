@@ -45,7 +45,7 @@ public class AIService {
 		mAI.init();
 	}
 
-	public String chat(List<ChatMessage> messages) {
+	public List<ChatMessage> chat(List<ChatMessage> messages) {
 		if (messages == null || messages.isEmpty() || messages.stream().anyMatch(message -> message == null)) {
 			throw new IllegalArgumentException("Conversation must contain at least one message");
 		}
@@ -53,6 +53,7 @@ public class AIService {
 		Logger.trace("AIService: Got chat call with messages: %s", messages);
 
 		List<ChatMessage> history = new ArrayList<>(messages);
+		int originalMessageCount = history.size();
 
 		for (int round = 0; round <= Config.MAX_TOOL_CALL_ROUNDTRIPS; round++) {
 			ChatMessage response = mAI.chat(List.copyOf(history), mTools);
@@ -67,7 +68,8 @@ public class AIService {
 				}
 
 				Logger.trace("Responding with: %s.", response.content());
-				return response.content();
+				history.add(response);
+				return List.copyOf(history.subList(originalMessageCount, history.size()));
 			}
 
 			if (round == Config.MAX_TOOL_CALL_ROUNDTRIPS) {

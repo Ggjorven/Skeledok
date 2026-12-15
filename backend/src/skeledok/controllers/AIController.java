@@ -26,6 +26,7 @@ public class AIController {
 		mAIService = aiService;
 	}
 
+	// NOTE: The response contains only new messages, in conversation order.
 	@PostMapping("/chat")
 	public ChatResponse chat(@RequestBody ChatRequest request) {
 		return new ChatResponse(mAIService.chat(request.messages()));
@@ -37,6 +38,6 @@ public class AIController {
 	public record ChatRequest(List<ChatMessage> messages) {
 	}
 
-	public record ChatResponse(String response) {
+	public record ChatResponse(List<ChatMessage> messages) {
 	}
 }
