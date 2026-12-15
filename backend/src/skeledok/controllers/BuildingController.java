@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.ui.Model;
 
 import skeledok.dto.CreateBuildingRequest;
 import skeledok.entities.Building;
@@ -26,8 +27,39 @@ public class BuildingController {
     ///////////////////////////////////////////////////////////
     // Methods
     ///////////////////////////////////////////////////////////
+
     public BuildingController(BuildingService buildingServiceRef) {
         mBuildingServiceRef = buildingServiceRef;
+    }
+
+    //Read
+    @GetMapping("/read-buildings")
+    public String getBuilding(Model model) {
+        List<Building> products = mBuildingServiceRef.findAll();
+        model.addAttribute("buildings",products);
+
+        return "buildings-list";
+    }
+
+    @GetMapping("/read/{id}")
+    public String getBuilding(@PathVariable Long id, Model model) {
+        List<Building> products = mBuildingServiceRef.findById(id);
+        model.addAttribute("buildings",products);
+
+        return "building-detail";
+    }
+
+    //Delete
+    @DeleteMapping("/delete/{id}")
+    public String deleteBuilding(@PathVariable Long id) {
+        // Notification could be added here.
+        return "Successfully deleted building with ID" + id + ".";
+    }
+
+    @PutMapping("update/{id}")
+    public String updateBuilding(@PathVariable Long id, @RequestBody String name) {
+        // Notification could be added here.
+        return "Successfully deleted building with ID" + id + ".";
     }
 
     @PostMapping
