@@ -11,5 +11,5 @@ The frontend is a Node.js/Vite application that can be run using Docker Compose.
 
 ## Choose your instructions
 
-- [While developing](./FRONTEND.dev.md) — build, test and run the frontend during development.
-- [Deploying (production)](./FRONTEND.prod.md) — build and run the frontend for deployment.
+- [While developing](./FRONTEND.dev.md) - build, test and run the frontend during development.
+- [Deploying (production)](./FRONTEND.prod.md) - build and run the frontend for deployment.
