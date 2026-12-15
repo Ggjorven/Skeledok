@@ -57,6 +57,7 @@ public class BuildingController {
 	}
 
 	@PostMapping
+	@ResponseStatus(HttpStatus.CREATED)
 	public Integer createBuilding(@RequestBody CreateBuildingRequest request) {
 		try {
 			Building building = mBuildingService.createBuilding(request);
