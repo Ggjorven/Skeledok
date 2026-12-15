@@ -4,6 +4,12 @@ package skeledok.controllers;
 
 import java.util.List;
 
+import skeledok.entities.OtherModel;
+import skeledok.services.OtherModelService;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +21,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/entity/other")
 public class OtherController {
     private final OtherModelService mOtherModelServiceRef;
+
+    public OtherController(OtherModelService service) {
+        this.mOtherModelServiceRef = service;
+    }
 
 ///////////////////////////////////////////////////////////
 // Variables
@@ -37,7 +47,7 @@ public class OtherController {
     //Read
     @GetMapping("/read-other-models")
     public String getOtherModel(Model model) {
-        List<OtherModel> other_models = mOtherModelRef.findAll();
+        List<OtherModel> other_models = mOtherModelServiceRef.findAll();
         model.addAttribute("other_models",other_models);
 
         return "other-models-list";
@@ -45,7 +55,7 @@ public class OtherController {
 
     @GetMapping("/read/{id}")
     public String getOtherModel(@PathVariable Long id, Model model) {
-        List<OtherModel> other_models = mOtherModelRef.findById(id);
+        List<OtherModel> other_models = mOtherModelServiceRef.findById(id);
         model.addAttribute("other_models",other_models);
 
         return "other-models-detail";

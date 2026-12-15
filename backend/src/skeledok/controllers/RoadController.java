@@ -3,6 +3,12 @@ package skeledok.controllers;
 
 import java.util.List;
 
+import skeledok.entities.Road;
+import skeledok.services.RoadService;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +23,10 @@ public class RoadController {
     // Variables
     ///////////////////////////////////////////////////////////
     private final RoadService mRoadServiceRef;
+
+    public RoadController(RoadService service) {
+        this.mRoadServiceRef = service;
+    }
 
 
     //Create

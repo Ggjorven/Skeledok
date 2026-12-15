@@ -4,6 +4,12 @@ package skeledok.controllers;
 
 import java.util.List;
 
+import skeledok.entities.Plant;
+import skeledok.services.PlantService;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,6 +24,10 @@ public class PlantController {
 // Variables
 ///////////////////////////////////////////////////////////
     private final PlantService mPlantServiceRef;
+
+    public PlantController(PlantService service) {
+        this.mPlantServiceRef = service;
+    }
 
     //Read
     @GetMapping("/read-plants")
