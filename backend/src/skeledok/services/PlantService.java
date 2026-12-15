@@ -25,8 +25,8 @@ public class PlantService {
 		return mPlantRepository.findAll();
 	}
 
-	public List<Plant> findById(Long id) {
-		return mPlantRepository.findById(Math.toIntExact(id)).stream().toList();
+	public List<Plant> findById(Integer id) {
+		return mPlantRepository.findById(id).stream().toList();
 	}
 
 	// TODO: Add remaining service operations.

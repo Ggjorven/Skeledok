@@ -52,7 +52,7 @@ public class OtherController {
 	}
 
 	@GetMapping("/read/{id}")
-	public String getOtherModel(@PathVariable Long id, Model model) {
+	public String getOtherModel(@PathVariable Integer id, Model model) {
 		List<OtherModel> other_models = mOtherModelServiceRef.findById(id);
 		model.addAttribute("other_models", other_models);
 
@@ -61,14 +61,14 @@ public class OtherController {
 
 	// Update
 	@PutMapping("update/{id}")
-	public String updateOther(@PathVariable Long id, @RequestBody String name) {
+	public String updateOther(@PathVariable Integer id, @RequestBody String name) {
 		// Notification could be added here.
 		return "Successfully updated other entity with ID" + id + ".";
 	}
 
 	// Delete
 	@DeleteMapping("/others/{id}")
-	public String deleteOther(@PathVariable Long id) {
+	public String deleteOther(@PathVariable Integer id) {
 		// Notification could be added here.
 		return "Successfully deleted other entity with ID" + id + ".";
 	}

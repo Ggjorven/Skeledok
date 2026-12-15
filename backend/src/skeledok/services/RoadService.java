@@ -25,8 +25,8 @@ public class RoadService {
 		return mRoadRepository.findAll();
 	}
 
-	public List<Road> findById(Long id) {
-		return mRoadRepository.findById(Math.toIntExact(id)).stream().toList();
+	public List<Road> findById(Integer id) {
+		return mRoadRepository.findById(id).stream().toList();
 	}
 
 	// TODO: Add remaining service operations.

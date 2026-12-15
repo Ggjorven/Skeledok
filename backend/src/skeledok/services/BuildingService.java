@@ -48,8 +48,8 @@ public class BuildingService {
 		return mBuildingRepository.findAll();
 	}
 
-	public List<Building> findById(Long id) {
-		return mBuildingRepository.findById(Math.toIntExact(id)).stream().toList();
+	public List<Building> findById(Integer id) {
+		return mBuildingRepository.findById(id).stream().toList();
 	}
 
 	// NOTE: Transactional means everything is saved, or nothing is (no half

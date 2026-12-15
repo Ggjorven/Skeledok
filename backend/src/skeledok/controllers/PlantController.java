@@ -39,7 +39,7 @@ public class PlantController {
 	}
 
 	@GetMapping("/read/{id}")
-	public String getPlant(@PathVariable Long id, Model model) {
+	public String getPlant(@PathVariable Integer id, Model model) {
 		List<Plant> plants = mPlantServiceRef.findById(id);
 		model.addAttribute("plants", plants);
 
@@ -47,13 +47,13 @@ public class PlantController {
 	}
 
 	@DeleteMapping("/plants/{id}")
-	public String deletePlant(@PathVariable Long id) {
+	public String deletePlant(@PathVariable Integer id) {
 		// Notification could be added here.
 		return "Successfully deleted plant with ID" + id + ".";
 	}
 
 	@PutMapping("update/{id}")
-	public String updatePlant(@PathVariable Long id, @RequestBody String name) {
+	public String updatePlant(@PathVariable Integer id, @RequestBody String name) {
 		// Notification could be added here.
 		return "Successfully updated other entity with ID" + id + ".";
 	}

@@ -25,8 +25,8 @@ public class OtherModelService {
 		return mOtherModelRepository.findAll();
 	}
 
-	public List<OtherModel> findById(Long id) {
-		return mOtherModelRepository.findById(Math.toIntExact(id)).stream().toList();
+	public List<OtherModel> findById(Integer id) {
+		return mOtherModelRepository.findById(id).stream().toList();
 	}
 
 	// TODO: Add remaining service operations.

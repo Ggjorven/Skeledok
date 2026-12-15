@@ -50,7 +50,7 @@ public class RoadController {
 	}
 
 	@GetMapping("/read/{id}")
-	public String getRoad(@PathVariable Long id, Model model) {
+	public String getRoad(@PathVariable Integer id, Model model) {
 		List<Road> roads = mRoadServiceRef.findById(id);
 		model.addAttribute("roads", roads);
 
@@ -59,14 +59,14 @@ public class RoadController {
 
 	// Update
 	@PutMapping("update/{id}")
-	public String updateRoad(@PathVariable Long id, @RequestBody String name) {
+	public String updateRoad(@PathVariable Integer id, @RequestBody String name) {
 		// Notification could be added here.
 		return "Successfully updated road with ID" + id + ".";
 	}
 
 	// Delete
 	@DeleteMapping("/roads/{id}")
-	public String deleteRoad(@PathVariable Long id) {
+	public String deleteRoad(@PathVariable Integer id) {
 		// Notification could be added here.
 		return "Successfully deleted road with ID" + id + ".";
 	}

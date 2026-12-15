@@ -49,7 +49,7 @@ public class BuildingController {
 	}
 
 	@GetMapping("/read/{id}")
-	public String getBuilding(@PathVariable Long id, Model model) {
+	public String getBuilding(@PathVariable Integer id, Model model) {
 		List<Building> products = mBuildingServiceRef.findById(id);
 		model.addAttribute("buildings", products);
 
@@ -58,13 +58,13 @@ public class BuildingController {
 
 	// Delete
 	@DeleteMapping("/delete/{id}")
-	public String deleteBuilding(@PathVariable Long id) {
+	public String deleteBuilding(@PathVariable Integer id) {
 		// Notification could be added here.
 		return "Successfully deleted building with ID" + id + ".";
 	}
 
 	@PutMapping("update/{id}")
-	public String updateBuilding(@PathVariable Long id, @RequestBody String name) {
+	public String updateBuilding(@PathVariable Integer id, @RequestBody String name) {
 		// Notification could be added here.
 		return "Successfully deleted building with ID" + id + ".";
 	}
