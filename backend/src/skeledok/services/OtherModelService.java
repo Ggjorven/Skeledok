@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import skeledok.database.OtherModelRepository;
+import skeledok.repositories.OtherModelRepository;
 import skeledok.entities.OtherModel;
 
 @Service

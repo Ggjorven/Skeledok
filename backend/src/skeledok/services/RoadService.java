@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import skeledok.database.RoadRepository;
+import skeledok.repositories.RoadRepository;
 import skeledok.entities.Road;
 
 @Service

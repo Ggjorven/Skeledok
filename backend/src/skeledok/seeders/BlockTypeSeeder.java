@@ -1,4 +1,4 @@
-package skeledok.database;
+package skeledok.seeders;
 
 import java.math.BigDecimal;
 
@@ -9,6 +9,8 @@ import skeledok.core.Logger;
 import skeledok.entities.BlockTypeM2;
 import skeledok.entities.BlockTypeM3;
 import skeledok.entities.PersonType;
+import skeledok.repositories.BlockTypeM2Repository;
+import skeledok.repositories.BlockTypeM3Repository;
 
 // NOTE: Source of these values is the key figures Excel of the assignment (types A-H).
 // NOTE: The seeder only runs on an EMPTY table. Changed a value below? Then empty the table

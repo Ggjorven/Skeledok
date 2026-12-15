@@ -10,10 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import skeledok.Config;
 import skeledok.core.Logger;
-import skeledok.database.BlockTypeM3Repository;
-import skeledok.database.BuildingRepository;
-import skeledok.database.DimensionRepository;
-import skeledok.database.PositionRepository;
+import skeledok.repositories.BlockTypeM3Repository;
+import skeledok.repositories.BuildingRepository;
+import skeledok.repositories.DimensionRepository;
+import skeledok.repositories.PositionRepository;
 import skeledok.dtos.CreateBuildingRequest;
 import skeledok.dtos.VertexRequest;
 import skeledok.entities.BlockTypeM3;
