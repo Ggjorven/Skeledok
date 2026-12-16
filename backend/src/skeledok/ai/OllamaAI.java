@@ -19,21 +19,28 @@ public class OllamaAI implements AI {
 	///////////////////////////////////////////////////////////
 	private final RestClient mClient;
 	private final String mModel;
+	private final int mContextSize;
 
 	///////////////////////////////////////////////////////////
 	// Methods
 	///////////////////////////////////////////////////////////
 	// NOTE: These values are either injected from the ENV variables:
-	// SKELEDOK_OLLAMA_URL or SKELEDOK_OLLAMA_MODEL
+	// SKELEDOK_OLLAMA_URL, SKELEDOK_OLLAMA_MODEL or SKELEDOK_OLLAMA_CONTEXT_SIZE
 	// Or they are injected from the values in the application.yml
 	public OllamaAI(@Value("${skeledok.ollama.url:http://localhost:11434}") String url,
-			@Value("${skeledok.ollama.model:gemma4:e4b-it-q4_K_M}") String model) {
+			@Value("${skeledok.ollama.model:gemma4:e4b-it-q4_K_M}") String model,
+			@Value("${skeledok.ollama.context-size:16384}") int contextSize) {
 		if (model == null || model.isBlank()) {
 			throw new IllegalArgumentException("Ollama model must not be blank");
 		}
 
+		if (contextSize < 1024) {
+			throw new IllegalArgumentException("Ollama context size must be at least 1024 tokens");
+		}
+
 		mClient = RestClient.create(url);
 		mModel = model;
+		mContextSize = contextSize;
 	}
 
 	@Override
@@ -59,6 +66,7 @@ public class OllamaAI implements AI {
 			body.put("model", mModel);
 			body.put("messages", List.copyOf(messages));
 			body.put("stream", false);
+			body.put("options", Map.of("num_ctx", mContextSize));
 
 			if (!tools.isEmpty()) {
 				body.put("tools", tools.stream().map(tool -> Map.of(
@@ -74,9 +82,14 @@ public class OllamaAI implements AI {
 					.body(body)
 					.retrieve().body(ChatResponse.class);
 
-			if (response == null || response.message() == null || (response.message().content() == null
+			if (response == null || response.message() == null || ((response.message().content() == null
+					|| response.message().content().isBlank())
 					&& (response.message().toolCalls() == null || response.message().toolCalls().isEmpty()))) {
 				throw new IllegalStateException("Ollama returned a response without message content");
+			}
+
+			if ("length".equals(response.doneReason())) {
+				throw new IllegalStateException("Ollama stopped because the response exceeded the context limit");
 			}
 
 			return response.message();
@@ -88,6 +101,7 @@ public class OllamaAI implements AI {
 	///////////////////////////////////////////////////////////
 	// Helper
 	///////////////////////////////////////////////////////////
-	private record ChatResponse(ChatMessage message) {
+	private record ChatResponse(ChatMessage message,
+			@com.fasterxml.jackson.annotation.JsonProperty("done_reason") String doneReason) {
 	}
 }
