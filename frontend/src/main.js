@@ -4,6 +4,7 @@ import "cesium/Build/Cesium/Widgets/widgets.css";
 import Drawing from "./drawing"
 import Box from "./box"
 import * as _Dashboard from "./dashboard"
+import { setupChat } from "./chat"
 
 window.onload = setup;
 
@@ -224,10 +225,10 @@ window.minimizeChat = function minimizeChat() {
     setChatOpen(false);
 }
 
-// NOTE: Stops the form from reloading the page. Sending to the AI comes later.
-function handleChatSubmit(event) {
-    event.preventDefault();
-}
-
-const chatForm = document.querySelector("#chat-footer form");
-chatForm.addEventListener("submit", handleChatSubmit);
+setupChat({
+    form: document.querySelector("#chat-footer form"),
+    input: document.getElementById("chat-input-textarea"),
+    sendButton: document.getElementById("chat-send"),
+    messages: document.getElementById("chat-messages"),
+    status: document.getElementById("chat-status")
+});
