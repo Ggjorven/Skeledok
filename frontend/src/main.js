@@ -44,9 +44,6 @@ function setup() {
     //Improves tile quality
     viewer.scene.globe.maximumScreenSpaceError = 1;
 
-    //Improves tile quality
-    viewer.scene.globe.maximumScreenSpaceError = 1;
-
     // NOTE: Right mouse drag tilts/rotates the camera (like the middle mouse button), zoom is only on the scroll wheel
     const cameraController = viewer.scene.screenSpaceCameraController;
     cameraController.zoomEventTypes = [
