@@ -1,4 +1,4 @@
-package skeledok.ai.tools;
+package skeledok.core;
 
 import java.awt.geom.Area;
 import java.awt.geom.Line2D;
@@ -35,7 +35,7 @@ public final class SpoordokArea {
 	private SpoordokArea() {
 	}
 
-	static boolean containsFootprint(List<VertexRequest> vertices) {
+	public static boolean containsFootprint(List<VertexRequest> vertices) {
 		if (vertices.size() < 3 || !hasValidCoordinates(vertices) || !hasValidEdges(vertices)) {
 			return false;
 		}

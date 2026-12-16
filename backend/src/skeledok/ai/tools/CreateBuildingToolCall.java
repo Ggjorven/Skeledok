@@ -80,11 +80,6 @@ public class CreateBuildingToolCall implements AITool {
 				vertices.add(new VertexRequest(vertices.size(), longitude.doubleValue(), latitude.doubleValue()));
 			}
 
-			if (!SpoordokArea.containsFootprint(vertices)) {
-				return "Error: the footprint must be a non-intersecting polygon entirely inside Spoordok. "
-						+ SpoordokArea.DESCRIPTION;
-			}
-
 			Building building = mBuildingService.createBuilding(new CreateBuildingRequest(name, code,
 					height.doubleValue(), vertices));
 			return "Building created successfully. ID: " + building.getId() + ", name: " + building.getName();

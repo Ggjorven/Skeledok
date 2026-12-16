@@ -1,6 +1,6 @@
 package skeledok.config;
 
-import skeledok.ai.tools.SpoordokArea;
+import skeledok.core.SpoordokArea;
 
 public class Config {
 	///////////////////////////////////////////////////////////
