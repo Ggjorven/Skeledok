@@ -185,13 +185,34 @@ function handleMouseClick(event) {
 */
 
 const chatWindow = document.getElementById("chat-window");
-const openChatBtn = document.getElementById("open-chat-btn")
-window.minimizeChat = function minimizeChat() {
-    chatWindow.style.display = "none";
-    openChatBtn.style.display = "block";
+const chatToggle = document.getElementById("open-chat-btn");
+
+// NOTE: Opens or closes the chat and swaps the icon on the round button
+function setChatOpen(open) {
+    if (open) {
+        chatWindow.style.display = "flex";
+        chatToggle.classList.add("chat-toggle-open");
+        chatToggle.setAttribute("aria-label", "Chat sluiten");
+    } else {
+        chatWindow.style.display = "none";
+        chatToggle.classList.remove("chat-toggle-open");
+        chatToggle.setAttribute("aria-label", "Chat openen");
+    }
 }
 
-window.openChat = function openChat() {
-    chatWindow.style.display = "block"
-    openChatBtn.style.display = "none";
+window.toggleChat = function toggleChat() {
+    const isOpen = chatWindow.style.display !== "none";
+    setChatOpen(!isOpen);
 }
+
+window.minimizeChat = function minimizeChat() {
+    setChatOpen(false);
+}
+
+// NOTE: Stops the form from reloading the page. Sending to the AI comes later.
+function handleChatSubmit(event) {
+    event.preventDefault();
+}
+
+const chatForm = document.querySelector("#chat-footer form");
+chatForm.addEventListener("submit", handleChatSubmit);
