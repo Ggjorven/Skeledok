@@ -38,23 +38,14 @@
                 <button id="minimize-btn" type="button" aria-label="Chat minimaliseren" onclick="minimizeChat()">—</button>
             </div>
         </div>
-        <div id="chat-messages">
-            <!--Dummy Data -->
-            <div id="dummy-message">
-                <div id="user-section">John Doe</div>
-                <div id="text-section">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
-            </div>
-            <div id="dummy-message2">
-                <div id="user-section2">Jane Doe</div>
-                <div id="text-section2">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
-            </div>
-        </div>
+        <div id="chat-messages" role="log" aria-live="polite" aria-label="Chatberichten"></div>
+        <div id="chat-status" role="status" aria-live="polite"></div>
         <div id="chat-footer">
             <div id="chat-input-bar">
-                <form name="chat-input" method="post" action="/">
+                <form name="chat-input">
                     <label for="chat-input-textarea" hidden="hidden">Input</label>
-                    <input id="chat-input-textarea" type="text" placeholder="Stel uw vraag..">
-                    <button id="chat-send" type="submit">Send</button>
+                    <input id="chat-input-textarea" type="text" placeholder="Stel uw vraag..." autocomplete="off">
+                    <button id="chat-send" type="submit">Verstuur</button>
                 </form>
             </div>
         </div>

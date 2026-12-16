@@ -169,32 +169,34 @@ body {
 .chat-toggle-open .chat-toggle-icon-open { display: none; }
 .chat-toggle-open .chat-toggle-icon-close { display: block; }
 
-#dummy-message {
-  & > #text-section {
-    width: 40%;
-    padding: 0.5rem;
-    margin: 1rem;
-    border-radius: 1rem;
-    background: lightgrey;
-  }
+.chat-message {
+  max-width: 80%;
+  margin: 0.75rem 1rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 1rem;
+  background: #f3eefe;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
-#dummy-message2 {
-  display: flex;
-  align-items: flex-end;
-  flex-direction: column;
+.chat-message-user {
+  margin-left: auto;
+  background: #e6ddfa;
+}
 
-  & > #user-section2 {
-    text-align: start;
-  }
+#chat-status {
+  padding: 0 1rem;
+  color: #6b2370;
+  font-size: 0.85rem;
+}
 
-  & > #text-section2 {
-    width: 40%;
-    padding: 0.5rem;
-    margin: 1rem;
-    border-radius: 1rem;
-    background: lightgrey;
-  }
+#chat-status:not(:empty) {
+  padding-bottom: 0.5rem;
+}
+
+#chat-send:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 /* ---------- Dashboard ---------- */

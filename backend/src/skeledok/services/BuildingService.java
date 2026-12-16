@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Comparator;
 
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import skeledok.dtos.BuildingResponse;
 import org.springframework.transaction.annotation.Transactional;
 
 import skeledok.config.Config;
+import skeledok.core.SpoordokArea;
 import skeledok.core.Logger;
 import skeledok.repositories.BlockTypeM3Repository;
 import skeledok.repositories.BuildingRepository;
@@ -26,7 +28,7 @@ import skeledok.entities.Dimension;
 import skeledok.entities.Position;
 import skeledok.entities.Vertex;
 
-// NOTE: All building logic lives here, so both the controller and (later) an AI tool can use it
+// NOTE: Both the controller and the AI tool use this service for building logic.
 @Service
 public class BuildingService {
 	///////////////////////////////////////////////////////////
@@ -98,6 +100,13 @@ public class BuildingService {
 					|| vertex.latitude() < -90 || vertex.latitude() > 90) {
 				throw new IllegalArgumentException("Each vertex needs a valid longitude and latitude.");
 			}
+		}
+
+		List<VertexRequest> orderedVertices = request.vertices().stream()
+				.sorted(Comparator.comparing(VertexRequest::sequenceNumber)).toList();
+		if (!SpoordokArea.containsFootprint(orderedVertices)) {
+			throw new IllegalArgumentException(
+					"The footprint must be a non-intersecting polygon entirely inside Spoordok.");
 		}
 
 		Optional<BlockTypeM3> result = mBlockTypeM3Repository.findByCode(request.blockTypeCode());
