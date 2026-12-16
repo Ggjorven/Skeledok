@@ -4,6 +4,8 @@ import java.awt.geom.Area;
 import java.awt.geom.Line2D;
 import java.awt.geom.Path2D;
 import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import skeledok.dtos.VertexRequest;
 
@@ -12,13 +14,6 @@ public final class SpoordokArea {
 	///////////////////////////////////////////////////////////
 	// Variables
 	///////////////////////////////////////////////////////////
-	public static final String DESCRIPTION = "The allowed Spoordok area is the polygon with longitude, latitude vertices "
-			+ "(5.787759928698073, 53.197831145908), (5.789123554275904, 53.19763995957844), "
-			+ "(5.788934967759822, 53.19602353198474), (5.776937964005922, 53.194528716741345), "
-			+ "(5.774587885853288, 53.196901277127026), (5.774703939093954, 53.1976225789762), "
-			+ "(5.786410809746187, 53.19704032421097), in that order. "
-			+ "Use longitude and latitude in degrees; the entire building footprint must be inside this polygon.";
-
 	private static final double[][] BOUNDARY = {
 			{ 5.787759928698073, 53.197831145908 },
 			{ 5.789123554275904, 53.19763995957844 },
@@ -28,6 +23,12 @@ public final class SpoordokArea {
 			{ 5.774703939093954, 53.1976225789762 },
 			{ 5.786410809746187, 53.19704032421097 }
 	};
+
+	public static final String DESCRIPTION = "The allowed Spoordok area is the polygon with longitude, latitude vertices "
+			+ Arrays.stream(BOUNDARY).map(point -> "(" + point[0] + ", " + point[1] + ")")
+					.collect(Collectors.joining(", "))
+			+ ", in that order. Use longitude and latitude in degrees; "
+			+ "the entire building footprint must be inside this polygon.";
 
 	///////////////////////////////////////////////////////////
 	// Methods
