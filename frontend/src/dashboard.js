@@ -23,6 +23,13 @@ const DASHBOARD_BLOCKS = {
 
 const TOTAL_SPOORDOK_AREA = 275000;
 
+const GOAL_DEFINITIONS = [
+    { id: 'residents', label: 'Inwoners',         target: 3000, direction: 'min', unit: ''  },
+    { id: 'workers',   label: 'Werkenden',        target: 500,  direction: 'min', unit: ''  },
+    { id: 'nature',    label: 'Natuur/groen',     target: 20,   direction: 'min', unit: '%' },
+    { id: 'business',  label: 'Bedrijfsgebouwen', target: 20,   direction: 'max', unit: '%' },
+    { id: 'parking',   label: 'Parkeerplekken',   target: 4500, direction: 'min', unit: ''  }
+];
 
 // Er zijn parkeerplaatsen(m2PerUncoveredParkingSpot) en parkeerplaatsen overdekt(m2PerCoveredParkingSpot) deze informatie komt ook uit Blackboard.
 // Parkplaatsen zijn 5*5(width x height) dat is dus = 25m²
@@ -110,107 +117,122 @@ function initDashboard() {
 }
 
 /* ---------- Berekeningen ---------- */
+
+// Resultaat voor één bouwblok (A t/m H).
+class BlockResult {
+    constructor(amount, cost, revenue, profit, persons, points) {
+        this.amount = amount;
+        this.cost = cost;
+        this.revenue = revenue;
+        this.profit = profit;
+        this.persons = persons;
+        this.points = points;
+    }
+}
+
+// Volledig resultaat van het dashboard: alle totalen + per blok.
+class DashboardResult {
+    constructor() {
+        this.results = {};
+
+        this.totalCost = 0;
+        this.totalRevenue = 0;
+        this.totalProfit = 0;
+
+        this.totalResidents = 0;
+        this.totalWorkers = 0;
+        this.totalPoints = 0;
+
+        this.totalVolume = 0;       // m³ (bebouwing A–D)
+        this.totalArea = 0;         // m² (grond E–H)
+        this.businessVolume = 0;    // m³ van blok D
+
+        this.naturePercentage = 0;
+        this.businessPercentage = 0;
+
+        this.groundParkingSpots = 0;
+        this.coveredParkingSpots = 0;
+        this.parkingSpots = 0;
+
+        this.usedArea = 0;
+        this.remainingArea = 0;
+        this.isAreaExceeded = false;
+        this.areaOveruse = 0;
+    }
+}
 function calculateDashboard() {
     const amounts = dashboardState.amounts;
-    const results = {};
-    let totalCost = 0;
-    let totalRevenue = 0;
-    let totalProfit = 0;
-    let totalResidents = 0;
-    let totalWorkers = 0;
-    let totalPoints = 0;
-    let totalVolume = 0; // m³ (bebouwing)
-    let totalArea = 0;   // m² (grond)
-    let businessVolume = 0; // Alleen de m³ van blok D
+    const result = new DashboardResult();
 
     Object.keys(DASHBOARD_BLOCKS).forEach(key => {
         const block = DASHBOARD_BLOCKS[key];
         const amount = amounts[key] || 0;
+
         const cost = amount * block.cost;
         const revenue = cost * (1 + block.revenuePercentage);
         const profit = revenue - cost;
         const persons = amount * block.persons;
         const points = amount * block.points;
 
-        results[key] = { amount, cost, revenue, profit, persons, points };
+        result.results[key] = new BlockResult(amount, cost, revenue, profit, persons, points);
 
-        totalCost    += cost;
-        totalRevenue += revenue;
-        totalProfit  += profit;
-        totalPoints  += points;
+        result.totalCost    += cost;
+        result.totalRevenue += revenue;
+        result.totalProfit  += profit;
+        result.totalPoints  += points;
 
-        if (block.personType === 'inwoner'){
-            totalResidents += persons;
+        if (block.personType === 'inwoner') {
+            result.totalResidents += persons;
         }
-        if (block.personType === 'werknemer'){
-            totalWorkers   += persons;
+        if (block.personType === 'werknemer') {
+            result.totalWorkers += persons;
         }
 
-        if (block.unit === 'm³'){
-            totalVolume += amount;
-        } else{
-            totalArea   += amount;
+        if (block.unit === 'm³') {
+            result.totalVolume += amount;
+        } else {
+            result.totalArea += amount;
         }
 
         // Bewaar specifiek het volume van bedrijfsgebouwen voor de 20% check
         if (key === 'D') {
-            businessVolume = amount;
+            result.businessVolume = amount;
         }
 
     });
 
     // Doel 3: "natuur/groen is minstens 20% van de oppervlakte".
-    let naturePercentage;
     if (dashboardState.greenRoofOnCoveredParking) {
-        //Groen kan bovenop overdekte parkeerplek
-        naturePercentage = ((amounts.E + amounts.H) / TOTAL_SPOORDOK_AREA) * 100;
-    }else{
-        //Alleen groen (E) telt.
-        naturePercentage = (amounts.E / TOTAL_SPOORDOK_AREA) * 100;
+        // Groen kan bovenop overdekte parkeerplek
+        result.naturePercentage = ((amounts.E + amounts.H) / TOTAL_SPOORDOK_AREA) * 100;
+    } else {
+        // Alleen groen (E) telt
+        result.naturePercentage = (amounts.E / TOTAL_SPOORDOK_AREA) * 100;
     }
 
     // Doel 4: "max 20% van gehele bebouwing". Alleen volume (A+B+C+D).
-    let businessPercentage = 0;
-    if (totalVolume > 0) {//totalVolume komt uit gebruikersinvoer
-        businessPercentage = (businessVolume / totalVolume) * 100;
+    if (result.totalVolume > 0) {
+        result.businessPercentage = (result.businessVolume / result.totalVolume) * 100;
     }
 
     // Doel 5: 4.500 plekken. De gebruiker vult m² in; wij rekenen om naar plekken.
-    const groundParkingSpots = amounts.G / dashboardState.m2PerUncoveredParkingSpot;
-    const coveredParkingSpots = amounts.H / dashboardState.m2PerCoveredParkingSpot;
-    const parkingSpots = groundParkingSpots + coveredParkingSpots;
+    result.groundParkingSpots = amounts.G / dashboardState.m2PerUncoveredParkingSpot;
+    result.coveredParkingSpots = amounts.H / dashboardState.m2PerCoveredParkingSpot;
+    result.parkingSpots = result.groundParkingSpots + result.coveredParkingSpots;
 
-    // Gebruikte oppervlakte (E + F + G + H)
-    const usedArea = amounts.E + amounts.F + amounts.G + amounts.H;
+
+    // Gebruikte oppervlakte (E + F + G + H) alleen m^2
+    result.usedArea = amounts.E + amounts.F + amounts.G + amounts.H;
 
     // Controleer of de gebruikte grond de beschikbare oppervlakte overschrijdt
-    const remainingArea = TOTAL_SPOORDOK_AREA - usedArea;
-    let isAreaExceeded = false;
-    let areaOveruse = 0;
-    if (remainingArea < 0) {
-        isAreaExceeded = true;
-        areaOveruse = -remainingArea;
+    result.remainingArea = TOTAL_SPOORDOK_AREA - result.usedArea;
+    if (result.remainingArea < 0) {
+        result.isAreaExceeded = true;
+        result.areaOveruse = -result.remainingArea;
     }
 
     return {
-        results,
-        totalCost,
-        totalRevenue,
-        totalProfit,
-        totalResidents,
-        totalWorkers,
-        totalPoints,
-        totalVolume,
-        totalArea,
-        naturePercentage,
-        businessPercentage,
-        groundParkingSpots,
-        coveredParkingSpots,
-        parkingSpots,
-        usedArea,
-        remainingArea,
-        isAreaExceeded,
-        areaOveruse
+        result
     };
 }
 
@@ -247,10 +269,8 @@ function updateDashboard() {
     // Update de parkeer-samenvatting
     const parkingSummary = document.getElementById('parking-summary');
     if (parkingSummary) {
-        let isParkingGoalAchieved = false;
-        if (data.parkingSpots >= 4500) {
-            isParkingGoalAchieved = true;
-        }
+        const parkingGoal = GOAL_DEFINITIONS.find(goal => goal.id === 'parking');
+        const isParkingGoalAchieved = isGoalAchieved(parkingGoal, data.parkingSpots);
 
         let statusClass = 'goal-not-met';
         let statusSymbol = '✗';
@@ -261,7 +281,7 @@ function updateDashboard() {
 
         parkingSummary.innerHTML = `
             <div class="parking-total ${statusClass}">
-                Totaal: ${formatNumber(Math.round(data.parkingSpots))} / 4.500 plekken ${statusSymbol}
+                Totaal: ${formatNumber(Math.round(data.parkingSpots))} / ${formatNumber(parkingGoal.target)} plekken ${statusSymbol}
             </div>
             <div class="parking-breakdown">
                 Onoverdekt: ${formatNumber(Math.round(data.groundParkingSpots))} · Overdekt: ${formatNumber(Math.round(data.coveredParkingSpots))}
@@ -274,24 +294,24 @@ function updateDashboard() {
 
 function updateGoals(data) {
 
-    // id correspondeert met data-goal="..." in de HTML
-    const goalDefinitions = [
-        { id: 'residents', current: data.totalResidents, target: 3000, check: function(value) { return value >= 3000; }, formatAs: function(value) { return formatNumber(Math.round(value)); } },
-        { id: 'workers',   current: data.totalWorkers,   target: 500,  check: function(value) { return value >= 500; },  formatAs: function(value) { return formatNumber(Math.round(value)); } },
-        { id: 'nature',    current: data.naturePercentage,      target: 20,   check: function(value) { return value >= 20; },   formatAs: function(value) { return value.toFixed(1) + '%'; } },
-        { id: 'business',  current: data.businessPercentage,    target: 20,   check: function(value) { return value <= 20; },   formatAs: function(value) { return value.toFixed(1) + '%'; } },
-        { id: 'parking',   current: data.parkingSpots,   target: 4500, check: function(value) { return value >= 4500; }, formatAs: function(value) { return formatNumber(Math.round(value)); } }
-    ];
+    const currentValues = {
+        residents: data.totalResidents,
+        workers:   data.totalWorkers,
+        nature:    data.naturePercentage,
+        business:  data.businessPercentage,
+        parking:   data.parkingSpots
+    };
 
-    goalDefinitions.forEach(goal => {
+    GOAL_DEFINITIONS.forEach(goal => {
         const card = document.querySelector(`.goal-card[data-goal="${goal.id}"]`);
         if (!card) return;
 
-        const isAchieved = goal.check(goal.current);
-        let barWidth = Math.min(100, (goal.current / goal.target) * 100);
+        const currentValue = currentValues[goal.id];
+        const isAchieved = isGoalAchieved(goal, currentValue);
+        const barWidth = Math.min(100, (currentValue / goal.target) * 100);
 
-        card.querySelector('.goal-current').textContent = goal.formatAs(goal.current);
-        card.querySelector('.goal-target').textContent  = goal.formatAs(goal.target);
+        card.querySelector('.goal-current').textContent = formatGoalValue(goal, currentValue);
+        card.querySelector('.goal-target').textContent  = formatGoalValue(goal, goal.target);
 
         const fill = card.querySelector('.goal-fill');
         fill.style.width = barWidth + '%';
@@ -310,6 +330,20 @@ function updateGoals(data) {
             card.className = 'goal-card not-met';
         }
     });
+}
+
+function isGoalAchieved(goal, value) {
+    if (goal.direction === 'max') {
+        return value <= goal.target;
+    }
+    return value >= goal.target;
+}
+
+function formatGoalValue(goal, value) {
+    if (goal.unit === '%') {
+        return value.toFixed(1) + '%';
+    }
+    return formatNumber(Math.round(value));
 }
 
 function updateSummary(data) {
@@ -364,13 +398,19 @@ function renderGoals() {
     const grid = document.getElementById('goals-grid');
     if (!grid) return;
 
-    const dynamic = [
-        { id: 'residents', label: 'Inwoners',         target: '3.000'   },
-        { id: 'workers',   label: 'Werkenden',        target: '500'     },
-        { id: 'nature',    label: 'Natuur/groen',     target: '20%'     },
-        { id: 'business',  label: 'Bedrijfsgebouwen', target: 'max 20%' },
-        { id: 'parking',   label: 'Parkeerplekken',   target: '4.500'   }
-    ];
+    // Bouw de dynamische doelen uit GOAL_DEFINITIONS
+    const dynamic = GOAL_DEFINITIONS.map(goal => {
+        let targetText = formatGoalValue(goal, goal.target);
+        if (goal.direction === 'max') {
+            targetText = 'max ' + targetText;
+        }
+        return {
+            id: goal.id,
+            label: goal.label,
+            target: targetText
+        };
+    });
+
     const fixed = [
         { id: 'rail', label: 'Spoorlijnen', value: 'Vast' },
         { id: 'area', label: 'Spoordok',    value: '275.000 m²' }
@@ -385,7 +425,9 @@ function renderGoals() {
                     <span class="goal-sep">/</span>
                     <span class="goal-target">${goal.target}</span>
                 </div>
-                <div class="goal-bar"><div class="goal-fill" style="width:0%"></div></div>
+                <div class="goal-bar">
+                    <div class="goal-fill" style="width:0%"></div>
+                </div>
                 <div class="goal-status">✗</div>
             </div>`
         ).join('') +
