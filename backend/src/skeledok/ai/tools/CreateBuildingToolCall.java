@@ -37,8 +37,11 @@ public class CreateBuildingToolCall implements AITool {
 		return "Create a building after checking existing buildings with read_buildings. "
 				+ "Ask the user for dimensions in meters and a location using compass directions or nearby buildings "
 				+ "when needed; do not ask the user for coordinates. Determine the footprint coordinates yourself. "
+				+ "For a relative size such as small or large, infer the dimensions from existing buildings or "
+				+ "choose reasonable dimensions for the building type when no suitable comparison exists. "
 				+ "Use an ordered, non-intersecting footprint of at least three corners. "
-				+ "Do not claim the building was created if the tool returns an error. " + SpoordokArea.DESCRIPTION;
+				+ "Do not claim the building was created if the tool returns an error. "
+				+ "The entire footprint must be inside the Spoordok boundary in the system instructions.";
 	}
 
 	@Override
