@@ -29,7 +29,7 @@ public class OllamaAI implements AI {
 	// Or they are injected from the values in the application.yml
 	public OllamaAI(@Value("${skeledok.ollama.url:http://localhost:11434}") String url,
 			@Value("${skeledok.ollama.model:gemma4:e4b-it-q4_K_M}") String model,
-			@Value("${skeledok.ollama.context-size:16384}") int contextSize) {
+			@Value("${skeledok.ollama.context-size:4096}") int contextSize) {
 		if (model == null || model.isBlank()) {
 			throw new IllegalArgumentException("Ollama model must not be blank");
 		}
