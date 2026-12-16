@@ -11,6 +11,18 @@ import static org.mockito.Mockito.*;
 
 class AIIntegrationTest {
 	@Test
+	void rejectsBlankAssistantResponseAfterToolCall() {
+		AI ai = mock(AI.class);
+		var call = new ChatMessage.ToolCall("function", new ChatMessage.FunctionCall("unknown", java.util.Map.of()));
+		when(ai.chat(anyList(), anyList()))
+				.thenReturn(new ChatMessage("assistant", null, List.of(call), null))
+				.thenReturn(new ChatMessage("assistant", "  "));
+
+		AIService service = new AIService(ai, List.of());
+		assertThrows(IllegalStateException.class, () -> service.chat(List.of(new ChatMessage("user", "Hello"))));
+	}
+
+	@Test
 	void stopsRepeatedToolCallsAtConfiguredLimit() {
 		AI ai = mock(AI.class);
 

@@ -65,7 +65,7 @@ public class AIService {
 			}
 
 			if (response.toolCalls() == null || response.toolCalls().isEmpty()) {
-				if (response.content() == null) {
+				if (response.content() == null || response.content().isBlank()) {
 					throw new IllegalStateException("AI returned no message content");
 				}
 

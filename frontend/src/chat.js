@@ -68,10 +68,16 @@ export function setupChat({ form, input, sendButton, messages, status }, service
                 console.error("Refreshing buildings failed:", error);
             }
         } catch (error) {
-            status.textContent = "Verzenden mislukt. Probeer het opnieuw.";
+            status.textContent = "Geen antwoord ontvangen. Controleer de kaart voordat je het opnieuw probeert.";
             input.value = text;
             userElement.remove();
             console.error("Chat request failed:", error);
+            try {
+                await onResponse();
+            } catch (refreshError) {
+                status.textContent = "Geen antwoord ontvangen en gebouwen konden niet worden vernieuwd.";
+                console.error("Refreshing buildings failed:", refreshError);
+            }
         } finally {
             pending = false;
             sendButton.disabled = false;
