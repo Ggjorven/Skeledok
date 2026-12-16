@@ -44,7 +44,24 @@ function setup() {
     //Improves tile quality
     viewer.scene.globe.maximumScreenSpaceError = 1;
 
+    //Improves tile quality
+    viewer.scene.globe.maximumScreenSpaceError = 1;
+
+    // NOTE: Right mouse drag tilts/rotates the camera (like the middle mouse button), zoom is only on the scroll wheel
+    const cameraController = viewer.scene.screenSpaceCameraController;
+    cameraController.zoomEventTypes = [
+        Cesium.CameraEventType.WHEEL,
+        Cesium.CameraEventType.PINCH
+    ];
+    cameraController.tiltEventTypes = [
+        Cesium.CameraEventType.MIDDLE_DRAG,
+        Cesium.CameraEventType.RIGHT_DRAG,
+        Cesium.CameraEventType.PINCH,
+        { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL }
+    ];
+
     const _condo1 = box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
+
     _measure = box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
 
     let carX = 230;
@@ -145,7 +162,7 @@ function createModel(url, position, height) {
             maximumScale: 1,
         },
     });
-    viewer.trackedEntity = entity;
+    viewer.zoomTo(entity);
 }
 
 /*
