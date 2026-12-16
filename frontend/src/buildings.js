@@ -17,18 +17,16 @@ export class BuildingLayer {
         const buildings = await response.json();
         if (!Array.isArray(buildings)) throw new Error("Invalid buildings response");
 
-        const definitions = buildings.map(building => this.createEntity(building));
         if (requestNumber !== this.requestNumber) return;
 
         const previousEntities = this.entities;
         const newEntities = [];
-        try {
-            for (const definition of definitions) {
-                newEntities.push(this.viewer.entities.add(definition));
+        for (const building of buildings) {
+            try {
+                newEntities.push(this.viewer.entities.add(this.createEntity(building)));
+            } catch (error) {
+                console.error("Skipping invalid building:", building?.id, error);
             }
-        } catch (error) {
-            for (const entity of newEntities) this.viewer.entities.remove(entity);
-            throw error;
         }
         for (const entity of previousEntities) this.viewer.entities.remove(entity);
         this.entities = newEntities;
