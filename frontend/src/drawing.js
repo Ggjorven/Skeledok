@@ -136,6 +136,9 @@ export default class Drawing {
                     if (saved) {
                         await refreshBuildings();
                         viewer.entities.remove(shape);
+                    } else {
+                        viewer.entities.remove(shape);
+                        alert("Het gebouw kon niet worden opgeslagen. Controleer of het volledig binnen Spoordok ligt.");
                     }
                 }).catch(error => console.error("Refreshing buildings failed:", error));
             }
