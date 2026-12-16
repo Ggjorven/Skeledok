@@ -1,14 +1,17 @@
 import * as Cesium from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
 
-import * as Drawing from "./drawing"
-import * as Box from "./box"
+import Drawing from "./drawing"
+import Box from "./box"
 import * as _Dashboard from "./dashboard"
 
 window.onload = setup;
 
 let _measure;
 let viewer;
+
+const box = new Box()
+const drawing = new Drawing()
 
 function setup() {
     const west = 5.798212900532118;
@@ -42,18 +45,32 @@ function setup() {
     //Improves tile quality
     viewer.scene.globe.maximumScreenSpaceError = 1;
 
-    const _condo1 = Box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
-    _measure = Box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
+    // NOTE: Right mouse drag tilts/rotates the camera (like the middle mouse button), zoom is only on the scroll wheel
+    const cameraController = viewer.scene.screenSpaceCameraController;
+    cameraController.zoomEventTypes = [
+        Cesium.CameraEventType.WHEEL,
+        Cesium.CameraEventType.PINCH
+    ];
+    cameraController.tiltEventTypes = [
+        Cesium.CameraEventType.MIDDLE_DRAG,
+        Cesium.CameraEventType.RIGHT_DRAG,
+        Cesium.CameraEventType.PINCH,
+        { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL }
+    ];
+
+    const _condo1 = box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
+
+    _measure = box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
 
     let carX = 230;
     let carY = 78;
 
-    const car = Box.createBox(carX, carY, 5, 2, 1.5, 0, Cesium.Color.BLUE, viewer);
+    const car = box.createBox(carX, carY, 5, 2, 1.5, 0, Cesium.Color.BLUE, viewer);
 
     function moveCar() {
         carX++;
         carY += 0.35;
-        Box.moveEntity(car, carX, carY);
+        box.moveEntity(car, carX, carY);
         setTimeout(() => {
             moveCar();
         }, 150);
@@ -84,11 +101,11 @@ function setup() {
         },
     });
 
-    createModel("resources/models/Cesium_Man.glb", Box.latlonFromXY(220, 70), 0);
+    createModel("resources/models/Cesium_Man.glb", box.latlonFromXY(220, 70), 0);
 
-    createModel("resources/models/strange_building.glb", Box.latlonFromXY(240, 70), 0);
+    createModel("resources/models/strange_building.glb", box.latlonFromXY(240, 70), 0);
 
-    Drawing.setupInputActions(viewer);
+    drawing.setupInputActions(viewer);
 }
 
 let _polygon = 1;
@@ -96,7 +113,7 @@ let _polygon = 1;
 function createPolygonFromXYs(xyArray, color) {
     let degreeArray = [];
     xyArray.forEach(element => {
-        const coords = Box.latlonFromXY(element[0], element[1]);
+        const coords = box.latlonFromXY(element[0], element[1]);
         degreeArray.push(coords.lat);
         degreeArray.push(coords.lon);
     });
@@ -143,7 +160,7 @@ function createModel(url, position, height) {
             maximumScale: 1,
         },
     });
-    viewer.trackedEntity = entity;
+    viewer.zoomTo(entity);
 }
 
 /*
@@ -183,13 +200,34 @@ function handleMouseClick(event) {
 */
 
 const chatWindow = document.getElementById("chat-window");
-const openChatBtn = document.getElementById("open-chat-btn")
-window.minimizeChat = function minimizeChat() {
-    chatWindow.style.display = "none";
-    openChatBtn.style.display = "block";
+const chatToggle = document.getElementById("open-chat-btn");
+
+// NOTE: Opens or closes the chat and swaps the icon on the round button
+function setChatOpen(open) {
+    if (open) {
+        chatWindow.style.display = "flex";
+        chatToggle.classList.add("chat-toggle-open");
+        chatToggle.setAttribute("aria-label", "Chat sluiten");
+    } else {
+        chatWindow.style.display = "none";
+        chatToggle.classList.remove("chat-toggle-open");
+        chatToggle.setAttribute("aria-label", "Chat openen");
+    }
 }
 
-window.openChat = function openChat() {
-    chatWindow.style.display = "block"
-    openChatBtn.style.display = "none";
+window.toggleChat = function toggleChat() {
+    const isOpen = chatWindow.style.display !== "none";
+    setChatOpen(!isOpen);
 }
+
+window.minimizeChat = function minimizeChat() {
+    setChatOpen(false);
+}
+
+// NOTE: Stops the form from reloading the page. Sending to the AI comes later.
+function handleChatSubmit(event) {
+    event.preventDefault();
+}
+
+const chatForm = document.querySelector("#chat-footer form");
+chatForm.addEventListener("submit", handleChatSubmit);

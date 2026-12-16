@@ -34,3 +34,10 @@ The frontend is a Node.js/Vite application.
 npm run build
 npm run preview
 ```
+
+## Testing
+
+1. Run the frontend tests:
+    ```sh
+    npm run test
+    ```

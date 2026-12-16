@@ -6,6 +6,7 @@ import java.util.Map;
 import org.springframework.stereotype.Component;
 
 import skeledok.ai.AITool;
+import skeledok.core.Logger;
 
 // NOTE: This is a BEAN created by Spring Boot
 @Component
@@ -30,6 +31,9 @@ public class CurrentTimeTool implements AITool {
 
 	@Override
 	public String execute(Map<String, Object> arguments) {
-		return Instant.now().toString();
+		Logger.trace("Executing tool_call: CurrentTimeTool");
+		String result = Instant.now().toString();
+		Logger.trace("Responding to tool_call with: %s", result);
+		return result;
 	}
 }

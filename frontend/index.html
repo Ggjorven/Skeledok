@@ -1,51 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-		<meta charset="UTF-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-		<title>Skeledok viewer</title>
+    <title>Skeledok viewer</title>
 
-		<link rel="stylesheet" href="styles/style.css">
-        <script type="module" src="src/main.js"></script>
-    </head>
+    <link rel="stylesheet" href="styles/style.css">
+    <script type="module" src="src/main.js"></script>
+</head>
 
-    <body style="margin: 0px; padding: 0px;">
-        <div id="cesium-container" style="margin: 0px; padding: 0px;">
-            <!-- Button to open the chat window -->
-            <button id="open-chat-btn" onclick="openChat()">Open Chat</button>
-            <button id="dashboard-btn" onclick="openDash()"> Dashboard </button>
+<body style="margin: 0px; padding: 0px;">
+<div id="cesium-container" style="margin: 0px; padding: 0px;">
+    <!-- Round button to open and close the chat window -->
+    <button id="open-chat-btn" class="chat-toggle" type="button" aria-label="Chat openen" onclick="toggleChat()">
+        <svg class="chat-toggle-icon chat-toggle-icon-open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Headset support icon -->
+            <path d="M4 15V11a8 8 0 0 1 16 0v4"/>
+            <rect x="2" y="14" width="3" height="5" rx="1.5"/>
+            <rect x="19" y="14" width="3" height="5" rx="1.5"/>
+            <path d="M19 19a3 3 0 0 1-3 3h-2"/>
+        </svg>
+        <svg class="chat-toggle-icon chat-toggle-icon-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+    </button>
+    <button id="dashboard-btn" onclick="openDash()"> Dashboard </button>
 
-            <!-- Chat Window -->
-            <div id="chat-window" style="display: none">
-                <div id="chat-header">
-                    <div id="col-title">
-                        <h2>Skeledok Chat Bot</h2>
-                    </div>
-                    <div id="col-buttons">
-                        <button id="minimize-btn" onclick="minimizeChat()">—</button>
-                    </div>
-                </div>
-                <div id="chat-messages">
-                    <!--Dummy Data -->
-                    <div id="dummy-message">
-                        <div id="user-section">John Doe</div>
-                        <div id="text-section">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
-                    </div>
-                    <div id="dummy-message2">
-                        <div id="user-section2">Jane Doe</div>
-                        <div id="text-section2">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
-                    </div>
-                </div>
-                <div id="chat-footer">
-                    <div id="chat-input-bar">
-                        <form name="chat-input" method="post" action="/">
-                            <label for="chat-input-textarea" hidden="hidden">Input</label>
-                            <input id="chat-input-textarea" type="text" placeholder="Stel uw vraag..">
-                            <button id="chat-submit" type="submit">Submit</button>
-                        </form>
-                    </div>
-                </div>
+
+    <!-- Chat Window -->
+    <div id="chat-window" style="display: none">
+        <div id="chat-header">
+            <div id="col-title">
+                <h2>Skeledok Chat Bot</h2>
+            </div>
+            <div id="col-buttons">
+                <button id="minimize-btn" type="button" aria-label="Chat minimaliseren" onclick="minimizeChat()">—</button>
             </div>
 
             <!-- Dashboard -->
@@ -128,5 +119,27 @@
                 </div>
             </div>
         </div>
-    </body>
+        <div id="chat-messages">
+            <!--Dummy Data -->
+            <div id="dummy-message">
+                <div id="user-section">John Doe</div>
+                <div id="text-section">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
+            </div>
+            <div id="dummy-message2">
+                <div id="user-section2">Jane Doe</div>
+                <div id="text-section2">"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."</div>
+            </div>
+        </div>
+        <div id="chat-footer">
+            <div id="chat-input-bar">
+                <form name="chat-input" method="post" action="/">
+                    <label for="chat-input-textarea" hidden="hidden">Input</label>
+                    <input id="chat-input-textarea" type="text" placeholder="Stel uw vraag..">
+                    <button id="chat-send" type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
 </html>
