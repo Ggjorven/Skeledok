@@ -1,7 +1,7 @@
-const CHAT_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
+import { BACKEND_URL } from "./api";
 
 export class ChatService {
-    constructor(baseUrl = CHAT_URL, fetchRequest = (...args) => globalThis.fetch(...args)) {
+    constructor(baseUrl = BACKEND_URL, fetchRequest = (...args) => globalThis.fetch(...args)) {
         this.url = `${baseUrl.replace(/\/$/, "")}/api/ai/chat`;
         this.fetchRequest = fetchRequest;
         this.messages = [];
@@ -29,7 +29,7 @@ export class ChatService {
     }
 }
 
-export function setupChat({ form, input, sendButton, messages, status }, service = new ChatService()) {
+export function setupChat({ form, input, sendButton, messages, status }, service = new ChatService(), onResponse = async () => {}) {
     let pending = false;
 
     function appendMessage(text, role) {
@@ -61,6 +61,12 @@ export function setupChat({ form, input, sendButton, messages, status }, service
                 }
             }
             status.textContent = "";
+            try {
+                await onResponse();
+            } catch (error) {
+                status.textContent = "Gebouwen konden niet worden vernieuwd.";
+                console.error("Refreshing buildings failed:", error);
+            }
         } catch (error) {
             status.textContent = "Verzenden mislukt. Probeer het opnieuw.";
             input.value = text;

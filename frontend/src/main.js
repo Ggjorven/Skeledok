@@ -5,11 +5,13 @@ import Drawing from "./drawing"
 import Box from "./box"
 import * as _Dashboard from "./dashboard"
 import { setupChat } from "./chat"
+import { BuildingLayer } from "./buildings"
 
 window.onload = setup;
 
 let _measure;
 let viewer;
+let buildingLayer;
 
 const box = new Box()
 const drawing = new Drawing()
@@ -59,8 +61,6 @@ function setup() {
         { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL }
     ];
 
-    const _condo1 = box.createBox(200, 300, 50, 40, 70, 0, "resources/textures/building_tex.jpg", viewer);
-
     _measure = box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
 
     let carX = 230;
@@ -104,9 +104,12 @@ function setup() {
 
     createModel("resources/models/Cesium_Man.glb", box.latlonFromXY(220, 70), 0);
 
-    createModel("resources/models/strange_building.glb", box.latlonFromXY(240, 70), 0);
-
-    drawing.setupInputActions(viewer);
+    buildingLayer = new BuildingLayer(viewer);
+    buildingLayer.refresh().catch(error => {
+        console.error("Loading buildings failed:", error);
+        document.getElementById("chat-status").textContent = "Gebouwen konden niet worden geladen.";
+    });
+    drawing.setupInputActions(viewer, () => buildingLayer.refresh());
 }
 
 let _polygon = 1;
@@ -231,4 +234,4 @@ setupChat({
     sendButton: document.getElementById("chat-send"),
     messages: document.getElementById("chat-messages"),
     status: document.getElementById("chat-status")
-});
+}, undefined, () => buildingLayer.refresh());

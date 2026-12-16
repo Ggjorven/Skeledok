@@ -1,5 +1,6 @@
 import * as Cesium from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
+import { BACKEND_URL } from "./api";
 
 
 
@@ -31,7 +32,7 @@ export default class Drawing {
         return shape;
     }
 
-    setupInputActions(viewer) {
+    setupInputActions(viewer, refreshBuildings) {
         viewer.cesiumWidget.screenSpaceEventHandler.removeInputAction(
             Cesium.ScreenSpaceEventType.LEFT_DOUBLE_CLICK,
         );
@@ -127,12 +128,16 @@ export default class Drawing {
                 // TODO: let the user choose the block type
                 const building = {
                     name: "Gebouw 1",
-                    blockTypeName: "A",
+                    blockTypeCode: "A",
                     height: height,
                     vertices: buildingPoints
                 };
-                // TODO: The shape is shown even if saving fails. Remove it or show a message on failure.
-                this.saveBuilding(building);
+                this.saveBuilding(building).then(async saved => {
+                    if (saved) {
+                        await refreshBuildings();
+                        viewer.entities.remove(shape);
+                    }
+                }).catch(error => console.error("Refreshing buildings failed:", error));
             }
             resetDrawing();
         };
@@ -184,8 +189,7 @@ export default class Drawing {
 
     async saveBuilding(building) {
         try {
-            // TODO: Backend address is hardcoded, move to a config/env variable for deployment.
-            const response = await fetch("http://localhost:8080/api/entity/building", {
+            const response = await fetch(`${BACKEND_URL}/api/entity/building`, {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify(building),
@@ -198,6 +202,7 @@ export default class Drawing {
 
             const id = await response.json();
             console.log("Building saved with id", id);
+            return true;
         } catch (error) {
             console.error("Backend not reachable:", error);
         }
