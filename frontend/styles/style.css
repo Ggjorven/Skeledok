@@ -265,6 +265,17 @@ body {
   gap: 0.5rem;
 }
 
+.area-warning {
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #b3261e;
+  background: #fdeeee;
+  border: 1px solid #f4bfbf;
+  border-radius: 0.5rem;
+}
+
 .goal-card {
   position: relative;
   padding: 0.7rem;

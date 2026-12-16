@@ -23,6 +23,7 @@ const DASHBOARD_BLOCKS = {
 
 const TOTAL_SPOORDOK_AREA = 275000;
 
+
 // Er zijn parkeerplaatsen(m2PerUncoveredParkingSpot) en parkeerplaatsen overdekt(m2PerCoveredParkingSpot) deze informatie komt ook uit Blackboard.
 // Parkplaatsen zijn 5*5(width x height) dat is dus = 25m²
 // DEFAULT_PARKING_SPOT_VALUES zijn nu de default waarden
@@ -182,6 +183,15 @@ function calculateDashboard() {
     // Gebruikte oppervlakte (E + F + G + H)
     const usedArea = amounts.E + amounts.F + amounts.G + amounts.H;
 
+    // Controleer of de gebruikte grond de beschikbare oppervlakte overschrijdt
+    const remainingArea = TOTAL_SPOORDOK_AREA - usedArea;
+    let isAreaExceeded = false;
+    let areaOveruse = 0;
+    if (remainingArea < 0) {
+        isAreaExceeded = true;
+        areaOveruse = -remainingArea;
+    }
+
     return {
         results,
         totalCost,
@@ -197,7 +207,10 @@ function calculateDashboard() {
         groundParkingSpots,
         coveredParkingSpots,
         parkingSpots,
-        usedArea
+        usedArea,
+        remainingArea,
+        isAreaExceeded,
+        areaOveruse
     };
 }
 
@@ -214,6 +227,22 @@ function updateDashboard() {
         document.querySelector(`.cell-persons[data-block="${key}"]`).textContent = formatNumber(Math.round(result.persons));
         document.querySelector(`.cell-points[data-block="${key}"]`).textContent  = formatNumber(Math.round(result.points));
     });
+
+    // Waarschuwing als er meer grond gebruikt wordt dan beschikbaar
+    const areaWarning = document.getElementById('area-warning');
+    if (areaWarning) {
+        if (data.isAreaExceeded) {
+            areaWarning.style.display = 'block';
+            areaWarning.textContent =
+                'Let op: je gebruikt ' +
+                formatNumber(Math.round(data.areaOveruse)) +
+                ' m² meer grond dan beschikbaar (' +
+                formatNumber(TOTAL_SPOORDOK_AREA) +
+                ' m²).';
+        } else {
+            areaWarning.style.display = 'none';
+        }
+    }
 
     // Update de parkeer-samenvatting
     const parkingSummary = document.getElementById('parking-summary');
@@ -287,10 +316,18 @@ function updateSummary(data) {
     const grid = document.getElementById('summary-grid');
     if (!grid) return;
 
+    const usedAreaItem = {
+        label: 'Gebruikte ruimte',
+        value: formatNumber(Math.round(data.usedArea)) + ' / ' + formatNumber(TOTAL_SPOORDOK_AREA) + ' m²'
+    };
+    if (data.isAreaExceeded) {
+        usedAreaItem.highlight = false;   // rood
+    }
+
     const summaryItems = [
         { label: 'Volume bebouwing',    value: formatNumber(Math.round(data.totalVolume)) + ' m³' },
         { label: 'Oppervlakte voorz.',  value: formatNumber(Math.round(data.totalArea))   + ' m²' },
-        { label: 'Gebruikte ruimte',    value: formatNumber(Math.round(data.usedArea))    + ' m²' },
+        usedAreaItem,
         { label: 'Totale kosten',       value: formatEuro(data.totalCost) },
         { label: 'Totale opbrengst',    value: formatEuro(data.totalRevenue) },
         { label: 'Totale winst',        value: formatEuro(data.totalProfit), highlight: data.totalProfit >= 0 },
