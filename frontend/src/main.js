@@ -82,42 +82,6 @@ function setup() {
     drawing.setupInputActions(viewer, () => buildingLayer.refresh());
 }
 
-/*
-// Function to convert Cartesian coordinates to latitude and longitude
-function cartesianToLatLon(cartesianPosition) {
-    const cartographic = Cesium.Cartographic.fromCartesian(cartesianPosition);
-    // Convert radians to degrees
-    const lon = cartographic.longitude;
-    const lat = cartographic.latitude;
-
-    return { lat, lon };
-}
-
-// Define grid size
-const gridSize = 1.1; // Adjust this to your desired grid size
-
-// Function to snap coordinates to the grid
-function snapToGrid(position) {
-    const snappedX = Math.round(position.x / gridSize) * gridSize;
-    const snappedZ = Math.round(position.z / gridSize) * gridSize;
-
-    return new Cesium.Cartesian3(snappedX, position.y, snappedZ);
-}
-
-function handleMouseClick(event) {
-    const mousePosition = new Cesium.Cartesian2(event.clientX, event.clientY);
-    //const ray = viewer.camera.getPickRay(mousePosition);
-    const hitPosition = viewer.scene.pickPosition(mousePosition);
-
-    // Check if the ray intersects the globe
-    if (hitPosition) {
-        var snappedPosition = snapToGrid(hitPosition);
-
-        Box.createBoxXYZ(snappedPosition, 1, 1, 1, 0, Cesium.Color.RED);
-    }
-}
-*/
-
 const chatWindow = document.getElementById("chat-window");
 const chatToggle = document.getElementById("open-chat-btn");
 
