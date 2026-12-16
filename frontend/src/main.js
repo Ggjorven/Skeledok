@@ -2,18 +2,15 @@ import * as Cesium from "cesium";
 import "cesium/Build/Cesium/Widgets/widgets.css";
 
 import Drawing from "./drawing"
-import Box from "./box"
 import * as _Dashboard from "./dashboard"
 import { setupChat } from "./chat"
 import { BuildingLayer } from "./buildings"
 
 window.onload = setup;
 
-let _measure;
 let viewer;
 let buildingLayer;
 
-const box = new Box()
 const drawing = new Drawing()
 
 function setup() {
@@ -61,31 +58,6 @@ function setup() {
         { eventType: Cesium.CameraEventType.LEFT_DRAG, modifier: Cesium.KeyboardEventModifier.CTRL }
     ];
 
-    _measure = box.createBox(0, 0, 3, 3, 30, 0, Cesium.Color.RED, viewer);
-
-    let carX = 230;
-    let carY = 78;
-
-    const car = box.createBox(carX, carY, 5, 2, 1.5, 0, Cesium.Color.BLUE, viewer);
-
-    function moveCar() {
-        carX++;
-        carY += 0.35;
-        box.moveEntity(car, carX, carY);
-        setTimeout(() => {
-            moveCar();
-        }, 150);
-    }
-
-    moveCar();
-
-    createPolygonFromXYs([
-        [250, 72], //linksonder-onder
-        [230, 85], //linksonder-boven
-        [510, 185], //midden-links-boven
-        [520, 175] //midden-links-onder
-    ], Cesium.Color.WHITE);
-
     const _redPolygon = viewer.entities.add({
         name: "Spoordok",
         polygon: {
@@ -102,69 +74,12 @@ function setup() {
         },
     });
 
-    createModel("resources/models/Cesium_Man.glb", box.latlonFromXY(220, 70), 0);
-
     buildingLayer = new BuildingLayer(viewer);
     buildingLayer.refresh().catch(error => {
         console.error("Loading buildings failed:", error);
         document.getElementById("chat-status").textContent = "Gebouwen konden niet worden geladen.";
     });
     drawing.setupInputActions(viewer, () => buildingLayer.refresh());
-}
-
-let _polygon = 1;
-
-function createPolygonFromXYs(xyArray, color) {
-    let degreeArray = [];
-    xyArray.forEach(element => {
-        const coords = box.latlonFromXY(element[0], element[1]);
-        degreeArray.push(coords.lat);
-        degreeArray.push(coords.lon);
-    });
-
-    const _redPolygon = viewer.entities.add({
-        name: "Polygon_" + _polygon++,
-        polygon: {
-            hierarchy: Cesium.Cartesian3.fromDegreesArray(degreeArray),
-            material: color,
-        },
-    });
-}
-
-//Werkt alleen met glTF modellen!
-//Als je OBJ-modellen wilt laden, moet je ze eerst naar glTF converten. Dit kan met Blender,
-//maar ook via de volgende tool van Cesium: https://github.com/CesiumGS/obj2gltf
-//!Let op bij gebruik van Blender! 3D-modellen die als .blend bestand worden opgeslagen kunnen
-//embedded Python-code bevatten. Pas op dat dit niet tijdens het openen automatisch uitgevoerd
-//wordt, want dit is een bekende attack vector voor exploits, etc.
-function createModel(url, position, height) {
-
-    const full_position = Cesium.Cartesian3.fromDegrees(
-        position.lat,
-        position.lon,
-        height
-    );
-
-    const heading = Cesium.Math.toRadians(135);
-    const pitch = 0;
-    const roll = 0;
-    const hpr = new Cesium.HeadingPitchRoll(heading, pitch, roll);
-    const orientation = Cesium.Transforms.headingPitchRollQuaternion(
-        full_position,
-        hpr,
-    );
-
-    const entity = viewer.entities.add({
-        name: url,
-        position: full_position,
-        orientation: orientation,
-        model: {
-            uri: url,
-            minimumPixelSize: 128,
-            maximumScale: 1,
-        },
-    });
-    viewer.zoomTo(entity);
 }
 
 /*
