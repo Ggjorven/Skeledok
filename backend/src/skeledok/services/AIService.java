@@ -14,6 +14,7 @@ import skeledok.config.Config;
 import skeledok.ai.AI;
 import skeledok.ai.AITool;
 import skeledok.ai.ChatMessage;
+import skeledok.ai.tools.SpoordokArea;
 import skeledok.core.Logger;
 
 @Service
@@ -52,7 +53,11 @@ public class AIService {
 
 		Logger.trace("AIService: Got chat call with messages: %s", messages);
 
-		List<ChatMessage> history = new ArrayList<>(messages);
+		List<ChatMessage> history = new ArrayList<>();
+		history.add(new ChatMessage("system", "You are an assistant for the Spoordok digital twin. "
+				+ "Use read_buildings to inspect the current buildings before placing a building. "
+				+ "Only report a building as created after the tool confirms success. " + SpoordokArea.DESCRIPTION));
+		history.addAll(messages);
 		int originalMessageCount = history.size();
 
 		for (int round = 0; round <= Config.MAX_TOOL_CALL_ROUNDTRIPS; round++) {
@@ -84,6 +89,8 @@ public class AIService {
 				}
 
 				ChatMessage.FunctionCall function = call.function();
+				Map<String, Object> arguments = function.arguments() == null ? Map.of() : function.arguments();
+				Logger.trace("Executing tool_call '%s' with arguments: %s", function.name(), arguments);
 				AITool tool = mToolsByName.get(function.name());
 				String result;
 
@@ -91,7 +98,6 @@ public class AIService {
 					result = "Error: unknown tool '" + function.name() + "'";
 				} else {
 					try {
-						Map<String, Object> arguments = function.arguments() == null ? Map.of() : function.arguments();
 						result = tool.execute(arguments);
 
 						if (result == null) {
@@ -103,6 +109,7 @@ public class AIService {
 					}
 				}
 
+				Logger.trace("Result of tool_call '%s': %s", function.name(), result);
 				history.add(new ChatMessage("tool", result, null, function.name()));
 			}
 		}
