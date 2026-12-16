@@ -14,7 +14,6 @@ import skeledok.config.Config;
 import skeledok.ai.AI;
 import skeledok.ai.AITool;
 import skeledok.ai.ChatMessage;
-import skeledok.ai.tools.SpoordokArea;
 import skeledok.core.Logger;
 
 @Service
@@ -54,9 +53,7 @@ public class AIService {
 		Logger.trace("AIService: Got chat call with messages: %s", messages);
 
 		List<ChatMessage> history = new ArrayList<>();
-		history.add(new ChatMessage("system", "You are an assistant for the Spoordok digital twin. "
-				+ "Use read_buildings to inspect the current buildings before placing a building. "
-				+ "Only report a building as created after the tool confirms success. " + SpoordokArea.DESCRIPTION));
+		history.add(new ChatMessage("system", Config.SYSTEM_PROMPT));
 		history.addAll(messages);
 		int originalMessageCount = history.size();
 
