@@ -9,7 +9,7 @@ The server is a Spring Boot application coupled with a database and a local LLM.
 
 1. Open a terminal in the root of the cloned **Skeledok** directory.
 
-2. Install an LLM model using [these instructions](./../Model-help.md).
+2. Install llama.cpp and a model using [these instructions](./../Llama-cpp-help.md).
 
 ## Choose your instructions
 

@@ -9,7 +9,7 @@ Skeledok consists of a frontend and a backend coupled with a database and a loca
 
 1. Open a terminal in the root of the cloned **Skeledok** directory.
 
-2. Install an LLM model using [these instructions](./../Model-help.md).
+2. Install llama.cpp and a model using [these instructions](./../Llama-cpp-help.md)
 
 ## Choose your instructions
 
