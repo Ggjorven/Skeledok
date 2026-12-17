@@ -2,11 +2,19 @@ body {
   background-color: white;
 }
 
+html, body{
+  height: 100% !important;
+}
+
 #cesium-container {
   display: flex;
   justify-content: flex-end;
   align-items: center !important;
+  height: 100% !important;
+  width: 100% !important;
 }
+
+
 
 /* Chat window: fixed above the round button, header / messages / footer as a column */
 #chat-window {
