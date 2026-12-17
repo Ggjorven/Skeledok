@@ -231,9 +231,7 @@ function calculateDashboard() {
         result.areaOveruse = -result.remainingArea;
     }
 
-    return {
-        result
-    };
+    return result;
 }
 
 /* ---------- UI updates ---------- */
